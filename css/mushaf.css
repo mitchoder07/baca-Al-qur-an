@@ -5,11 +5,11 @@
 
 /* Base CSS variables (mirrors style.css :root so mushaf.html works standalone) */
 :root {
-    --primary: #10b981;
-    --dark: #0f172a;
-    --dark-light: #1e293b;
-    --white: #ffffff;
-    --text: #cbd5e1;
+    --primary: #00B477;
+    --dark: #000A0A;
+    --dark-light: #021313;
+    --white: #F5F2E3;
+    --text: #A19F91;
     --border: rgba(255, 255, 255, 0.08);
 }
 
@@ -34,11 +34,11 @@ body {
 /* Light mode variable overrides - when body.light-mode is active,
    the whole page (including mushaf) switches to light theme */
 body.light-mode {
-    --dark: #f8fafc;
-    --dark-light: #ffffff;
-    --white: #0f172a;
-    --text: #475569;
-    --border: rgba(0, 0, 0, 0.08);
+    --dark: #FCFAF0;
+    --dark-light: #FFFFFA;
+    --white: #0B1C17;
+    --text: #52655F;
+    --border: #E3E2D7;
     background: var(--dark);
     color: var(--white);
 }
@@ -64,13 +64,13 @@ body.light-mode {
     align-items: center;
     justify-content: space-between;
     padding: 0 1.2rem;
-    background: var(--mushaf-toolbar-bg, rgba(15, 23, 42, 0.88));
+    background: var(--mushaf-toolbar-bg, rgba(0, 10, 10, 0.88));
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
 }
 
 body.light-mode .mushaf-topbar {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(252, 250, 240, 0.92);
 }
 
 .topbar-spacer {
@@ -94,19 +94,19 @@ body.light-mode .mushaf-topbar {
     width: 32px;
     height: 32px;
     flex-shrink: 0;
-    filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.25));
+    filter: drop-shadow(0 2px 4px rgba(0, 180, 119, 0.25));
     transition: filter 0.3s;
 }
 
 .topbar-logo:hover .baca-logo-icon {
-    filter: drop-shadow(0 3px 8px rgba(16, 185, 129, 0.4));
+    filter: drop-shadow(0 3px 8px rgba(0, 180, 119, 0.4));
 }
 
 .topbar-logo-text {
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.8px;
-    background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+    background: linear-gradient(135deg, #00B477 0%, #00787D 50%, #008956 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -114,7 +114,7 @@ body.light-mode .mushaf-topbar {
 }
 
 body.light-mode .topbar-logo-text {
-    background: linear-gradient(135deg, #059669 0%, #0891b2 50%, #4f46e5 100%);
+    background: linear-gradient(135deg, #008956 0%, #00696E 50%, #008956 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -122,15 +122,15 @@ body.light-mode .topbar-logo-text {
 
 /* Theme-specific gradient adjustments for the SVG logo */
 body[data-mushaf-theme="warm"] .baca-logo-icon {
-    filter: drop-shadow(0 2px 4px rgba(212, 169, 78, 0.25));
+    filter: drop-shadow(0 2px 4px rgba(236, 171, 0, 0.25));
 }
 
 body[data-mushaf-theme="olive"] .baca-logo-icon {
-    filter: drop-shadow(0 2px 4px rgba(45, 212, 191, 0.25));
+    filter: drop-shadow(0 2px 4px rgba(0, 180, 119, 0.25));
 }
 
 body[data-mushaf-theme="sapphire"] .baca-logo-icon {
-    filter: drop-shadow(0 2px 4px rgba(129, 140, 248, 0.25));
+    filter: drop-shadow(0 2px 4px rgba(0, 120, 125, 0.25));
 }
 
 .back-btn {
@@ -141,7 +141,7 @@ body[data-mushaf-theme="sapphire"] .baca-logo-icon {
     border-radius: 12px;
     background: var(--mushaf-tool-bg, rgba(255, 255, 255, 0.05));
     border: 1px solid var(--border);
-    color: var(--mushaf-text, #fff);
+    color: var(--mushaf-text, #F5F2E3);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.88rem;
@@ -149,9 +149,9 @@ body[data-mushaf-theme="sapphire"] .baca-logo-icon {
 }
 
 .back-btn:hover {
-    background: var(--mushaf-accent, #10b981);
-    color: #fff;
-    border-color: var(--mushaf-accent, #10b981);
+    background: var(--mushaf-accent, #00B477);
+    color: #F5F2E3;
+    border-color: var(--mushaf-accent, #00B477);
 }
 
 .back-btn svg {
@@ -163,24 +163,24 @@ body[data-mushaf-theme="sapphire"] .baca-logo-icon {
 
 :root {
     --mushaf-accent: var(--primary);
-    --mushaf-accent-rgb: 16, 185, 129;
-    --mushaf-text: #ffffff;
-    --mushaf-subtext: #cbd5e1;
-    --mushaf-arabic: #ffffff;
+    --mushaf-accent-rgb: 0, 180, 119;
+    --mushaf-text: #F5F2E3;
+    --mushaf-subtext: #A19F91;
+    --mushaf-arabic: #F5F2E3;
     --mushaf-card-bg: rgba(255, 255, 255, 0.04);
     --mushaf-card-border: rgba(255, 255, 255, 0.08);
-    --mushaf-page-bg: #f8f4ea;
+    --mushaf-page-bg: #FCFAF0;
     /* Cream paper (Mushaf Madinah look) */
-    --mushaf-page-text: #1a1a1a;
+    --mushaf-page-text: #0B1C17;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.35);
-    --mushaf-page-border: #d4c9a8;
-    --mushaf-toolbar-bg: rgba(15, 23, 42, 0.88);
+    --mushaf-page-border: #E3E2D7;
+    --mushaf-toolbar-bg: rgba(0, 10, 10, 0.88);
     --mushaf-tool-bg: rgba(255, 255, 255, 0.05);
-    --mushaf-drawer-bg: #111827;
+    --mushaf-drawer-bg: #021313;
     --mushaf-overlay: rgba(0, 0, 0, 0.65);
 
     /* Tajweed colors - distinct, accessible palette
-       (chosen to be distinguishable from each other AND from accent green #10b981) */
+       (chosen to be distinguishable from each other AND from accent green #00B477) */
     --taj-ghunnah: #E67E22;
     /* orange  - nasal sound (meem/nun shaddah) */
     --taj-ikhfa: #95A5A6;
@@ -196,11 +196,11 @@ body[data-mushaf-theme="sapphire"] .baca-logo-icon {
 }
 
 body.light-mode {
-    --mushaf-toolbar-bg: rgba(255, 255, 255, 0.92);
+    --mushaf-toolbar-bg: rgba(252, 250, 240, 0.92);
     --mushaf-tool-bg: rgba(0, 0, 0, 0.05);
-    --mushaf-card-bg: #ffffff;
-    --mushaf-card-border: rgba(0, 0, 0, 0.07);
-    --mushaf-drawer-bg: #ffffff;
+    --mushaf-card-bg: #FFFFFA;
+    --mushaf-card-border: #E3E2D7;
+    --mushaf-drawer-bg: #FFFFFA;
     --mushaf-overlay: rgba(0, 0, 0, 0.4);
     --mushaf-overlay: rgba(0, 0, 0, 0.35);
 }
@@ -210,28 +210,28 @@ body.light-mode {
    The .mushaf-read-area also gets data-theme for backwards-compat with the
    rules above, but the canonical source of theme variables is now body. */
 body[data-mushaf-theme="dark"] {
-    --mushaf-accent: #10b981;
-    --mushaf-accent-rgb: 16, 185, 129;
+    --mushaf-accent: #00B477;
+    --mushaf-accent-rgb: 0, 180, 119;
     --mushaf-card-bg: rgba(255, 255, 255, 0.04);
     --mushaf-card-border: rgba(255, 255, 255, 0.08);
-    --mushaf-text: #ffffff;
-    --mushaf-subtext: #cbd5e1;
-    --mushaf-arabic: #ffffff;
-    --mushaf-page-bg: linear-gradient(180deg, #0f172a, #111827);
-    --mushaf-page-text: #ffffff;
+    --mushaf-text: #F5F2E3;
+    --mushaf-subtext: #A19F91;
+    --mushaf-arabic: #F5F2E3;
+    --mushaf-page-bg: linear-gradient(180deg, #000A0A, #021313);
+    --mushaf-page-text: #F5F2E3;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.4);
     --mushaf-page-border: rgba(255, 255, 255, 0.08);
-    --mushaf-drawer-bg: #111827;
+    --mushaf-drawer-bg: #021313;
     --mushaf-tool-bg: rgba(255, 255, 255, 0.05);
-    --mushaf-toolbar-bg: rgba(15, 23, 42, 0.88);
+    --mushaf-toolbar-bg: rgba(0, 10, 10, 0.88);
     --mushaf-overlay: rgba(0, 0, 0, 0.65);
-    background: #0f172a;
-    color: #fff;
+    background: #000A0A;
+    color: #F5F2E3;
 }
 
 body[data-mushaf-theme="warm"] {
-    --mushaf-accent: #d4a94e;
-    --mushaf-accent-rgb: 212, 169, 78;
+    --mushaf-accent: #ECAB00;
+    --mushaf-accent-rgb: 236, 171, 0;
     --mushaf-card-bg: rgba(255, 220, 120, 0.05);
     --mushaf-card-border: rgba(255, 200, 80, 0.1);
     --mushaf-text: #f5e6c8;
@@ -240,7 +240,7 @@ body[data-mushaf-theme="warm"] {
     --mushaf-page-bg: linear-gradient(180deg, #1a1208, #231a0c);
     --mushaf-page-text: #f5e6c8;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.5);
-    --mushaf-page-border: rgba(212, 169, 78, 0.15);
+    --mushaf-page-border: rgba(236, 171, 0, 0.15);
     --mushaf-drawer-bg: #231a0c;
     --mushaf-tool-bg: rgba(255, 220, 120, 0.08);
     --mushaf-toolbar-bg: rgba(26, 18, 8, 0.88);
@@ -250,19 +250,19 @@ body[data-mushaf-theme="warm"] {
 }
 
 body[data-mushaf-theme="olive"] {
-    --mushaf-accent: #2dd4bf;
-    --mushaf-accent-rgb: 45, 212, 191;
-    --mushaf-card-bg: rgba(45, 212, 191, 0.04);
-    --mushaf-card-border: rgba(45, 212, 191, 0.1);
+    --mushaf-accent: #00B477;
+    --mushaf-accent-rgb: 0, 180, 119;
+    --mushaf-card-bg: rgba(0, 180, 119, 0.04);
+    --mushaf-card-border: rgba(0, 180, 119, 0.1);
     --mushaf-text: #e8f5f4;
     --mushaf-subtext: #8fb5b2;
     --mushaf-arabic: #f0faf9;
     --mushaf-page-bg: linear-gradient(180deg, #0a1918, #0d1f1e);
     --mushaf-page-text: #e8f5f4;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.45);
-    --mushaf-page-border: rgba(45, 212, 191, 0.15);
+    --mushaf-page-border: rgba(0, 180, 119, 0.15);
     --mushaf-drawer-bg: #0d1f1e;
-    --mushaf-tool-bg: rgba(45, 212, 191, 0.07);
+    --mushaf-tool-bg: rgba(0, 180, 119, 0.07);
     --mushaf-toolbar-bg: rgba(10, 25, 24, 0.88);
     --mushaf-overlay: rgba(0, 0, 0, 0.65);
     background: #0a1918;
@@ -270,19 +270,19 @@ body[data-mushaf-theme="olive"] {
 }
 
 body[data-mushaf-theme="sapphire"] {
-    --mushaf-accent: #818cf8;
-    --mushaf-accent-rgb: 129, 140, 248;
-    --mushaf-card-bg: rgba(129, 140, 248, 0.05);
-    --mushaf-card-border: rgba(129, 140, 248, 0.12);
+    --mushaf-accent: #00787D;
+    --mushaf-accent-rgb: 0, 120, 125;
+    --mushaf-card-bg: rgba(0, 120, 125, 0.05);
+    --mushaf-card-border: rgba(0, 120, 125, 0.12);
     --mushaf-text: #e0e7ff;
     --mushaf-subtext: #7c86b5;
     --mushaf-arabic: #f0f4ff;
     --mushaf-page-bg: linear-gradient(180deg, #080c1a, #0e1225);
     --mushaf-page-text: #e0e7ff;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.5);
-    --mushaf-page-border: rgba(129, 140, 248, 0.15);
+    --mushaf-page-border: rgba(0, 120, 125, 0.15);
     --mushaf-drawer-bg: #0e1225;
-    --mushaf-tool-bg: rgba(129, 140, 248, 0.08);
+    --mushaf-tool-bg: rgba(0, 120, 125, 0.08);
     --mushaf-toolbar-bg: rgba(8, 12, 26, 0.88);
     --mushaf-overlay: rgba(0, 0, 0, 0.65);
     background: #080c1a;
@@ -290,23 +290,23 @@ body[data-mushaf-theme="sapphire"] {
 }
 
 body[data-mushaf-theme="light"] {
-    --mushaf-accent: #059669;
-    --mushaf-accent-rgb: 5, 150, 105;
-    --mushaf-card-bg: #ffffff;
-    --mushaf-card-border: rgba(0, 0, 0, 0.07);
-    --mushaf-text: #0f172a;
-    --mushaf-subtext: #475569;
-    --mushaf-arabic: #0f172a;
-    --mushaf-page-bg: #ffffff;
-    --mushaf-page-text: #0f172a;
+    --mushaf-accent: #008956;
+    --mushaf-accent-rgb: 0, 137, 86;
+    --mushaf-card-bg: #FFFFFA;
+    --mushaf-card-border: #E3E2D7;
+    --mushaf-text: #0B1C17;
+    --mushaf-subtext: #52655F;
+    --mushaf-arabic: #0B1C17;
+    --mushaf-page-bg: #FFFFFA;
+    --mushaf-page-text: #0B1C17;
     --mushaf-page-shadow: rgba(0, 0, 0, 0.15);
-    --mushaf-page-border: rgba(0, 0, 0, 0.08);
-    --mushaf-drawer-bg: #ffffff;
+    --mushaf-page-border: #E3E2D7;
+    --mushaf-drawer-bg: #FFFFFA;
     --mushaf-tool-bg: rgba(0, 0, 0, 0.05);
-    --mushaf-toolbar-bg: rgba(255, 255, 255, 0.92);
+    --mushaf-toolbar-bg: rgba(252, 250, 240, 0.92);
     --mushaf-overlay: rgba(0, 0, 0, 0.35);
-    background: #f8fafc;
-    color: #0f172a;
+    background: #FCFAF0;
+    color: #0B1C17;
 }
 
 /* When the reader theme is dark/warm/olive/sapphire we hide the cream-paper look
@@ -360,7 +360,7 @@ body[data-mushaf-theme="light"] {
 
 .view-toggle-btn.active {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 .view-toggle-btn svg {
@@ -392,7 +392,7 @@ body[data-mushaf-theme="light"] {
 
 .nav-arrow:hover {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 .nav-selector-wrap {
@@ -441,8 +441,8 @@ body[data-mushaf-theme="light"] {
 }
 
 body.light-mode .nav-dropdown {
-    background: #fff;
-    border-color: rgba(0, 0, 0, 0.1);
+    background: #FFFFFA;
+    border-color: #E3E2D7;
 }
 
 .nav-dropdown-tabs {
@@ -471,7 +471,7 @@ body.light-mode .nav-dropdown {
 
 .nav-tab.active {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 .nav-search-input {
@@ -488,7 +488,7 @@ body.light-mode .nav-dropdown {
 }
 
 body.light-mode .nav-search-input {
-    background: #f8fafc;
+    background: #FCFAF0;
 }
 
 .nav-search-input:focus {
@@ -551,7 +551,7 @@ body.light-mode .nav-search-input {
 
 body.light-mode .nav-ayah-select,
 body.light-mode .nav-ayah-input {
-    background: #f8fafc;
+    background: #FCFAF0;
 }
 
 .nav-ayah-select:focus,
@@ -565,15 +565,15 @@ body.light-mode .nav-ayah-input {
 }
 
 body.light-mode .nav-ayah-select option {
-    background: #ffffff;
-    color: #0f172a;
+    background: #FFFFFA;
+    color: #0B1C17;
 }
 
 .nav-ayah-go-btn {
     width: 100%;
     padding: 0.6rem;
     background: var(--mushaf-accent);
-    color: #ffffff;
+    color: #F5F2E3;
     border: none;
     border-radius: 10px;
     font-family: inherit;
@@ -698,7 +698,7 @@ body.light-mode .nav-ayah-select option {
 
 .tool-indicator.active {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 /* READ AREA */
@@ -874,7 +874,8 @@ body.light-mode .nav-ayah-select option {
     flex: 1;
     font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
     color: var(--mushaf-page-text);
-    line-height: 2.4;  /* generous spacing so ayah lines don't jam together */
+    line-height: 2.4;
+    /* generous spacing so ayah lines don't jam together */
 }
 
 /* On mobile, increase line spacing even more to prevent text from feeling cramped */
@@ -992,7 +993,7 @@ body.light-mode .nav-ayah-select option {
     font-size: 0.55em;
     cursor: pointer;
     /* Use an SVG background for the ornamental flower shape */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2310b981' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='38'/%3E%3Ccircle cx='50' cy='50' r='32' stroke-width='1' opacity='0.5'/%3E%3C/g%3E%3Cg fill='%2310b981' opacity='0.15'%3E%3Cpath d='M50 8 L56 30 L78 22 L66 42 L88 50 L66 58 L78 78 L56 70 L50 92 L44 70 L22 78 L34 58 L12 50 L34 42 L22 22 L44 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2300B477' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='38'/%3E%3Ccircle cx='50' cy='50' r='32' stroke-width='1' opacity='0.5'/%3E%3C/g%3E%3Cg fill='%2300B477' opacity='0.15'%3E%3Cpath d='M50 8 L56 30 L78 22 L66 42 L88 50 L66 58 L78 78 L56 70 L50 92 L44 70 L22 78 L34 58 L12 50 L34 42 L22 22 L44 30 Z'/%3E%3C/g%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -1143,7 +1144,7 @@ body.light-mode .nav-ayah-select option {
     height: 38px;
     border-radius: 50%;
     background: var(--mushaf-accent);
-    color: #0f172a;
+    color: #000A0A;
     display: inline-grid;
     place-items: center;
     font-weight: 700;
@@ -1353,13 +1354,13 @@ body.light-mode .nav-ayah-select option {
 .tajweed-guide-item strong {
     display: block;
     font-size: 0.82rem;
-    color: var(--mushaf-text, #fff);
+    color: var(--mushaf-text, #F5F2E3);
     margin-bottom: 0.2rem;
 }
 
 .tajweed-guide-item p {
     font-size: 0.72rem;
-    color: var(--mushaf-subtext, #94a3b8);
+    color: var(--mushaf-subtext, #A19F91);
     line-height: 1.5;
     margin: 0;
 }
@@ -1367,11 +1368,11 @@ body.light-mode .nav-ayah-select option {
 body.light-mode .tajweed-guide-item,
 [data-mushaf-theme="light"] .tajweed-guide-item {
     background: rgba(0, 0, 0, 0.03);
-    border-color: rgba(0, 0, 0, 0.06);
+    border-color: #E3E2D7;
 }
 
 [data-mushaf-theme="light"] .tajweed-guide-item strong {
-    color: #0f172a;
+    color: #0B1C17;
 }
 
 /* When tajweed is OFF, hide all colors */
@@ -1520,7 +1521,7 @@ body.light-mode .tajweed-guide-item,
 .drawer-buttons button.active,
 .toggle-btn.active {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 #replay-tour-btn {
@@ -1571,7 +1572,7 @@ body.light-mode .tajweed-guide-item,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #F5F2E3;
     background: transparent;
     transition: background 0.15s;
 }
@@ -1634,34 +1635,34 @@ body.light-mode .tajweed-guide-item,
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: #fff;
+    color: #F5F2E3;
     font-size: 1rem;
     font-weight: 700;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .swatch-dark {
-    background: linear-gradient(135deg, #0f172a, #111827);
+    background: linear-gradient(135deg, #000A0A, #021313);
 }
 
 .swatch-warm {
     background: linear-gradient(135deg, #1a1208, #231a0c);
-    border: 3px solid #d4a94e;
+    border: 3px solid #ECAB00;
 }
 
 .swatch-olive {
     background: linear-gradient(135deg, #0a1918, #0d1f1e);
-    border: 3px solid #2dd4bf;
+    border: 3px solid #00B477;
 }
 
 .swatch-sapphire {
     background: linear-gradient(135deg, #080c1a, #0e1225);
-    border: 3px solid #818cf8;
+    border: 3px solid #00787D;
 }
 
 .swatch-light {
-    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-    border: 3px solid #059669;
+    background: linear-gradient(135deg, #FCFAF0, #FFFFFA);
+    border: 3px solid #008956;
 }
 
 /* BOOKMARKS (inside drawer) */
@@ -1681,8 +1682,8 @@ body.light-mode .tajweed-guide-item,
 
 .danger-btn {
     border: none;
-    background: rgba(239, 68, 68, 0.1);
-    color: #f87171;
+    background: rgba(255, 101, 95, 0.1);
+    color: #FF655F;
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
     cursor: pointer;
@@ -1695,7 +1696,7 @@ body.light-mode .tajweed-guide-item,
 }
 
 .danger-btn:hover {
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(255, 101, 95, 0.2);
 }
 
 .danger-btn svg {
@@ -1830,7 +1831,7 @@ body.light-mode .tajweed-guide-item,
 
 .tafsir-tab.active {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 .tafsir-tab.active small {
@@ -2103,7 +2104,7 @@ body.light-mode .tajweed-guide-item,
 
 .word-modal-nav button:hover {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 /* SEARCH MODAL */
@@ -2304,19 +2305,19 @@ body.light-mode .tajweed-guide-item,
 
 .floating-controls button:hover {
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 #mini-close:hover {
-    background: #ef4444;
-    color: #fff;
+    background: #FF655F;
+    color: #F5F2E3;
 }
 
 #mini-play {
     width: 46px;
     height: 46px;
     background: var(--mushaf-accent);
-    color: #fff;
+    color: #F5F2E3;
 }
 
 #mini-play:hover {
@@ -2428,7 +2429,7 @@ body.light-mode .tajweed-guide-item,
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(0, 10, 10, 0.95);
     color: var(--mushaf-accent);
     padding: 12px 18px;
     border-radius: 14px;
@@ -2607,7 +2608,7 @@ body.light-mode .tajweed-guide-item,
 
 .search-highlight {
     background: rgba(255, 213, 79, 0.55);
-    color: #1a1a1a;
+    color: #0B1C17;
     padding: 0 2px;
     border-radius: 3px;
 }
@@ -2670,7 +2671,7 @@ body.light-mode .tajweed-guide-item,
     border: none;
     border-radius: 50px;
     background: linear-gradient(135deg, rgba(var(--mushaf-accent-rgb), 1), rgba(var(--mushaf-accent-rgb), 0.8));
-    color: #fff;
+    color: #F5F2E3;
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
@@ -2687,6 +2688,7 @@ body.light-mode .tajweed-guide-item,
     width: 16px;
     height: 16px;
 }
+
 /* === AYAH QUICK JUMP (in surah banner) === */
 .ayah-quick-jump {
     display: flex;
@@ -2695,61 +2697,102 @@ body.light-mode .tajweed-guide-item,
     margin-top: 1rem;
     justify-content: center;
 }
+
 .ayah-jump-input {
     width: 120px;
     padding: 8px 12px;
-    border: 1px solid var(--mushaf-card-border, rgba(255,255,255,0.1));
+    border: 1px solid var(--mushaf-card-border, rgba(255, 255, 255, 0.1));
     border-radius: 10px;
-    background: var(--mushaf-drawer-bg, rgba(15,23,42,0.6));
-    color: var(--mushaf-text, #f0f5f0);
+    background: var(--mushaf-drawer-bg, rgba(0, 10, 10, 0.6));
+    color: var(--mushaf-text, #F5F2E3);
     font-size: 0.85rem;
     font-family: 'Poppins', sans-serif;
     text-align: center;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
-.ayah-jump-input::placeholder { color: var(--mushaf-text-muted, #64748b); }
+
+.ayah-jump-input::placeholder {
+    color: var(--mushaf-text-muted, #A19F91);
+}
+
 .ayah-jump-input:focus {
     outline: none;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    border-color: #00B477;
+    box-shadow: 0 0 0 3px rgba(0, 180, 119, 0.15);
 }
+
 .ayah-jump-input::-webkit-inner-spin-button,
 .ayah-jump-input::-webkit-outer-spin-button {
-    -webkit-appearance: none; margin: 0;
+    -webkit-appearance: none;
+    margin: 0;
 }
+
 .ayah-jump-btn {
-    width: 38px; height: 38px;
+    width: 38px;
+    height: 38px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #10b981, #06b6d4);
-    color: #fff;
+    background: linear-gradient(135deg, #00B477, #00787D);
+    color: #F5F2E3;
     cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 0.15s, box-shadow 0.2s;
     -webkit-tap-highlight-color: transparent;
 }
-.ayah-jump-btn:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3); }
-.ayah-jump-btn:active { transform: scale(0.95); }
-.ayah-jump-btn svg, .ayah-jump-btn i { width: 18px; height: 18px; }
+
+.ayah-jump-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(0, 180, 119, 0.3);
+}
+
+.ayah-jump-btn:active {
+    transform: scale(0.95);
+}
+
+.ayah-jump-btn svg,
+.ayah-jump-btn i {
+    width: 18px;
+    height: 18px;
+}
+
 body.light-mode .ayah-jump-input {
-    background: rgba(0,0,0,0.04);
-    color: #0f172a;
-    border-color: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.04);
+    color: #0B1C17;
+    border-color: #E3E2D7;
 }
-body.light-mode .ayah-jump-input::placeholder { color: #94a3b8; }
+
+body.light-mode .ayah-jump-input::placeholder {
+    color: #52655F;
+}
+
 [data-mushaf-theme="light"] .ayah-jump-input {
-    background: rgba(0,0,0,0.04);
-    color: #0f172a;
-    border-color: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.04);
+    color: #0B1C17;
+    border-color: #E3E2D7;
 }
-[data-mushaf-theme="light"] .ayah-jump-input::placeholder { color: #94a3b8; }
+
+[data-mushaf-theme="light"] .ayah-jump-input::placeholder {
+    color: #52655F;
+}
 
 /* Highlight animation when jumping to an ayah */
 @keyframes ayahJumpHighlight {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-    50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.2); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 119, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(0, 180, 119, 0.2);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 119, 0);
+    }
 }
-.verse-card.active-ayah, .ayah-marker.active-ayah {
+
+.verse-card.active-ayah,
+.ayah-marker.active-ayah {
     animation: ayahJumpHighlight 2s ease;
 }

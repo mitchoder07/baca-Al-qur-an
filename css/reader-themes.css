@@ -3,7 +3,6 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 
-/* Override all arabic font references to Noto Naskh Arabic */
 .verse-arabic,
 .ayah-arabic,
 .bismillah-header,
@@ -11,504 +10,485 @@
 .modal-arabic,
 .surah-english,
 .bookmark-arabic {
-    font-family: "Noto Naskh Arabic", "Amiri", serif !important;
+  font-family: "Noto Naskh Arabic", "Amiri", serif !important;
 }
 
 .swatch-olive {
-    background: linear-gradient(135deg, #0d1c1b, #0f2928) !important;
+  background: linear-gradient(135deg, #021313, #00787D) !important;
 }
 
 .reader-content[data-theme="olive"] {
-    background: linear-gradient(180deg, #0a1918, #0d1f1e) !important;
-    color: #d4e8e6 !important;
+  background: linear-gradient(180deg, #000A0A, #021313) !important;
+  color: #F5F2E3 !important;
 
-    --reader-accent: #2dd4bf;
-    --reader-accent-rgb: 45, 212, 191;
-    --reader-text: #e8f5f4;
-    --reader-subtext: #8fb5b2;
-    --reader-arabic: #f0faf9;
-    --reader-card-bg: rgba(45, 212, 191, 0.04);
-    --reader-card-border: rgba(45, 212, 191, 0.1);
-    --reader-header-border: rgba(45, 212, 191, 0.1);
-    --reader-tool-bg: rgba(45, 212, 191, 0.07);
-    --reader-drawer-bg: #0d1f1e;
+  --reader-accent: #00B477;
+  --reader-accent-rgb: 0, 180, 119;
+  --reader-text: #F5F2E3;
+  --reader-subtext: #A19F91;
+  --reader-arabic: #F5F2E3;
+  --reader-card-bg: rgba(0, 180, 119, 0.04);
+  --reader-card-border: rgba(0, 180, 119, 0.1);
+  --reader-header-border: rgba(0, 180, 119, 0.1);
+  --reader-tool-bg: rgba(0, 180, 119, 0.07);
+  --reader-drawer-bg: #021313;
 }
 
 /* SAPPHIRE THEME */
 
 .swatch-sapphire {
-    background: linear-gradient(135deg, #0c0f1d, #111827);
-    border-color: rgba(99, 102, 241, 0.2) !important;
+  background: linear-gradient(135deg, #000A0A, #021313);
+  border-color: rgba(0, 120, 125, 0.2) !important;
 }
 
 .reader-content[data-theme="sapphire"] {
-    background: linear-gradient(180deg, #080c1a, #0e1225) !important;
-    color: #c7d2fe !important;
+  background: linear-gradient(180deg, #000A0A, #021313) !important;
+  color: #F5F2E3 !important;
 
-    --reader-accent: #818cf8;
-    --reader-accent-rgb: 129, 140, 248;
-    --reader-text: #e0e7ff;
-    --reader-subtext: #7c86b5;
-    --reader-arabic: #f0f4ff;
-    --reader-card-bg: rgba(129, 140, 248, 0.05);
-    --reader-card-border: rgba(129, 140, 248, 0.12);
-    --reader-header-border: rgba(129, 140, 248, 0.12);
-    --reader-tool-bg: rgba(129, 140, 248, 0.08);
-    --reader-drawer-bg: #0e1225;
+  --reader-accent: #00787D;
+  --reader-accent-rgb: 0, 120, 125;
+  --reader-text: #F5F2E3;
+  --reader-subtext: #A19F91;
+  --reader-arabic: #F5F2E3;
+  --reader-card-bg: rgba(0, 120, 125, 0.05);
+  --reader-card-border: rgba(0, 120, 125, 0.12);
+  --reader-header-border: rgba(0, 120, 125, 0.12);
+  --reader-tool-bg: rgba(0, 120, 125, 0.08);
+  --reader-drawer-bg: #021313;
 }
 
 .reader-content[data-theme="sapphire"] .bismillah-header {
-    color: var(--reader-accent);
+  color: var(--reader-accent);
 }
 
 .reader-content[data-theme="sapphire"] #audio-play-bton {
-    background: linear-gradient(135deg, #818cf8, #6366f1);
+  background: linear-gradient(135deg, #00787D, #008956);
 }
 
 .reader-content[data-theme="sapphire"] #audio-progress2 {
-    accent-color: #818cf8;
+  accent-color: #00787D;
 }
 
-/* THEME PANEL: add sapphire swatch layout support */
+/* THEME PANEL */
 
 .theme-swatches {
-    display: flex;
-    gap: 0.7rem;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
 }
 
 /* VERSE HIGHLIGHT ANIMATION */
 
 @keyframes verseHighlight {
-    0% {
-        border-color: rgba(var(--reader-accent-rgb), 0.9);
-        box-shadow: 0 0 0 0 rgba(var(--reader-accent-rgb), 0.35);
-        background: rgba(var(--reader-accent-rgb), 0.12);
-    }
+  0% {
+    border-color: rgba(var(--reader-accent-rgb), 0.9);
+    box-shadow: 0 0 0 0 rgba(var(--reader-accent-rgb), 0.35);
+    background: rgba(var(--reader-accent-rgb), 0.12);
+  }
 
-    35% {
-        border-color: rgba(var(--reader-accent-rgb), 1);
-        box-shadow: 0 0 0 7px rgba(var(--reader-accent-rgb), 0.12);
-        background: rgba(var(--reader-accent-rgb), 0.18);
-    }
+  35% {
+    border-color: rgba(var(--reader-accent-rgb), 1);
+    box-shadow: 0 0 0 7px rgba(var(--reader-accent-rgb), 0.12);
+    background: rgba(var(--reader-accent-rgb), 0.18);
+  }
 
-    100% {
-        border-color: var(--reader-card-border);
-        box-shadow: 0 0 0 0 rgba(var(--reader-accent-rgb), 0);
-        background: transparent;
-    }
+  100% {
+    border-color: var(--reader-card-border);
+    box-shadow: 0 0 0 0 rgba(var(--reader-accent-rgb), 0);
+    background: transparent;
+  }
 }
 
 .verse-card.verse-active {
-    animation: verseHighlight 1.8s ease forwards;
+  animation: verseHighlight 1.8s ease forwards;
 }
 
-/* READER THEME — sticky wrapper keeps panel with button */
+/* READER THEME */
 
 .reader-theme-wrap {
-    position: sticky;
-    top: 0;
-    float: left;
-    z-index: 2000;
+  position: sticky;
+  top: 0;
+  float: left;
+  z-index: 2000;
 }
 
 #reader-theme-btn {
-    border: none;
-    width: 45px;
-    height: 45px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, color 0.2s;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
 }
 
 #reader-theme-btn:hover {
-    background: rgba(var(--reader-accent-rgb), 0.15);
+  background: rgba(var(--reader-accent-rgb), 0.15);
 }
 
-/* READER THEME PANEL — anchored below the sticky button */
-
 #reader-theme-panel {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    background: #111827;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    padding: 1rem 1.1rem;
-    z-index: 9999;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    animation: themePanelIn 0.18s ease;
-    min-width: 220px;
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #021313;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  z-index: 9999;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  animation: themePanelIn 0.18s ease;
+  min-width: 220px;
 }
 
 #reader-theme-panel.open {
-    display: block;
+  display: block;
 }
 
 @keyframes themePanelIn {
-    from {
-        opacity: 0;
-        transform: translateY(-6px) scale(0.97);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .theme-panel-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #64748b;
-    margin-bottom: 0.8rem;
-    font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #A19F91;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
 }
 
 .theme-swatch-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .theme-swatch {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
 .theme-swatch:hover {
-    transform: scale(1.08);
+  transform: scale(1.08);
 }
 
 .theme-swatch.active {
-    border-color: var(--reader-accent, #10b981) !important;
+  border-color: var(--reader-accent, #00B477) !important;
 }
 
 .swatch-dark {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
+  background: linear-gradient(135deg, #000A0A, #021313);
 }
 
 .swatch-warm {
-    background: linear-gradient(135deg, #1a1208, #3d2a0a);
+  background: linear-gradient(135deg, #412F0D, #EA7D12);
 }
 
-/* NOTE: .swatch-olive is NOT redefined here. It's already set above
-   (with !important) at the top of this file. A second plain
-   .swatch-olive rule used to exist here, but !important always wins
-   over a non-important rule regardless of source order, so that
-   second block had zero visual effect — pure dead code. Removed. */
 .swatch-light {
-    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-    border-color: rgba(0, 0, 0, 0.14) !important;
+  background: linear-gradient(135deg, #FCFAF0, #FFFFFA);
+  border-color: rgba(0, 0, 0, 0.14) !important;
 }
 
 .swatch-label {
-    font-size: 0.65rem;
-    color: #94a3b8;
-    font-weight: 600;
-    white-space: nowrap;
+  font-size: 0.65rem;
+  color: #A19F91;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* FILTER DROPDOWN (beside search) */
+/* FILTER DROPDOWN */
 
 @keyframes filterDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #explorer-filter-btn {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    border: none;
-    border-radius: 12px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    line-height: 1;
-    transition: background 0.2s;
-    z-index: 3;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(0, 180, 119, 0.12);
+  color: #00B477;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transition: background 0.2s;
+  z-index: 3;
 }
 
 #explorer-filter-btn i,
 #explorer-filter-btn svg {
-    display: block;
-    width: 18px;
-    height: 18px;
-    margin: 0;
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
 }
 
 #explorer-filter-btn:hover,
 #explorer-filter-btn.filter-active {
-    background: rgba(16, 185, 129, 0.28);
+  background: rgba(0, 180, 119, 0.28);
 }
 
 #filter-dropdown {
-    display: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    width: min(440px, 96vw);
-    background: #111827;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    padding: 1.3rem;
-    z-index: 200;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    animation: filterDrop 0.2s ease;
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(440px, 96vw);
+  background: #021313;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.3rem;
+  z-index: 200;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  animation: filterDrop 0.2s ease;
 }
 
 #filter-dropdown.open {
-    display: block;
+  display: block;
 }
 
 .filter-section-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #64748b;
-    margin: 1rem 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #A19F91;
+  margin: 1rem 0 0.5rem;
 }
 
 .filter-section-label:first-child {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .filter-pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    max-height: 110px;
-    overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-height: 110px;
+  overflow-y: auto;
 }
 
 .fpill {
-    border: none;
-    padding: 0.38rem 0.85rem;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-    transition: background 0.18s, color 0.18s;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
+  border: none;
+  padding: 0.38rem 0.85rem;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #A19F91;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .fpill svg {
-    width: 14px;
-    height: 14px;
+  width: 14px;
+  height: 14px;
 }
 
 .fpill:hover {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+  background: rgba(0, 180, 119, 0.12);
+  color: #00B477;
 }
 
 .fpill.active {
-    background: rgba(16, 185, 129, 0.22);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(0, 180, 119, 0.22);
+  color: #00B477;
+  border: 1px solid rgba(0, 180, 119, 0.4);
 }
 
 .filter-clear-row {
-    margin-top: 1rem;
-    text-align: right;
+  margin-top: 1rem;
+  text-align: right;
 }
 
-/* .filter-loading / .filter-error are defined once, further down
-   this file, in the "FILTER LOADING / ERROR" section. */
-
 #filter-clear-btn {
-    border: none;
-    background: transparent;
-    color: #64748b;
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    transition: color 0.18s;
+  border: none;
+  background: transparent;
+  color: #A19F91;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.18s;
 }
 
 #filter-clear-btn:hover {
-    color: #ef4444;
+  color: #FF655F;
 }
 
-/* ── LIGHT MODE ──
-   This whole panel (#filter-dropdown and its contents) had no
-   light-mode styling at all, so it stayed hardcoded dark even when
-   the rest of the page switched to light mode. This block fixes
-   that, following the same color pairs used everywhere else in the
-   light-mode overrides (e.g. #ffffff panels, #0f172a text,
-   rgba(0,0,0,X) borders, #059669 for the active/hover green). */
+/* LIGHT MODE */
 body.light-mode #filter-dropdown {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.08);
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+  background: #FFFFFA;
+  border-color: #E3E2D7;
+  box-shadow: 0 20px 50px rgba(11, 28, 23, 0.14);
 }
 
 body.light-mode .filter-section-label {
-    color: #94a3b8;
+  color: #52655F;
 }
 
 body.light-mode .fpill {
-    background: rgba(0, 0, 0, 0.04);
-    color: #475569;
+  background: rgba(0, 0, 0, 0.04);
+  color: #52655F;
 }
 
 body.light-mode .fpill:hover {
-    background: rgba(16, 185, 129, 0.1);
-    color: #059669;
+  background: rgba(0, 137, 86, 0.1);
+  color: #008956;
 }
 
 body.light-mode .fpill.active {
-    background: rgba(16, 185, 129, 0.15);
-    color: #059669;
-    border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(0, 137, 86, 0.15);
+  color: #008956;
+  border-color: rgba(0, 137, 86, 0.35);
 }
 
 body.light-mode #filter-clear-btn {
-    color: #94a3b8;
+  color: #52655F;
 }
 
 body.light-mode #filter-clear-btn:hover {
-    color: #dc2626;
+  color: #E70000;
 }
 
 #filter-clear-btn svg {
-    width: 14px;
-    height: 14px;
+  width: 14px;
+  height: 14px;
 }
 
 #surah-search {
-    padding-right: 62px;
+  padding-right: 62px;
 }
 
 /* ANIMATED PLACEHOLDER */
 
 @keyframes placeholderFade {
-    0% {
-        opacity: 0;
-        transform: translateY(5px);
-    }
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
 
-    18% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  18% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-    78% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-    100% {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
 }
 
 #surah-search::placeholder {
-    transition: none;
+  transition: none;
 }
 
 #surah-search.ph-anim::placeholder {
-    animation: placeholderFade 2.8s ease forwards;
+  animation: placeholderFade 2.8s ease forwards;
 }
 
 /* SITE-WIDE LIGHT MODE */
 
 body.light-mode {
-    --dark: #f8fafc;
-    --dark-light: #ffffff;
-    --white: #0f172a;
-    --text: #475569;
-    --border: rgba(0, 0, 0, 0.08);
-    background: #f1f5f9;
-    color: #0f172a;
+  --dark: #FCFAF0;
+  --dark-light: #FFFFFA;
+  --white: #0B1C17;
+  --text: #52655F;
+  --border: #E3E2D7;
+  background: #FCFAF0;
+  color: #0B1C17;
 }
 
 body.light-mode .navbar {
-    background: rgba(248, 250, 252, 0.9);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(252, 250, 240, 0.9);
+  border-bottom: 1px solid #E3E2D7;
 }
 
 body.light-mode .nav-links a {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .nav-links a:hover {
-    color: var(--primary);
+  color: var(--primary);
 }
 
 body.light-mode .logo {
-    color: var(--primary);
+  color: var(--primary);
 }
 
 body.light-mode .nav-actions button {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
-/* Hero */
 body.light-mode .hero {
-    background: #f8fafc;
+  background: #FCFAF0;
 }
 
 body.light-mode .hero h1 {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .hero p {
-    color: #475569;
+  color: #52655F;
 }
 
 body.light-mode .bg-glow {
-    opacity: 0.06;
+  opacity: 0.06;
 }
 
-/* Buttons that were white text on dark bg */
 body.light-mode .btn-secondary {
-    color: #0f172a;
-    border-color: rgba(0, 0, 0, 0.15);
+  color: #0B1C17;
+  border-color: #E3E2D7;
 }
 
 body.light-mode .hero-badge {
-    color: var(--primary);
+  color: var(--primary);
 }
 
-/* Cards */
 body.light-mode .ayah-card,
 body.light-mode .audio-player,
 body.light-mode .surah-card,
@@ -517,9 +497,9 @@ body.light-mode .journey-card,
 body.light-mode .reciter-card,
 body.light-mode .continue-card,
 body.light-mode .reflection-card {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.07);
-    color: #0f172a;
+  background: #FFFFFA;
+  border-color: #E3E2D7;
+  color: #0B1C17;
 }
 
 body.light-mode .surah-card h3,
@@ -530,11 +510,11 @@ body.light-mode .reciter-card h3,
 body.light-mode .journey-card p,
 body.light-mode .reciter-card span,
 body.light-mode .reflection-card blockquote {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .ayah-arabic {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .ayah-translation,
@@ -544,285 +524,275 @@ body.light-mode .section-header p,
 body.light-mode #continue-ayah,
 body.light-mode .continue-meta,
 body.light-mode .progress-text {
-    color: #475569;
+  color: #52655F;
 }
 
 body.light-mode #continue-surah {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .surah-english {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
-/* Audio player controls */
 body.light-mode .audio-btn,
 body.light-mode .audio-small-btn {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode .audio-btn:hover {
-    background: var(--primary);
-    color: #fff;
+  background: var(--primary);
+  color: #FFFFFA;
 }
 
 body.light-mode #reciter-select option {
-    background: #fff;
-    color: #0f172a;
+  background: #FFFFFA;
+  color: #0B1C17;
 }
 
 body.light-mode #reciter-select {
-    background: #64748b;
+  background: #52655F;
 }
 
 body.light-mode .audio-progress {
-    background: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 body.light-mode .audio-time {
-    color: #64748b;
+  color: #52655F;
 }
 
-/* Section headers */
 body.light-mode .section-header h2 {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
-/* Explorer search */
 body.light-mode .explorer-search input {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.1);
-    color: #0f172a;
+  background: #FFFFFA;
+  border-color: #E3E2D7;
+  color: #0B1C17;
 }
 
 body.light-mode .explorer-search input::placeholder {
-    color: #94a3b8;
+  color: #52655F;
 }
 
-/* Search modal */
 body.light-mode .search-container {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.08);
+  background: #FFFFFA;
+  border-color: #E3E2D7;
 }
 
 body.light-mode .search-header {
-    border-color: rgba(0, 0, 0, 0.06);
+  border-color: #E3E2D7;
 }
 
 body.light-mode .search-header input {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .search-item:hover {
-    background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 body.light-mode .close-search {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
-/* Surah modal */
 body.light-mode .surah-modal-content {
-    background: #ffffff;
+  background: #FFFFFA;
 }
 
 body.light-mode .surah-modal-close {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode #modal-surah-name {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .modal-meta {
-    color: #64748b;
+  color: #52655F;
 }
 
-/* Floating player */
 body.light-mode .floating-player {
-    background: rgba(248, 250, 252, 0.95);
-    border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(252, 250, 240, 0.95);
+  border-color: #E3E2D7;
 }
 
 body.light-mode #floating-surah {
-    color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode #floating-ayah {
-    color: #64748b;
+  color: #52655F;
 }
 
 body.light-mode .floating-controls button {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode #mini-play {
-    background: var(--primary);
-    color: #fff;
+  background: var(--primary);
+  color: #FFFFFA;
 }
 
-/* Progress bar */
 body.light-mode .progress-bar {
-    background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.06);
 }
 
-/* Topic / journey cards */
 body.light-mode .topic-card svg {
-    color: var(--primary);
+  color: var(--primary);
 }
 
 body.light-mode .journey-card button {
-    background: var(--primary);
-    color: #fff;
+  background: var(--primary);
+  color: #FFFFFA;
 }
 
-/* MINI SETTINGS DRAWER (floating player) */
+/* MINI SETTINGS DRAWER */
 
 #mini-settings-btn {
-    width: 42px;
-    height: 42px;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    background: #1e293b;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #021313;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
 }
 
 #mini-settings-btn:hover {
-    background: #10b981;
+  background: #00B477;
+  color: var(--dark);
 }
 
 #mini-settings-btn svg {
-    width: 16px;
-    height: 16px;
-    pointer-events: none;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
 }
 
 #mini-settings-drawer {
-    display: none;
-    width: 100%;
-    padding: 0.8rem 0 0.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    margin-top: 0.6rem;
-    animation: miniDrawerIn 0.18s ease;
+  display: none;
+  width: 100%;
+  padding: 0.8rem 0 0.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.6rem;
+  animation: miniDrawerIn 0.18s ease;
 }
 
 #mini-settings-drawer.open {
-    display: block;
+  display: block;
 }
 
 @keyframes miniDrawerIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .mini-drawer-section {
-    margin-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
 }
 
 .mini-drawer-section:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .mini-drawer-label {
-    display: block;
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #64748b;
-    margin-bottom: 0.4rem;
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #A19F91;
+  margin-bottom: 0.4rem;
 }
 
 .mini-drawer-row {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .mini-drawer-row button {
-    border: none;
-    padding: 0.38rem 0.8rem;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #cbd5e1;
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-    transition: background 0.18s, color 0.18s;
-    font-family: inherit;
+  border: none;
+  padding: 0.38rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s;
+  font-family: inherit;
 }
 
 .mini-drawer-row button:hover,
 .mini-drawer-row button.active {
-    background: rgba(16, 185, 129, 0.22);
-    color: #10b981;
+  background: rgba(0, 180, 119, 0.22);
+  color: #00B477;
 }
 
-/* Floating player needs column layout to accommodate the drawer */
 .floating-player.active {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-/* The original info + controls sit in a row */
 .floating-player-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
-/* Light mode adjustments for mini drawer */
 body.light-mode #mini-settings-btn {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode #mini-settings-drawer {
-    border-top-color: rgba(0, 0, 0, 0.08);
+  border-top-color: #E3E2D7;
 }
 
 body.light-mode .mini-drawer-label {
-    color: #94a3b8;
+  color: #52655F;
 }
 
 body.light-mode .mini-drawer-row button {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode .mini-drawer-row button:hover,
 body.light-mode .mini-drawer-row button.active {
-    background: rgba(16, 185, 129, 0.15);
-    color: #059669;
+  background: rgba(0, 137, 86, 0.15);
+  color: #008956;
 }
 
 /* FILTER LOADING / ERROR */
 
 .filter-loading,
 .filter-error {
-    font-size: 0.8rem;
-    color: #64748b;
-    padding: 0.3rem 0.2rem;
-    font-style: italic;
+  font-size: 0.8rem;
+  color: #A19F91;
+  padding: 0.3rem 0.2rem;
+  font-style: italic;
 }
 
 .filter-error {
-    color: #f87171;
+  color: #FF655F;
 }

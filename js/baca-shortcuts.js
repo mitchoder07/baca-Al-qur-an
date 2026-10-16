@@ -101,7 +101,7 @@
           flex-direction: column;
           gap: 6px;
           padding: 8px;
-          background: rgba(15, 23, 42, 0.6);
+          background: rgba(0, 10, 10, 0.6);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           border-radius: 16px;
@@ -128,7 +128,7 @@
           background: none;
           border: none;
           border-radius: 10px;
-          color: #64748b;
+          color: #A19F91;
           cursor: pointer;
           font-family: 'Poppins', sans-serif;
           font-size: 0.75rem;
@@ -143,12 +143,12 @@
           flex-shrink: 0;
         }
         .baca-shortcut-pill:hover {
-          background: rgba(16, 185, 129, 0.1);
-          color: #34d399;
+          background: rgba(0, 180, 119, 0.1);
+          color: #00B477;
         }
         .baca-shortcut-pill.active {
-          background: rgba(16, 185, 129, 0.15);
-          color: #10b981;
+          background: rgba(0, 180, 119, 0.15);
+          color: #00B477;
         }
         .baca-shortcut-label {
           max-width: 0;
@@ -188,22 +188,22 @@
         .baca-shortcuts-nav.minimized .baca-shortcut-toggle .icon-expand { display: block; }
 
         body.light-mode .baca-shortcuts-nav {
-          background: rgba(255, 255, 255, 0.7);
-          border-color: rgba(0, 0, 0, 0.06);
+          background: rgba(255, 255, 250, 0.7);
+          border-color: #E3E2D7;
         }
         body.light-mode .baca-shortcut-pill {
-          color: #94a3b8;
+          color: #52655F;
         }
         body.light-mode .baca-shortcut-pill:hover {
-          background: rgba(16, 185, 129, 0.1);
-          color: #059669;
+          background: rgba(0, 137, 86, 0.1);
+          color: #008956;
         }
         body.light-mode .baca-shortcut-pill.active {
-          background: rgba(16, 185, 129, 0.12);
-          color: #059669;
+          background: rgba(0, 137, 86, 0.12);
+          color: #008956;
         }
         body.light-mode .baca-shortcut-toggle {
-          border-top-color: rgba(0, 0, 0, 0.06);
+          border-top-color: #E3E2D7;
         }
 
         @media (max-width: 768px) {

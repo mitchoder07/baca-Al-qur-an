@@ -5,18 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PWA -->
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="Have questions about the Qur'an? Ask Baca AI — your knowledgeable companion for verses, surahs, meanings, and more. Warm, respectful, and helpful.">
+    <meta name="theme-color" content="#000A0A">
+    <meta name="description"
+        content="Read the Qur'an with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant.">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" href="/images/icons/icon.svg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Baca">
     <meta name="mobile-web-app-capable" content="yes">
-    <!-- New logo styles + Reem Kufi font + green gradient -->
-    <link rel="stylesheet" href="/css/baca-logo.css">
-    <title>Baca — Ask AI About the Qur'an</title>
+    <title>Ask Baca AI - Baca</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -26,22 +26,23 @@
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/shared-nav.css">
+    <link rel="stylesheet" href="css/baca-logo.css">
     <style>
         :root {
-            --primary: #10b981;
-            --dark: #0f172a;
-            --dark-light: #1e293b;
-            --white: #ffffff;
-            --text: #cbd5e1;
+            --primary: #00B477;
+            --dark: #000A0A;
+            --dark-light: #021313;
+            --white: #F5F2E3;
+            --text: #A19F91;
             --border: rgba(255, 255, 255, 0.08);
         }
 
         body.light-mode {
-            --dark: #f8fafc;
-            --dark-light: #ffffff;
-            --white: #0f172a;
-            --text: #475569;
-            --border: rgba(0, 0, 0, 0.08);
+            --dark: #FCFAF0;
+            --dark-light: #FFFFFA;
+            --white: #0B1C17;
+            --text: #52655F;
+            --border: #E3E2D7;
             background: var(--dark);
             color: var(--white);
         }
@@ -58,7 +59,7 @@
             color: var(--white);
             overflow: hidden;
             /* FIX (mobile bottom content cut off): 100vh on mobile browsers is
-               calculated as the viewport height with the address bar HIDDEN —
+               calculated as the viewport height with the address bar HIDDEN -
                the largest possible size. On first load (address bar visible),
                the real visible area is shorter than that, so with a fixed
                height + overflow:hidden the bottom of the page (chat input +
@@ -94,7 +95,7 @@
         .glow-2 {
             width: 350px;
             height: 350px;
-            background: #0ea5e9;
+            background: #00787D;
             right: -120px;
             top: 30%;
         }
@@ -102,7 +103,7 @@
         .glow-3 {
             width: 300px;
             height: 300px;
-            background: #14b8a6;
+            background: #008956;
             bottom: -100px;
             left: 40%;
         }
@@ -132,18 +133,18 @@
             height: 70px;
             margin: 0 auto 1rem;
             border-radius: 50%;
-            background: #10b981;
+            background: linear-gradient(135deg, #00B477, #00787D, #008956);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2rem;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 180, 119, 0.3);
         }
 
         .chat-welcome h1 {
             font-size: 1.8rem;
             margin-bottom: 0.5rem;
-            background: #10b981;
+            background: linear-gradient(135deg, #00B477, #00787D);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -175,7 +176,7 @@
         }
 
         .suggestion-chip:hover {
-            background: rgba(16, 185, 129, 0.15);
+            background: rgba(0, 180, 119, 0.15);
             border-color: var(--primary);
             color: var(--primary);
         }
@@ -203,8 +204,8 @@
         }
 
         .msg.ai .msg-avatar {
-            background: #10b981;
-            color: #fff;
+            background: linear-gradient(135deg, #00B477, #00787D);
+            color: #F5F2E3;
         }
 
         .msg.user .msg-avatar {
@@ -231,7 +232,7 @@
 
         .msg.user .msg-bubble {
             background: var(--primary);
-            color: #fff;
+            color: #F5F2E3;
             border-top-right-radius: 4px;
         }
 
@@ -252,7 +253,8 @@
             font-size: 0.85rem;
         }
 
-        .msg-bubble ul, .msg-bubble ol {
+        .msg-bubble ul,
+        .msg-bubble ol {
             margin: 0.4rem 0;
             padding-left: 1.3rem;
         }
@@ -318,12 +320,12 @@
                sits in that inset area on many Android and iOS devices. */
             padding-bottom: calc(1rem + env(safe-area-inset-bottom));
             border-top: 1px solid var(--border);
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(0, 10, 10, 0.85);
             backdrop-filter: blur(20px);
         }
 
         body.light-mode .chat-input-area {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(252, 250, 240, 0.92);
         }
 
         .chat-input-wrap {
@@ -361,7 +363,9 @@
             height: 46px;
             border: none;
             border-radius: 14px;
-            background: #10b981;
+            background: linear-gradient(135deg, #00B477, #00787D);
+            color: #F5F2E3;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -484,24 +488,7 @@
                 padding: 0.35rem 0.6rem;
             }
         }
-    </style>    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://baca-al-qur-an.vercel.app/ask.html">
-    <meta property="og:title" content="Baca — Ask AI About the Qur'an">
-    <meta property="og:description" content="Have questions about the Qur'an? Ask Baca AI — your knowledgeable companion for verses, surahs, meanings, and more. Warm, respectful, and helpful.">
-    <meta property="og:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Baca — Read the Qur'an">
-    <meta property="og:locale" content="en_US">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://baca-al-qur-an.vercel.app/ask.html">
-    <meta name="twitter:title" content="Baca — Ask AI About the Qur'an">
-    <meta name="twitter:description" content="Have questions about the Qur'an? Ask Baca AI — your knowledgeable companion for verses, surahs, meanings, and more. Warm, respectful, and helpful.">
-    <meta name="twitter:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
-    <meta name="twitter:site" content="@m1tch0d3r">
-    <meta name="twitter:creator" content="@m1tch0d3r">
+    </style>
 </head>
 
 <body>
@@ -512,7 +499,35 @@
     <header class="navbar">
         <a href="index.html" class="logo"
             style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
-            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36" loading="eager">
+            <svg class="baca-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z"
+                    fill="url(#askLogoGrad)" opacity="0.18" />
+                <path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z"
+                    stroke="url(#askLogoGrad)" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="24" y1="14" x2="24" y2="38" stroke="url(#askLogoGrad)" stroke-width="1.5"
+                    stroke-linecap="round" />
+                <path d="M24 4L25.5 8.5L30 9L26.5 12L28 16.5L24 14L20 16.5L21.5 12L18 9L22.5 8.5L24 4Z"
+                    fill="url(#askLogoGrad)" opacity="0.9" />
+                <line x1="12" y1="18" x2="20" y2="17" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="12" y1="22" x2="20" y2="21" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="12" y1="26" x2="20" y2="25" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="28" y1="17" x2="36" y2="18" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="28" y1="21" x2="36" y2="22" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="28" y1="25" x2="36" y2="26" stroke="url(#askLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <defs>
+                    <linearGradient id="askLogoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#00B477" />
+                        <stop offset="0.5" stop-color="#00787D" />
+                        <stop offset="1" stop-color="#ECAB00" />
+                    </linearGradient>
+                </defs>
+            </svg>
             <span class="logo-text">Baca</span>
         </a>
 
@@ -567,7 +582,7 @@
         let isWaiting = false;
 
         // ============================================================
-        // formatBacaMarkdown() — same logic as js/chat-widget.js's copy
+        // formatBacaMarkdown() - same logic as js/chat-widget.js's copy
         // of this function; keep both in sync if you change one.
         // Single asterisks render as bold (not italic) to match how the
         // model actually uses them, same convention as WhatsApp/Slack.
@@ -613,8 +628,8 @@
                 if (isLight) {
                     document.body.classList.add('light-mode');
                     themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
-                    themeBtn.style.background = '#f1f5f9';
-                    themeBtn.style.color = '#0f172a';
+                    themeBtn.style.background = '#E6F6F1';
+                    themeBtn.style.color = '#0B1C17';
                 } else {
                     document.body.classList.remove('light-mode');
                     themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
@@ -659,37 +674,12 @@
             addMessage('user', message);
             chatInput.value = '';
 
-            // Add typing indicator with jovial rotating messages
+            // Add typing indicator
             const typingEl = document.createElement('div');
             typingEl.className = 'msg ai';
-            typingEl.innerHTML = '<div class="msg-avatar"><i class="fa-solid fa-robot"></i></div><div class="msg-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div><span class="typing-text" style="font-size:0.78rem;color:#94a3b8;font-style:italic;margin-left:0.5rem;">Bismillah\u2026</span></div>';
+            typingEl.innerHTML = '<div class="msg-avatar"><i class="fa-solid fa-robot"></i></div><div class="msg-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>';
             chatContainer.appendChild(typingEl);
             chatContainer.scrollTop = chatContainer.scrollHeight;
-
-            // Rotate through jovial/Islamic thinking messages
-            const thinkingMessages = [
-                'Bismillah\u2026',
-                'Thinking\u2026',
-                'Reflecting on that\u2026',
-                'Consulting the verses\u2026',
-                'Almost there\u2026',
-                'Just a sec\u2026',
-                'Pondering your question\u2026',
-                'Seeking the right answer\u2026',
-                'A moment, in shaa Allah\u2026',
-                'Gathering thoughts\u2026',
-            ];
-            let msgIdx = 0;
-            const typingTextEl = typingEl.querySelector('.typing-text');
-            const typingInterval = setInterval(() => {
-                msgIdx = (msgIdx + 1) % thinkingMessages.length;
-                if (typingTextEl) {
-                    typingTextEl.style.animation = 'none';
-                    typingTextEl.offsetHeight;
-                    typingTextEl.textContent = thinkingMessages[msgIdx];
-                    typingTextEl.style.animation = 'fadeIn 0.4s ease';
-                }
-            }, 2500);
 
             try {
                 const response = await fetch('/api/chat', {
@@ -701,7 +691,6 @@
                 const data = await response.json();
 
                 // Remove typing indicator
-                clearInterval(typingInterval);
                 typingEl.remove();
 
                 if (data.reply) {
@@ -716,7 +705,6 @@
                     addMessage('ai', errMsg);
                 }
             } catch (error) {
-                clearInterval(typingInterval);
                 typingEl.remove();
                 addMessage('ai', 'Connection error. Make sure the Baca server is running. <br><br>If you are viewing this as a static file, the AI chat requires the Node.js server. Run <code>node server.js</code> in the baca folder and open <code>http://localhost:3000/ask</code>.', true);
             } finally {
@@ -746,62 +734,8 @@
     <script src="js/shared-nav.js"></script>
     <script src="js/jumuah.js"></script>
 
-    <!-- PWA: Service Worker + install prompt -->
+    <!-- PWA: Service Worker registration + install prompt -->
     <script src="/js/pwa-register.js"></script>
-
-    <!-- Professional scroll-to-top -->
-    <script>
-    (function () {
-        'use strict';
-        var btn = null;
-        var visible = false;
-        var SHOW_AFTER = 300;
-
-        function createBtn() {
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.setAttribute('aria-label', 'Scroll to top');
-            btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:42px;height:42px;border-radius:50%;border:none;background:rgba(15,23,42,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#10b981;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(16px) scale(0.7);transition:opacity 0.3s cubic-bezier(0.34,1.56,0.64,1),transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease;z-index:3000;box-shadow:0 4px 16px rgba(0,0,0,0.3),0 0 0 1px rgba(52,211,153,0.15) inset,0 0 20px rgba(16,185,129,0.15);-webkit-tap-highlight-color:transparent;';
-            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:block;"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
-            document.body.appendChild(btn);
-
-            btn.addEventListener('click', function () {
-                var startY = window.scrollY;
-                if (startY === 0) return;
-                var startTime = performance.now();
-                var duration = Math.min(500, Math.max(300, startY / 3));
-                function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-                function step(now) {
-                    var progress = Math.min((now - startTime) / duration, 1);
-                    window.scrollTo(0, startY * (1 - ease(progress)));
-                    if (progress < 1) requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-            });
-        }
-
-        function update() {
-            var scrollY = window.scrollY;
-            if (!btn) createBtn();
-            if (scrollY > SHOW_AFTER && !visible) {
-                btn.style.opacity = '1';
-                btn.style.pointerEvents = 'auto';
-                btn.style.transform = 'translateY(0) scale(1)';
-                visible = true;
-            } else if (scrollY <= SHOW_AFTER && visible) {
-                btn.style.opacity = '0';
-                btn.style.pointerEvents = 'none';
-                btn.style.transform = 'translateY(16px) scale(0.7)';
-                visible = false;
-            }
-        }
-
-        window.addEventListener('scroll', function () {
-            requestAnimationFrame(update);
-        }, { passive: true });
-        update();
-    })();
-    </script>
 </body>
 
 </html>

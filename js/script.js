@@ -347,15 +347,15 @@ const JUZ_STARTS = [
 
 const readerThemes = {
     dark: {
-        bg: "linear-gradient(180deg,#0f172a,#111827)",
+        bg: "linear-gradient(180deg,#000A0A,#021313)",
         card: "rgba(255,255,255,0.04)", cardBorder: "rgba(255,255,255,0.08)",
-        text: "#ffffff", subtext: "#cbd5e1", arabic: "#ffffff",
-        accent: "#10b981", accentRgb: "16,185,129",
-        toolBg: "rgba(255,255,255,0.05)", drawerBg: "#111827",
-        numBg: "linear-gradient(135deg,#34d399,#10b981)", numColor: "#111827",
-        bismillah: "#10b981",
-        themeBtn: { bg: "rgba(255,255,255,0.06)", color: "#fff" },
-        panel: { bg: "#111827", border: "rgba(255,255,255,0.1)", label: "#64748b" },
+        text: "#F5F2E3", subtext: "#A19F91", arabic: "#F5F2E3",
+        accent: "#00B477", accentRgb: "0,180,119",
+        toolBg: "rgba(255,255,255,0.05)", drawerBg: "#021313",
+        numBg: "linear-gradient(135deg,#008956,#00B477)", numColor: "#000A0A",
+        bismillah: "#00B477",
+        themeBtn: { bg: "rgba(255,255,255,0.06)", color: "#F5F2E3" },
+        panel: { bg: "#021313", border: "rgba(255,255,255,0.1)", label: "#A19F91" },
     },
     warm: {
         bg: "linear-gradient(180deg,#1a1208,#231a0c)",
@@ -374,7 +374,7 @@ const readerThemes = {
         text: "#e8f5f4", subtext: "#8fb5b2", arabic: "#f0faf9",
         accent: "#2dd4bf", accentRgb: "45,212,191",
         toolBg: "rgba(45,212,191,0.07)", drawerBg: "#0d1f1e",
-        numBg: "linear-gradient(135deg,#2dd4bf,#0d9488)", numColor: "#0a1918",
+        numBg: "linear-gradient(135deg,#2dd4bf,#008956)", numColor: "#0a1918",
         bismillah: "#2dd4bf",
         themeBtn: { bg: "rgba(45,212,191,0.1)", color: "#2dd4bf" },
         panel: { bg: "#0d1f1e", border: "rgba(45,212,191,0.2)", label: "#8fb5b2" },
@@ -383,23 +383,23 @@ const readerThemes = {
         bg: "linear-gradient(180deg,#080c1a,#0e1225)",
         card: "rgba(129,140,248,0.05)", cardBorder: "rgba(129,140,248,0.12)",
         text: "#e0e7ff", subtext: "#7c86b5", arabic: "#f0f4ff",
-        accent: "#818cf8", accentRgb: "129,140,248",
+        accent: "#fbbf24", accentRgb: "129,140,248",
         toolBg: "rgba(129,140,248,0.08)", drawerBg: "#0e1225",
-        numBg: "linear-gradient(135deg,#818cf8,#6366f1)", numColor: "#080c1a",
-        bismillah: "#818cf8",
-        themeBtn: { bg: "rgba(129,140,248,0.1)", color: "#818cf8" },
+        numBg: "linear-gradient(135deg,#fbbf24,#ECAB00)", numColor: "#080c1a",
+        bismillah: "#fbbf24",
+        themeBtn: { bg: "rgba(129,140,248,0.1)", color: "#fbbf24" },
         panel: { bg: "#0e1225", border: "rgba(129,140,248,0.2)", label: "#7c86b5" },
     },
     light: {
-        bg: "linear-gradient(180deg,#f8fafc,#f1f5f9)",
-        card: "#ffffff", cardBorder: "rgba(0,0,0,0.07)",
-        text: "#0f172a", subtext: "#475569", arabic: "#0f172a",
-        accent: "#059669", accentRgb: "5,150,105",
-        toolBg: "rgba(0,0,0,0.05)", drawerBg: "#f1f5f9",
-        numBg: "linear-gradient(135deg,#34d399,#10b981)", numColor: "#ffffff",
-        bismillah: "#059669",
-        themeBtn: { bg: "rgba(0,0,0,0.06)", color: "#0f172a" },
-        panel: { bg: "#ffffff", border: "rgba(0,0,0,0.1)", label: "#64748b" },
+        bg: "linear-gradient(180deg,#FCFAF0,#FFFFFA)",
+        card: "#FFFFFA", cardBorder: "#E3E2D7",
+        text: "#0B1C17", subtext: "#52655F", arabic: "#0B1C17",
+        accent: "#008956", accentRgb: "0,137,86",
+        toolBg: "rgba(0,0,0,0.04)", drawerBg: "#FFFFFA",
+        numBg: "linear-gradient(135deg,#008956,#00B477)", numColor: "#FCFAF0",
+        bismillah: "#008956",
+        themeBtn: { bg: "rgba(0,0,0,0.06)", color: "#0B1C17" },
+        panel: { bg: "#FFFFFA", border: "#E3E2D7", label: "#52655F" },
     },
 };
 
@@ -556,13 +556,13 @@ function applyReaderTheme(key) {
     const closeBtn = document.querySelector(".reader-close");
     if (closeBtn) {
         closeBtn.style.background = isLight ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)";
-        closeBtn.style.color = isLight ? "#0f172a" : "#fff";
+        closeBtn.style.color = isLight ? "#000A0A" : "#fff";
     }
 
     const miniSettingsBtn = document.getElementById("mini-settings-btn");
     if (miniSettingsBtn) {
-        miniSettingsBtn.style.background = isLight ? "#e2e8f0" : "#1e293b";
-        miniSettingsBtn.style.color = isLight ? "#0f172a" : "#fff";
+        miniSettingsBtn.style.background = isLight ? "#E5E7EB" : "#021313";
+        miniSettingsBtn.style.color = isLight ? "#000A0A" : "#fff";
     }
 
     document.querySelectorAll(".theme-swatch")
@@ -695,14 +695,14 @@ function initFilterBar() {
         dropdown.classList.remove("open");
         filterBtn.classList.remove("filter-active");
         filterBtn.style.background = activeFilter === "all"
-            ? "rgba(16,185,129,0.12)" : "rgba(16,185,129,0.3)";
+            ? "rgba(0,180,119,0.12)" : "rgba(0,180,119,0.3)";
     });
 
     document.addEventListener("click", e => {
         if (!e.target.closest("#filter-clear-btn")) return;
         dropdown.querySelectorAll(".fpill").forEach(p => p.classList.remove("active"));
         activeFilter = "all"; renderSurahs(getFilteredSurahs());
-        filterBtn.style.background = "rgba(16,185,129,0.12)";
+        filterBtn.style.background = "rgba(0,180,119,0.12)";
         dropdown.classList.remove("open");
         filterBtn.classList.remove("filter-active");
     });
@@ -1327,7 +1327,7 @@ function renderSurahs(data) {
     if (!grid) return;
     const favorites = (() => { try { return JSON.parse(localStorage.getItem("favorites")) || []; } catch { return []; } })();
     if (!data.length) {
-        grid.innerHTML = `<p style="color:#94a3b8;grid-column:1/-1;text-align:center;padding:2rem">No surahs found.</p>`;
+        grid.innerHTML = `<p style="color:#A19F91;grid-column:1/-1;text-align:center;padding:2rem">No surahs found.</p>`;
         return;
     }
     grid.innerHTML = data.map(s => {
@@ -2185,7 +2185,7 @@ function initRecitersGrid() {
       <a class="reciters-preview-avatar" href="reciters/reciter.html?r=${r.id}"
          title="${r.name} - ${r.country}" data-name="${r.name}">
         <img src="${r.image}" alt="${r.name}"
-          onerror="this.style.display='none';this.parentElement.style.background='rgba(16,185,129,0.15)'">
+          onerror="this.style.display='none';this.parentElement.style.background='rgba(0,180,119,0.15)'">
       </a>`).join("");
 }
 
@@ -2231,7 +2231,7 @@ function initReciterPicker() {
         </div>
         <span class="picker-reciter-arrow">›</span>
       </div>`).join("") ||
-            `<p style="text-align:center;color:#64748b;padding:2rem">No reciters found</p>`;
+            `<p style="text-align:center;color:#52655F;padding:2rem">No reciters found</p>`;
 
         list.querySelectorAll(".picker-reciter-row").forEach(row => {
             row.addEventListener("click", () => {

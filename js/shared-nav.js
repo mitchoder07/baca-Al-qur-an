@@ -84,7 +84,7 @@
         'x': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
     };
 
-    // Baca logo — new calligraphic logo image (replaces old SVG book)
+    // Baca logo - new calligraphic logo image (replaces old SVG book)
     var LOGO_SVG = '<img class="baca-logo-icon" src="' + R('images/baca-logo.webp') + '" alt="Baca logo" width="32" height="32" loading="eager">';
 
     // Inject CSS links if not already present
@@ -118,7 +118,7 @@
                     position: fixed; bottom: 0; left: 0; right: 0;
                     height: calc(60px + env(safe-area-inset-bottom, 0px));
                     padding-bottom: env(safe-area-inset-bottom, 0px);
-                    background: rgba(15, 23, 42, 0.95);
+                    background: rgba(0, 10, 10, 0.95);
                     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
                     border-top: 1px solid rgba(255, 255, 255, 0.08);
                     z-index: 99998; align-items: stretch; justify-content: space-around;
@@ -129,7 +129,7 @@
                 body.baca-has-tab-bar .baca-tab-bar.hidden { transform: translateY(100%); }
                 .baca-tab-item {
                     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-                    gap: 2px; padding: 8px 4px 6px; background: none; border: none; color: #64748b;
+                    gap: 2px; padding: 8px 4px 6px; background: none; border: none; color: #A19F91;
                     cursor: pointer; text-decoration: none; font-family: 'Poppins', sans-serif;
                     font-size: 0.65rem; font-weight: 500; line-height: 1;
                     transition: color 0.18s ease, transform 0.12s ease;
@@ -139,20 +139,20 @@
                 .baca-tab-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; transition: transform 0.2s ease; }
                 .baca-tab-icon svg { width: 22px; height: 22px; display: block; }
                 .baca-tab-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-                .baca-tab-item.active { color: #10b981; }
+                .baca-tab-item.active { color: #00B477; }
                 .baca-tab-item.active .baca-tab-icon svg { stroke-width: 2.4; }
                 .baca-tab-item.active::before {
                     content: ''; position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
                     width: 5px; height: 5px; border-radius: 50%;
-                    background: linear-gradient(135deg, #10b981, #06b6d4);
-                    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+                    background: linear-gradient(135deg, #00B477, #00787D);
+                    box-shadow: 0 0 8px rgba(0, 180, 119, 0.5);
                 }
-                body.light-mode .baca-tab-bar { background: rgba(255, 255, 255, 0.95); border-top-color: rgba(0, 0, 0, 0.08); }
-                body.light-mode .baca-tab-item { color: #94a3b8; }
-                body.light-mode .baca-tab-item.active { color: #059669; }
+                body.light-mode .baca-tab-bar { background: rgba(252, 250, 240, 0.95); border-top-color: rgba(0, 0, 0, 0.08); }
+                body.light-mode .baca-tab-item { color: #52655F; }
+                body.light-mode .baca-tab-item.active { color: #008956; }
                 .baca-more-sheet {
                     display: block; position: fixed; bottom: 0; left: 0; right: 0;
-                    background: #1e293b; border-radius: 20px 20px 0 0;
+                    background: #021313; border-radius: 20px 20px 0 0;
                     padding: 8px 20px calc(20px + env(safe-area-inset-bottom, 0px));
                     z-index: 100000; transform: translateY(100%);
                     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -160,25 +160,25 @@
                 }
                 .baca-more-sheet.open { transform: translateY(0); }
                 .baca-more-sheet-handle { width: 40px; height: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 2px; margin: 0 auto 12px; }
-                .baca-more-sheet-title { font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; text-align: center; }
+                .baca-more-sheet-title { font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600; color: #A19F91; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; text-align: center; }
                 .baca-more-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-bottom: 8px; }
                 .baca-more-sheet-item {
                     display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px;
                     background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.06);
-                    border-radius: 14px; text-decoration: none; color: #cbd5e1;
+                    border-radius: 14px; text-decoration: none; color: #A19F91;
                     font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 500;
                     transition: background 0.18s, transform 0.12s, border-color 0.18s;
                     -webkit-tap-highlight-color: transparent;
                 }
                 .baca-more-sheet-item:active { transform: scale(0.94); }
-                .baca-more-sheet-item.active { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10b981; }
+                .baca-more-sheet-item.active { background: rgba(0, 180, 119, 0.15); border-color: rgba(0, 180, 119, 0.4); color: #00B477; }
                 .baca-more-sheet-item-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
                 .baca-more-sheet-item-icon svg { width: 26px; height: 26px; }
-                body.light-mode .baca-more-sheet { background: #f8fafc; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1); }
+                body.light-mode .baca-more-sheet { background: #FFFFFA; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1); }
                 body.light-mode .baca-more-sheet-handle { background: rgba(0, 0, 0, 0.15); }
-                body.light-mode .baca-more-sheet-title { color: #64748b; }
-                body.light-mode .baca-more-sheet-item { background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.06); color: #475569; }
-                body.light-mode .baca-more-sheet-item.active { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4); color: #059669; }
+                body.light-mode .baca-more-sheet-title { color: #52655F; }
+                body.light-mode .baca-more-sheet-item { background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.06); color: #52655F; }
+                body.light-mode .baca-more-sheet-item.active { background: rgba(0, 137, 86, 0.12); border-color: rgba(0, 137, 86, 0.4); color: #008956; }
                 .baca-more-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 99999; opacity: 0; transition: opacity 0.3s; }
                 .baca-more-backdrop.open { display: block; opacity: 1; }
             }
@@ -205,7 +205,7 @@
 
         // Also remove nav-actions containers that are now empty
         // (after removing the old hamburger, some .nav-actions divs
-        // may have only the theme button left — that's fine, we keep
+        // may have only the theme button left - that's fine, we keep
         // those. We only remove truly empty ones.)
         document.querySelectorAll('.nav-actions').forEach(function (el) {
             if (!el.children.length && !el.textContent.trim()) {
@@ -283,7 +283,7 @@
         var head = document.createElement('div');
         head.className = 'baca-nav-drawer-head';
         head.innerHTML =
-            '<a href="' + R('index.html') + '" class="baca-nav-drawer-logo" aria-label="Baca — Home">' +
+            '<a href="' + R('index.html') + '" class="baca-nav-drawer-logo" aria-label="Baca - Home">' +
             LOGO_SVG +
             '<span class="baca-nav-drawer-logo-text">Baca</span>' +
             '</a>' +
@@ -325,7 +325,7 @@
 
         var navbar = findNavbar();
         if (!navbar) {
-            // No navbar on this page — nothing to do
+            // No navbar on this page - nothing to do
             return;
         }
 
@@ -395,7 +395,7 @@
     }
 
     // ========================================================================
-    // MOBILE BOTTOM TAB BAR — ONLY IN STANDALONE (INSTALLED APP) MODE
+    // MOBILE BOTTOM TAB BAR - ONLY IN STANDALONE (INSTALLED APP) MODE
     // Mobile browser users get the hamburger drawer (above) instead.
     // Installed app users get the native-style bottom tab bar because:
     //   1. It's thumb-reachable (better UX for one-handed use)
@@ -533,7 +533,7 @@
 
     // === Main: drawer on desktop+mobile browser; tab bar + NO drawer in standalone ===
     // NOTE: The hamburger button is hidden in standalone mode via CSS
-    // (in baca-logo.css, @media (display-mode: standalone)) — NOT via JS injection.
+    // (in baca-logo.css, @media (display-mode: standalone)) - NOT via JS injection.
     // This is more reliable: the CSS is loaded in <head> and applied immediately
     // before any JS runs, so there's no flash of the hamburger button in the app.
     function init() {

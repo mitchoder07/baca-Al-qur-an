@@ -6,12 +6,41 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 
 :root {
-  --primary: #10b981;
-  --dark: #0f172a;
-  --dark-light: #1e293b;
-  --white: #ffffff;
-  --text: #cbd5e1;
+  /* === v40 COLOR SYSTEM (DARK MODE) === */
+  --primary: #00B477;
+  --dark: #000A0A;
+  --dark-light: #021313;
+  --white: #F5F2E3;
+  --text: #A19F91;
   --border: rgba(255, 255, 255, 0.08);
+
+  /* Gradients (dark) */
+  --emerald-grad-1: #008956;
+  --emerald-grad-2: #00787D;
+  --amber-grad-1: #ECAB00;
+  --amber-grad-2: #EA7D12;
+
+  /* Accent */
+  --accent: #412F0D;
+  --accent-foreground: #FFD76E;
+
+  /* Additional */
+  --text-body: #F5F2E3;
+  --text-muted: #A19F91;
+  --popover: #021313;
+  --btn-bg: #0B1E1F;
+  --btn-border: rgba(255, 255, 255, 0.12);
+  --hair: rgba(255, 255, 255, 0.10);
+  --ring: #00B477;
+  --destructive: #FF655F;
+
+  /* Glass */
+  --surface-glass: rgba(2, 19, 19, 0.55);
+  --surface-glass-strong: rgba(2, 19, 19, 0.85);
+
+  /* RGB */
+  --primary-rgb: 0, 180, 119;
+  --accent-rgb: 236, 171, 0;
 }
 
 * {
@@ -52,7 +81,7 @@ body {
 .glow-2 {
   width: 400px;
   height: 400px;
-  background: #0ea5e9;
+  background: #00787D;
   right: -200px;
   top: 25%;
   animation: float 10s ease-in-out infinite;
@@ -61,7 +90,7 @@ body {
 .glow-3 {
   width: 300px;
   height: 300px;
-  background: #14b8a6;
+  background: #00787D;
   bottom: -100px;
   left: 40%;
   animation: float 12s ease-in-out infinite;
@@ -69,37 +98,63 @@ body {
 
 .section-header h2 {
   background: linear-gradient(120deg,
-      #34d399 0%,
-      #10b981 35%,
-      #06b6d4 70%,
-      #38bdf8 100%);
+      #008956 0%,
+      #00B477 35%,
+      #00787D 70%,
+      #ECAB00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  /* Keep existing size/weight intact */
   font-size: 2.5rem;
   font-weight: 700;
 }
 
-/* Light mode: slightly warmer gradient so it reads on white */
-/* Light mode variable overrides — make the whole site light when active */
+/* Light mode variable overrides - make the whole site light when active */
 body.light-mode {
-  --dark: #f8fafc;
-  --dark-light: #ffffff;
-  --white: #0f172a;
-  --text: #475569;
-  --border: rgba(0, 0, 0, 0.08);
+  /* === v40 COLOR SYSTEM (LIGHT MODE) === */
+  --primary: #008956;
+  --dark: #FCFAF0;
+  --dark-light: #FFFFFA;
+  --white: #0B1C17;
+  --text: #52655F;
+  --border: #E3E2D7;
+
+  /* Gradients (light) */
+  --emerald-grad-1: #008956;
+  --emerald-grad-2: #00696E;
+  --amber-grad-1: #ECAB00;
+  --amber-grad-2: #EA7D12;
+
+  /* Accent */
+  --accent: #F7EACE;
+  --accent-foreground: #583400;
+
+  /* Additional */
+  --text-body: #0B1C17;
+  --text-muted: #52655F;
+  --popover: #FFFFFA;
+  --btn-bg: #E6F6F1;
+  --btn-border: #E3E2D7;
+  --hair: #D0CEC2;
+  --ring: #008956;
+  --destructive: #E70000;
+
+  /* Glass */
+  --surface-glass: rgba(255, 255, 255, 0.65);
+  --surface-glass-strong: rgba(255, 255, 255, 0.85);
+
+  /* RGB */
+  --primary-rgb: 0, 137, 86;
+  --accent-rgb: 236, 171, 0;
 }
 
 body.light-mode .section-header h2 {
-  background: linear-gradient(120deg, #059669 0%, #0d9488 45%, #0284c7 100%);
+  background: linear-gradient(120deg, #008956 0%, #00696E 45%, #ECAB00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Override the plain color rule from the existing light-mode block
-   (that block sets color: #0f172a which would fight the gradient) */
 body.light-mode .section-header h2 {
   color: unset;
 }
@@ -123,7 +178,7 @@ body.light-mode .section-header h2 {
   align-items: center;
   z-index: 1000;
   backdrop-filter: blur(20px);
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(0, 10, 10, 0.75);
   border-bottom: 1px solid var(--border);
   gap: 1rem;
 }
@@ -144,18 +199,18 @@ body.light-mode .section-header h2 {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.25));
+  filter: drop-shadow(0 2px 4px rgba(0, 180, 119, 0.25));
 }
 
 .logo:hover .baca-logo-icon {
-  filter: drop-shadow(0 3px 8px rgba(16, 185, 129, 0.4));
+  filter: drop-shadow(0 3px 8px rgba(0, 180, 119, 0.4));
 }
 
 .logo .logo-text {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.8px;
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #00B477 0%, #00787D 50%, #ECAB00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -163,7 +218,7 @@ body.light-mode .section-header h2 {
 }
 
 body.light-mode .logo .logo-text {
-  background: linear-gradient(135deg, #059669 0%, #0891b2 50%, #4f46e5 100%);
+  background: linear-gradient(135deg, #008956 0%, #00696E 50%, #ECAB00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -191,7 +246,7 @@ body.light-mode .logo .logo-text {
 
 .nav-links a {
   text-decoration: none;
-  color: white;
+  color: var(--white);
   transition: 0.3s;
 }
 
@@ -210,7 +265,7 @@ body.light-mode .logo .logo-text {
   border: none;
   border-radius: 50%;
   background: var(--dark-light);
-  color: white;
+  color: var(--white);
   cursor: pointer;
 }
 
@@ -221,7 +276,7 @@ body.light-mode .logo .logo-text {
   border: none;
   border-radius: 50%;
   background: var(--dark-light);
-  color: white;
+  color: var(--white);
   cursor: pointer;
   font-size: 1.1rem;
 }
@@ -232,7 +287,7 @@ body.light-mode .logo .logo-text {
   top: 65px;
   left: 0;
   right: 0;
-  background: rgba(15, 23, 42, 0.98);
+  background: rgba(0, 10, 10, 0.98);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   padding: 1rem 8%;
@@ -246,7 +301,7 @@ body.light-mode .logo .logo-text {
 }
 
 .mobile-nav a {
-  color: white;
+  color: var(--white);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
@@ -291,10 +346,18 @@ body.light-mode .logo .logo-text {
 .hero-badge {
   display: inline-block;
   padding: 0.6rem 1.2rem;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   border-radius: 50px;
   margin-bottom: 1.5rem;
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .hero h1 {
@@ -331,12 +394,12 @@ body.light-mode .logo .logo-text {
 
 .btn-primary {
   background: var(--primary);
-  color: white;
+  color: var(--dark);
 }
 
 .btn-secondary {
   border: 1px solid var(--border);
-  color: white;
+  color: var(--white);
 }
 
 .daily-ayah {
@@ -390,7 +453,7 @@ body.light-mode .logo .logo-text {
   align-items: center;
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(0, 180, 119, 0.12);
   color: var(--primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -413,7 +476,7 @@ body.light-mode .logo .logo-text {
 }
 
 .daily-tafsir-close:hover {
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
 }
 
@@ -438,7 +501,7 @@ body.light-mode .logo .logo-text {
 }
 
 .daily-tafsir-error {
-  color: #f87171;
+  color: #FF655F;
   font-size: 0.88rem;
   margin: 0;
 }
@@ -476,7 +539,7 @@ body.light-mode .logo .logo-text {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);
+  background: linear-gradient(135deg, rgba(0, 180, 119, 0.05), transparent);
   pointer-events: none;
 }
 
@@ -503,7 +566,7 @@ body.light-mode .logo .logo-text {
   height: 55px;
   border: none;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   cursor: pointer;
 }
@@ -530,18 +593,18 @@ body.light-mode .logo .logo-text {
 }
 
 .audio-info h3 {
-  color: white;
+  color: var(--white);
   margin-bottom: 0.4rem;
   font-size: 1.3rem;
 }
 
 .audio-info span {
-  color: #94a3b8;
+  color: #A19F91;
 }
 
 #reciter-select {
   background: rgba(255, 255, 255, 0.05);
-  color: white;
+  color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.8rem 1rem;
   border-radius: 12px;
@@ -567,7 +630,7 @@ body.light-mode .logo .logo-text {
   border-radius: 50%;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.05);
-  color: white;
+  color: var(--white);
   transition: 0.3s;
 }
 
@@ -583,7 +646,7 @@ body.light-mode .logo .logo-text {
   border-radius: 50%;
   cursor: pointer;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   transition: 0.3s;
 }
 
@@ -611,7 +674,7 @@ body.light-mode .logo .logo-text {
   display: flex;
   justify-content: space-between;
   margin-top: 0.8rem;
-  color: #94a3b8;
+  color: #A19F91;
   font-size: 0.9rem;
 }
 
@@ -637,7 +700,7 @@ body.light-mode .logo .logo-text {
   border: none;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.05);
-  color: white;
+  color: var(--white);
 }
 
 #volume-slider {
@@ -668,7 +731,7 @@ body.light-mode .logo .logo-text {
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
-  color: #94a3b8;
+  color: #A19F91;
   z-index: 2;
   pointer-events: none;
 }
@@ -680,7 +743,7 @@ body.light-mode .logo .logo-text {
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
-  color: white;
+  color: var(--white);
   outline: none;
   font-size: 1rem;
 }
@@ -692,8 +755,8 @@ body.light-mode .logo .logo-text {
 }
 
 .surah-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--dark-light);
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 1.5rem;
   transition: 0.3s;
@@ -715,20 +778,20 @@ body.light-mode .logo .logo-text {
   align-items: center;
   justify-content: center;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .surah-card h3 {
-  color: white;
+  color: var(--white);
   font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .surah-arabic-name {
-  color: #f8fafc;
+  color: var(--white);
   font-size: 1.7rem;
   font-weight: 600;
   text-align: right;
@@ -747,11 +810,11 @@ body.light-mode .logo .logo-text {
 }
 
 body.light-mode .surah-card h3 {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .surah-arabic-name {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .surah-meaning {
@@ -761,7 +824,7 @@ body.light-mode .surah-meaning {
 .surah-meta {
   display: flex;
   justify-content: space-between;
-  color: #cbd5e1;
+  color: var(--text);
   font-size: 0.9rem;
 }
 
@@ -771,12 +834,12 @@ body.light-mode .surah-meaning {
   right: 1rem;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #A19F91;
   cursor: pointer;
 }
 
 .favorite-btn.active {
-  color: gold;
+  color: #ECAB00;
 }
 
 /* Topic Section */
@@ -847,7 +910,7 @@ body.light-mode .surah-meaning {
   display: inline-block;
   padding: 0.5rem 1rem;
   border-radius: 50px;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   margin-bottom: 1rem;
 }
@@ -864,15 +927,15 @@ body.light-mode .surah-meaning {
 .journey-card button {
   border: none;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   padding: 0.9rem 1.5rem;
   border-radius: 50px;
   cursor: pointer;
 }
 
 .journey-badge.done {
-  background: rgba(251, 191, 36, 0.18);
-  color: #fbbf24;
+  background: rgba(236, 171, 0, 0.18);
+  color: #ECAB00;
 }
 
 .journey-progress {
@@ -887,7 +950,7 @@ body.light-mode .surah-meaning {
   height: 100%;
   width: 0%;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--primary), #06b6d4);
+  background: linear-gradient(90deg, var(--primary), #00787D);
   transition: width 0.4s ease;
 }
 
@@ -895,7 +958,7 @@ body.light-mode .journey-progress {
   background: rgba(0, 0, 0, 0.08);
 }
 
-/* COMPACT MOBILE CARDS — Topics & Journeys: match .surah-card density on small screens. */
+/* COMPACT MOBILE CARDS */
 @media (max-width: 768px) {
   .topics-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -987,14 +1050,14 @@ body.light-mode .journey-progress {
 .continue-meta {
   margin-top: 0.6rem;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(245, 242, 227, 0.65);
 }
 
 .surah-tag {
   display: inline-block;
   padding: 0.5rem 1rem;
   border-radius: 50px;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   margin-bottom: 1rem;
 }
@@ -1011,7 +1074,7 @@ body.light-mode .journey-progress {
 .progress-fill {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: linear-gradient(90deg, #008956, #00787D);
   border-radius: 50px;
   transition: width 0.8s ease;
 }
@@ -1042,7 +1105,7 @@ body.light-mode .journey-progress {
 .resume-btn {
   border: none;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   padding: 1rem 2rem;
   border-radius: 50px;
   cursor: pointer;
@@ -1053,7 +1116,7 @@ body.light-mode .journey-progress {
 
 .resume-btn:hover {
   font-size: 0.9rem;
-  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 10px 20px rgba(0, 180, 119, 0.35);
   animation: none;
 }
 
@@ -1063,11 +1126,11 @@ body.light-mode .journey-progress {
   }
 
   70% {
-    box-shadow: 0 0 0 0.6rem rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0.6rem rgba(0, 180, 119, 0);
   }
 
   100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(0, 180, 119, 0);
   }
 }
 
@@ -1087,12 +1150,6 @@ body.light-mode .journey-progress {
   bottom: 24px;
 }
 
-/* On mobile, the floating chat bubble (js/chat-widget.js) sits at
-   bottom:16px/right:16px, roughly 72px tall including its margin. The
-   resume toast is nearly full-width on small screens, so instead of
-   overlapping the bubble horizontally, lift the toast to sit cleanly
-   above it — this only changes the toast's own position, nothing about
-   how the chat bubble itself displays or behaves when tapped. */
 @media (max-width: 600px) {
   #continue-hint.visible {
     bottom: 88px;
@@ -1103,8 +1160,8 @@ body.light-mode .journey-progress {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  background: #1e293b;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: #021313;
+  border: 1px solid rgba(0, 180, 119, 0.3);
   border-radius: 18px;
   padding: 1rem 1.2rem;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -1112,8 +1169,8 @@ body.light-mode .journey-progress {
 }
 
 body.light-mode .continue-hint-inner {
-  background: #ffffff;
-  border-color: rgba(16, 185, 129, 0.25);
+  background: #FFFFFA;
+  border-color: rgba(0, 137, 86, 0.25);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
 }
 
@@ -1151,13 +1208,13 @@ body.light-mode .continue-hint-inner {
 }
 
 body.light-mode .continue-hint-text em {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 .continue-hint-btn {
   border: none;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   padding: 0.55rem 1.1rem;
   border-radius: 10px;
   font-family: inherit;
@@ -1170,13 +1227,13 @@ body.light-mode .continue-hint-text em {
 
 .continue-hint-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 6px 16px rgba(0, 180, 119, 0.3);
 }
 
 .continue-hint-dismiss {
   background: none;
   border: none;
-  color: var(--subtext);
+  color: var(--text);
   cursor: pointer;
   font-size: 0.9rem;
   flex-shrink: 0;
@@ -1186,7 +1243,7 @@ body.light-mode .continue-hint-text em {
 }
 
 .continue-hint-dismiss:hover {
-  color: var(--wrong);
+  color: var(--destructive);
 }
 
 /* Reciters Section */
@@ -1208,7 +1265,7 @@ body.light-mode .continue-hint-text em {
   left: 16px;
   width: 18px;
   height: 18px;
-  color: #94a3b8;
+  color: #A19F91;
   pointer-events: none;
 }
 
@@ -1231,7 +1288,7 @@ body.light-mode .continue-hint-text em {
 }
 
 .reciters-search-wrap input::placeholder {
-  color: #64748b;
+  color: #A19F91;
 }
 
 .reciters-grid {
@@ -1256,7 +1313,7 @@ body.light-mode .continue-hint-text em {
 .reciter-card:hover {
   transform: translateY(-8px);
   border-color: var(--primary);
-  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 180, 119, 0.12);
 }
 
 .reciter-avatar {
@@ -1264,7 +1321,7 @@ body.light-mode .continue-hint-text em {
   height: 90px;
   border-radius: 50%;
   margin: 0 auto 1rem;
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(0, 180, 119, 0.1);
   border: 2px solid var(--primary);
   overflow: hidden;
   display: flex;
@@ -1290,7 +1347,7 @@ body.light-mode .continue-hint-text em {
 
 .reciter-card .rc-country {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #A19F91;
   margin-bottom: 0.5rem;
 }
 
@@ -1298,7 +1355,7 @@ body.light-mode .continue-hint-text em {
   display: inline-block;
   padding: 0.22rem 0.7rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(0, 180, 119, 0.12);
   color: var(--primary);
   font-size: 0.7rem;
   font-weight: 700;
@@ -1310,13 +1367,10 @@ body.light-mode .continue-hint-text em {
   grid-column: 1 / -1;
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: #A19F91;
 }
 
-/* ── COMPACT RECITERS PREVIEW (on index.html) ──
-   Shows a horizontal strip of a few reciter avatars + a "browse all"
-   button. The full grid now lives on reciters/index.html so the main
-   page stays short. */
+/* COMPACT RECITERS PREVIEW */
 .reciters-preview {
   max-width: 900px;
   margin: 0 auto;
@@ -1343,12 +1397,12 @@ body.light-mode .continue-hint-text em {
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   text-decoration: none;
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(0, 180, 119, 0.1);
 }
 
 .reciters-preview-avatar:hover {
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 180, 119, 0.25);
   z-index: 2;
 }
 
@@ -1384,9 +1438,9 @@ body.light-mode .continue-hint-text em {
   padding: 0.8rem 1.6rem;
   border-radius: 999px;
   background: linear-gradient(135deg,
-      rgba(16, 185, 129, 0.15),
-      rgba(6, 182, 212, 0.15));
-  border: 1px solid rgba(16, 185, 129, 0.35);
+      rgba(0, 180, 119, 0.15),
+      rgba(0, 120, 125, 0.15));
+  border: 1px solid rgba(0, 180, 119, 0.35);
   color: var(--primary);
   font-weight: 600;
   font-size: 0.92rem;
@@ -1395,11 +1449,11 @@ body.light-mode .continue-hint-text em {
 }
 
 .reciters-see-all-btn:hover {
-  background: linear-gradient(135deg, #10b981, #06b6d4);
-  color: #fff;
+  background: linear-gradient(135deg, #00B477, #00787D);
+  color: var(--dark);
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 180, 119, 0.3);
 }
 
 .reciters-see-all-btn i {
@@ -1416,12 +1470,12 @@ body.light-mode .reciters-preview-avatar {
 }
 
 body.light-mode .reciters-see-all-btn {
-  background: rgba(16, 185, 129, 0.08);
-  color: #059669;
+  background: rgba(0, 137, 86, 0.08);
+  color: #008956;
 }
 
 body.light-mode .reciters-see-all-btn:hover {
-  color: #fff;
+  color: var(--dark);
 }
 
 @media (max-width: 640px) {
@@ -1504,7 +1558,7 @@ body.light-mode .reciters-see-all-btn:hover {
   z-index: 2;
   width: 90%;
   max-width: 550px;
-  background: #0f172a;
+  background: #000A0A;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 30px;
   padding: 2.5rem;
@@ -1521,7 +1575,7 @@ body.light-mode .reciters-see-all-btn:hover {
   border-radius: 12px;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.05);
-  color: white;
+  color: var(--white);
 }
 
 .modal-number {
@@ -1529,7 +1583,7 @@ body.light-mode .reciters-see-all-btn:hover {
   height: 70px;
   border-radius: 20px;
   background: var(--primary);
-  color: white;
+  color: var(--dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1550,7 +1604,7 @@ body.light-mode .reciters-see-all-btn:hover {
   justify-content: center;
   gap: 1rem;
   margin-top: 1rem;
-  color: #94a3b8;
+  color: #A19F91;
 }
 
 .modal-actions {
@@ -1565,7 +1619,7 @@ body.light-mode .reciters-see-all-btn:hover {
   cursor: pointer;
   padding: 0.9rem 1.4rem;
   border-radius: 14px;
-  color: white;
+  color: var(--dark);
   background: var(--primary);
 }
 
@@ -1616,41 +1670,29 @@ body.light-mode .reciters-see-all-btn:hover {
   max-width: none;
   max-height: none;
   overflow-y: auto;
-  background: linear-gradient(180deg, #0f172a, #111827);
+  background: linear-gradient(180deg, #000A0A, #021313);
   padding: 2rem 1.5rem;
   border-radius: 0;
   transform: scale(0.96);
   transform-origin: center bottom;
   opacity: 0;
   transition: all 0.35s ease;
-  --reader-accent: #10b981;
-  --reader-accent-rgb: 16, 185, 129;
-  --reader-text: #ffffff;
-  --reader-subtext: #cbd5e1;
-  --reader-arabic: #ffffff;
+  --reader-accent: #00B477;
+  --reader-accent-rgb: 0, 180, 119;
+  --reader-text: #F5F2E3;
+  --reader-subtext: #A19F91;
+  --reader-arabic: #F5F2E3;
   --reader-card-bg: rgba(255, 255, 255, 0.04);
   --reader-card-border: rgba(255, 255, 255, 0.08);
   --reader-header-border: rgba(255, 255, 255, 0.08);
   --reader-tool-bg: rgba(255, 255, 255, 0.05);
-  --reader-drawer-bg: #111827;
+  --reader-drawer-bg: #021313;
 }
 
 #reader-title {
   font-size: 2rem;
   margin-bottom: 0.4rem;
 }
-
-/* .dark-theme {
-  background: linear-gradient(180deg, #0f172a, #111827);
-}
-
-.gold-theme {
-  background: linear-gradient(180deg, #1f2937, #111827);
-}
-
-.sepia-theme {
-  background: #2d2418;
-} */
 
 .reader-close {
   position: sticky;
@@ -1661,7 +1703,7 @@ body.light-mode .reciters-see-all-btn:hover {
   height: 45px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
-  color: white;
+  color: var(--white);
   cursor: pointer;
   z-index: 2000;
 }
@@ -1801,7 +1843,7 @@ body.light-mode .reciters-see-all-btn:hover {
   height: 56px;
   border-radius: 50%;
   background: var(--reader-accent);
-  color: #111827;
+  color: #000A0A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1978,8 +2020,8 @@ body.light-mode .reciters-see-all-btn:hover {
   cursor: pointer;
   padding: 0.9rem 1.2rem;
   border-radius: 14px;
-  background: #1e293b;
-  color: white;
+  background: #021313;
+  color: var(--white);
   font-weight: 600;
   transition: 0.25s;
 }
@@ -2066,7 +2108,7 @@ body.light-mode .reciters-see-all-btn:hover {
   border: none;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.05);
-  color: white;
+  color: var(--white);
   cursor: pointer;
   transition: 0.25s;
 }
@@ -2088,8 +2130,8 @@ body.light-mode .reciters-see-all-btn:hover {
   border: none;
   padding: 1rem 1.2rem;
   border-radius: 16px;
-  background: #1e293b;
-  color: white;
+  background: #021313;
+  color: var(--white);
   font-weight: 600;
   cursor: pointer;
   transition: 0.25s;
@@ -2097,16 +2139,16 @@ body.light-mode .reciters-see-all-btn:hover {
 
 .audio-actions button:hover {
   transform: translateY(-2px);
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
 }
 
 #reciter-select2 {
   width: 100%;
-  background: #1e293b;
+  background: #021313;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1rem;
-  color: white;
+  color: var(--white);
   font-weight: 600;
   margin-bottom: 1.2rem;
 }
@@ -2124,7 +2166,7 @@ body.light-mode .reciters-see-all-btn:hover {
   display: flex;
   justify-content: space-between;
   margin-top: 1rem;
-  color: #94a3b8;
+  color: #A19F91;
   font-size: 0.9rem;
 }
 
@@ -2141,8 +2183,8 @@ body.light-mode .reciters-see-all-btn:hover {
   height: 60px;
   border: none;
   border-radius: 50%;
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
+  background: linear-gradient(135deg, #00B477, #008956);
+  color: var(--dark);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2174,7 +2216,7 @@ body.light-mode .reciters-see-all-btn:hover {
 .reader-content .toggle-btn.active,
 .reader-content .drawer-buttons button.active {
   background: var(--reader-accent);
-  color: #fff;
+  color: var(--dark);
 }
 
 #audio-play-bton svg {
@@ -2191,13 +2233,13 @@ body.light-mode .reciters-see-all-btn:hover {
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.6rem;
-  color: #cbd5e1;
+  color: var(--text);
 }
 
 #audio-progress2 {
   margin-bottom: 2rem;
   width: 100%;
-  accent-color: #10b981;
+  accent-color: #00B477;
 }
 
 .floating-player {
@@ -2206,7 +2248,7 @@ body.light-mode .reciters-see-all-btn:hover {
   left: 50%;
   transform: translateX(-50%);
   width: min(95%, 500px);
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(0, 10, 10, 0.92);
   backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
@@ -2227,13 +2269,13 @@ body.light-mode .reciters-see-all-btn:hover {
 }
 
 #floating-surah {
-  color: white;
+  color: var(--white);
   font-weight: 700;
   font-size: 0.95rem;
 }
 
 #floating-ayah {
-  color: #94a3b8;
+  color: #A19F91;
   font-size: 0.82rem;
 }
 
@@ -2249,25 +2291,27 @@ body.light-mode .reciters-see-all-btn:hover {
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  background: #1e293b;
-  color: white;
+  background: #021313;
+  color: var(--white);
   transition: 0.25s;
 }
 
 .floating-controls button:hover {
-  background: #10b981;
+  background: #00B477;
+  color: var(--dark);
   transform: translateY(-2px);
 }
 
 #mini-close:hover {
-  background: #ef4444;
+  background: #FF655F;
 }
 
 #mini-play {
   width: 52px;
   height: 52px;
   font-size: 1.15rem;
-  background: #10b981;
+  background: #00B477;
+  color: var(--dark);
 }
 
 /* Search Modal */
@@ -2324,7 +2368,7 @@ body.light-mode .reciters-see-all-btn:hover {
   background: none;
   border: none;
   outline: none;
-  color: white;
+  color: var(--white);
   font-size: 1rem;
 }
 
@@ -2332,7 +2376,7 @@ body.light-mode .reciters-see-all-btn:hover {
   background: none;
   border: none;
   cursor: pointer;
-  color: white;
+  color: var(--white);
 }
 
 .search-results {
@@ -2344,7 +2388,7 @@ body.light-mode .reciters-see-all-btn:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #64748b;
+  color: #A19F91;
   padding: 0.5rem 1rem;
   margin-bottom: 0.3rem;
 }
@@ -2382,7 +2426,7 @@ body.light-mode .reciters-see-all-btn:hover {
   padding: 0.8rem 1.1rem;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
-  color: white;
+  color: var(--white);
   font-weight: 600;
   transition: 0.3s;
 }
@@ -2418,8 +2462,8 @@ body.light-mode .reciters-see-all-btn:hover {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: rgba(15, 23, 42, 0.95);
-  color: #10b981;
+  background: rgba(2, 19, 19, 0.95);
+  color: #00B477;
   padding: 12px 18px;
   border-radius: 14px;
   font-size: 14px;
@@ -2463,7 +2507,7 @@ body.light-mode .reciters-see-all-btn:hover {
   z-index: 2;
   width: min(500px, 94%);
   max-height: 80vh;
-  background: #0f172a;
+  background: #000A0A;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 28px;
   display: flex;
@@ -2484,7 +2528,7 @@ body.light-mode .reciters-see-all-btn:hover {
 }
 
 .picker-subtitle {
-  color: #94a3b8;
+  color: #A19F91;
   font-size: 0.85rem;
 }
 
@@ -2497,7 +2541,7 @@ body.light-mode .reciters-see-all-btn:hover {
   border: none;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
-  color: white;
+  color: var(--white);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2510,7 +2554,7 @@ body.light-mode .reciters-see-all-btn:hover {
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
-  color: white;
+  color: var(--white);
   padding: 0 1rem;
   font-family: inherit;
   font-size: 0.9rem;
@@ -2539,15 +2583,15 @@ body.light-mode .reciters-see-all-btn:hover {
 }
 
 .picker-reciter-row:hover {
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(0, 180, 119, 0.1);
 }
 
 .picker-reciter-avatar {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1.5px solid rgba(16, 185, 129, 0.3);
+  background: rgba(0, 180, 119, 0.12);
+  border: 1.5px solid rgba(0, 180, 119, 0.3);
   object-fit: cover;
   flex-shrink: 0;
   display: flex;
@@ -2572,18 +2616,18 @@ body.light-mode .reciters-see-all-btn:hover {
 
 .picker-reciter-country {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #A19F91;
   margin-top: 0.1rem;
 }
 
 .picker-reciter-arrow {
   margin-left: auto;
-  color: #334155;
+  color: #52655F;
   font-size: 0.9rem;
 }
 
 body.light-mode .reciter-picker-content {
-  background: #ffffff;
+  background: #FFFFFA;
   border-color: rgba(0, 0, 0, 0.08);
 }
 
@@ -2592,48 +2636,48 @@ body.light-mode .picker-header {
 }
 
 body.light-mode .picker-title {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .picker-subtitle {
-  color: #64748b;
+  color: #52655F;
 }
 
 body.light-mode .picker-close {
-  background: #f1f5f9;
-  color: #475569;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode .picker-close:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #D0CEC2;
+  color: #0B1C17;
 }
 
 body.light-mode .picker-search {
-  background: #f8fafc;
+  background: #FCFAF0;
   border-color: rgba(0, 0, 0, 0.1);
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .picker-search::placeholder {
-  color: #94a3b8;
+  color: #52655F;
 }
 
 body.light-mode .picker-reciter-row:hover {
-  background: rgba(16, 185, 129, 0.08);
+  background: rgba(0, 137, 86, 0.08);
 }
 
 body.light-mode .picker-reciter-name {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .picker-reciter-country {
-  color: #64748b;
+  color: #52655F;
 }
 
 body.light-mode .picker-reciter-avatar {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.25);
+  background: rgba(0, 137, 86, 0.1);
+  border-color: rgba(0, 137, 86, 0.25);
 }
 
 body.light-mode .reciter-picker-overlay {
@@ -2664,8 +2708,8 @@ body.light-mode .reciter-picker-overlay {
   align-items: center;
   gap: 0.4rem;
   border: none;
-  background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+  background: rgba(255, 101, 95, 0.1);
+  color: #FF655F;
   padding: 0.55rem 1rem;
   border-radius: 12px;
   cursor: pointer;
@@ -2675,7 +2719,7 @@ body.light-mode .reciter-picker-overlay {
 }
 
 .bookmarks-clear-btn:hover {
-  background: rgba(239, 68, 68, 0.18);
+  background: rgba(255, 101, 95, 0.18);
 }
 
 .bookmarks-clear-btn svg {
@@ -2723,7 +2767,7 @@ body.light-mode .reciter-picker-overlay {
 }
 
 .bookmark-card:hover {
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: rgba(0, 180, 119, 0.35);
   transform: translateY(-2px);
 }
 
@@ -2743,7 +2787,7 @@ body.light-mode .reciter-picker-overlay {
   align-items: center;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(0, 180, 119, 0.12);
   color: var(--primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2793,13 +2837,13 @@ body.light-mode .reciter-picker-overlay {
 }
 
 .bookmark-actions button:hover {
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
 }
 
 .bookmark-actions button.remove-bookmark:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: rgba(255, 101, 95, 0.15);
+  color: #FF655F;
 }
 
 .bookmark-actions svg {
@@ -2808,22 +2852,22 @@ body.light-mode .reciter-picker-overlay {
 }
 
 .daily-bookmark-btn.bookmarked {
-  background: rgba(16, 185, 129, 0.18);
+  background: rgba(0, 180, 119, 0.18);
   color: var(--primary);
 }
 
 body.light-mode .bookmarks-empty,
 body.light-mode .bookmark-card {
-  background: #ffffff;
+  background: #FFFFFA;
 }
 
 body.light-mode .bookmark-arabic {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .bookmark-actions button {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 /* Media Responsiveness */
@@ -2859,7 +2903,6 @@ body.light-mode .bookmark-actions button {
   .continue-card {
     grid-template-columns: 1fr;
     text-align: center;
-    /* gap: 2rem; */
   }
 
   .progress-bar {
@@ -2868,7 +2911,6 @@ body.light-mode .bookmark-actions button {
 
   .resume-btn {
     width: 100%;
-    /* margin-top: 1rem; */
   }
 
   .audio-top {
@@ -2946,7 +2988,6 @@ body.light-mode .bookmark-actions button {
     gap: 0.6rem;
   }
 
-  /* Daily Ayah card — reduce padding so buttons aren't squashed */
   .ayah-card {
     padding: 1.5rem 1rem;
     border-radius: 18px;
@@ -2962,7 +3003,6 @@ body.light-mode .bookmark-actions button {
     line-height: 1.7;
   }
 
-  /* Daily Ayah action buttons — smaller + tighter on mobile */
   .ayah-actions {
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -2979,7 +3019,6 @@ body.light-mode .bookmark-actions button {
     height: 17px;
   }
 
-  /* Home audio player section — tighten on mobile */
   .audio-player-section {
     padding: 3rem 5%;
   }
@@ -3057,7 +3096,6 @@ body.light-mode .bookmark-actions button {
   .bismillah-header::before,
   .bismillah-header::after {
     display: none;
-    /* width: 10%; */
   }
 }
 
@@ -3137,7 +3175,7 @@ body.light-mode .bookmark-actions button {
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -3177,14 +3215,14 @@ body.light-mode .progress-value {
 
 .streak-card {
   background: linear-gradient(135deg,
-      rgba(239, 68, 68, 0.1),
-      rgba(249, 115, 22, 0.08));
-  border-color: rgba(239, 68, 68, 0.2);
+      rgba(255, 101, 95, 0.1),
+      rgba(234, 125, 18, 0.08));
+  border-color: rgba(255, 101, 95, 0.2);
 }
 
 .streak-card .progress-icon {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f97316;
+  background: rgba(255, 101, 95, 0.15);
+  color: #EA7D12;
 }
 
 .streak-flame {
@@ -3208,7 +3246,7 @@ body.light-mode .progress-value {
 
 .daily-goal-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: linear-gradient(90deg, #008956, #00787D);
   width: 0%;
   transition: width 0.8s ease;
   border-radius: 0 4px 4px 0;
@@ -3226,7 +3264,7 @@ body.light-mode .progress-value {
 }
 
 body.light-mode .stats-grid {
-  background: #fff;
+  background: #FFFFFA;
 }
 
 .stat-item {
@@ -3243,7 +3281,7 @@ body.light-mode .stats-grid {
   display: block;
   font-size: 2rem;
   font-weight: 800;
-  background: linear-gradient(120deg, #34d399, #10b981, #06b6d4);
+  background: linear-gradient(120deg, #008956, #00B477, #00787D);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -3269,7 +3307,7 @@ body.light-mode .stats-grid {
   margin: 0 auto;
   background: linear-gradient(135deg,
       var(--dark-light),
-      rgba(16, 185, 129, 0.05));
+      rgba(0, 180, 119, 0.05));
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 2rem;
@@ -3290,8 +3328,8 @@ body.light-mode .stats-grid {
 .challenge-card.completed {
   border-color: var(--primary);
   background: linear-gradient(135deg,
-      rgba(16, 185, 129, 0.12),
-      rgba(6, 182, 212, 0.05));
+      rgba(0, 180, 119, 0.12),
+      rgba(0, 120, 125, 0.05));
 }
 
 .challenge-left {
@@ -3305,13 +3343,13 @@ body.light-mode .stats-grid {
   width: 60px;
   height: 60px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #10b981, #06b6d4);
-  color: #fff;
+  background: linear-gradient(135deg, #00B477, #00787D);
+  color: var(--dark);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 180, 119, 0.3);
 }
 
 .challenge-badge svg {
@@ -3347,7 +3385,7 @@ body.light-mode .challenge-info h3 {
 
 .challenge-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: linear-gradient(90deg, #008956, #00787D);
   width: 0%;
   border-radius: 100px;
   transition: width 0.6s ease;
@@ -3368,7 +3406,7 @@ body.light-mode .challenge-info h3 {
   display: inline-block;
   padding: 0.5rem 1rem;
   border-radius: 12px;
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(0, 180, 119, 0.15);
   color: var(--primary);
   font-size: 0.9rem;
   font-weight: 700;
@@ -3406,7 +3444,7 @@ body.light-mode .challenge-info h3 {
 }
 
 .achievement-badge.unlocked {
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(0, 180, 119, 0.3);
 }
 
 .achievement-badge.unlocked::before {
@@ -3414,7 +3452,7 @@ body.light-mode .challenge-info h3 {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at top,
-      rgba(16, 185, 129, 0.08),
+      rgba(0, 180, 119, 0.08),
       transparent 70%);
   pointer-events: none;
 }
@@ -3428,7 +3466,7 @@ body.light-mode .challenge-info h3 {
   height: 56px;
   margin: 0 auto 0.8rem;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(0, 180, 119, 0.12);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -3437,9 +3475,9 @@ body.light-mode .challenge-info h3 {
 }
 
 .achievement-badge.unlocked .achievement-icon {
-  background: linear-gradient(135deg, #10b981, #06b6d4);
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  background: linear-gradient(135deg, #00B477, #00787D);
+  color: var(--dark);
+  box-shadow: 0 4px 15px rgba(0, 180, 119, 0.3);
 }
 
 .achievement-icon svg {
@@ -3474,7 +3512,7 @@ body.light-mode .achievement-name {
 }
 
 body.light-mode .baca-footer {
-  background: #f8fafc;
+  background: #FCFAF0;
   border-top-color: rgba(0, 0, 0, 0.06);
 }
 
@@ -3498,7 +3536,7 @@ body.light-mode .baca-footer {
 .footer-logo-text {
   font-size: 1.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #00B477 0%, #00787D 50%, #ECAB00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -3574,7 +3612,7 @@ body.light-mode .footer-col h4 {
 
 .footer-social a:hover {
   background: var(--primary);
-  color: #fff;
+  color: var(--dark);
   transform: translateY(-3px);
   padding-left: 0;
 }
@@ -3701,29 +3739,29 @@ body.light-mode .footer-col h4 {
 /* LIGHT MODE — Gamification sections */
 
 body.light-mode .progress-card {
-  background: #fff;
+  background: #FFFFFA;
   border-color: rgba(0, 0, 0, 0.07);
 }
 
 body.light-mode .progress-icon {
-  background: rgba(5, 150, 105, 0.12);
-  color: #059669;
+  background: rgba(0, 137, 86, 0.12);
+  color: #008956;
 }
 
 body.light-mode .streak-card {
   background: linear-gradient(135deg,
-      rgba(239, 68, 68, 0.08),
-      rgba(249, 115, 22, 0.06));
-  border-color: rgba(239, 68, 68, 0.15);
+      rgba(231, 0, 0, 0.08),
+      rgba(234, 125, 18, 0.06));
+  border-color: rgba(231, 0, 0, 0.15);
 }
 
 body.light-mode .streak-card .progress-icon {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ea580c;
+  background: rgba(231, 0, 0, 0.12);
+  color: #EA7D12;
 }
 
 body.light-mode .stats-grid {
-  background: #fff;
+  background: #FFFFFA;
   border-color: rgba(0, 0, 0, 0.07);
 }
 
@@ -3732,22 +3770,22 @@ body.light-mode .stat-item {
 }
 
 body.light-mode .stat-number {
-  background: linear-gradient(120deg, #059669, #0d9488, #0284c7);
+  background: linear-gradient(120deg, #008956, #00696E, #ECAB00);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 body.light-mode .challenge-card {
-  background: linear-gradient(135deg, #fff, rgba(5, 150, 105, 0.04));
+  background: linear-gradient(135deg, #FFFFFA, rgba(0, 137, 86, 0.04));
   border-color: rgba(0, 0, 0, 0.07);
 }
 
 body.light-mode .challenge-card.completed {
   background: linear-gradient(135deg,
-      rgba(5, 150, 105, 0.1),
-      rgba(8, 145, 178, 0.04));
-  border-color: rgba(5, 150, 105, 0.3);
+      rgba(0, 137, 86, 0.1),
+      rgba(0, 105, 110, 0.04));
+  border-color: rgba(0, 137, 86, 0.3);
 }
 
 body.light-mode .challenge-progress {
@@ -3755,18 +3793,18 @@ body.light-mode .challenge-progress {
 }
 
 body.light-mode .achievement-badge {
-  background: #fff;
+  background: #FFFFFA;
   border-color: rgba(0, 0, 0, 0.07);
 }
 
 body.light-mode .achievement-icon {
-  background: rgba(5, 150, 105, 0.1);
-  color: #059669;
+  background: rgba(0, 137, 86, 0.1);
+  color: #008956;
 }
 
 body.light-mode .achievement-badge.unlocked .achievement-icon {
-  background: linear-gradient(135deg, #059669, #0891b2);
-  color: #fff;
+  background: linear-gradient(135deg, #008956, #00696E);
+  color: var(--dark);
 }
 
 body.light-mode .daily-goal-bar {
@@ -3774,45 +3812,42 @@ body.light-mode .daily-goal-bar {
 }
 
 body.light-mode .challenge-xp {
-  background: rgba(5, 150, 105, 0.12);
-  color: #059669;
+  background: rgba(0, 137, 86, 0.12);
+  color: #008956;
 }
 
-/* Light mode for search results */
 body.light-mode .search-item small {
   opacity: 0.7;
 }
 
-/* Light mode footer adjustments */
 body.light-mode .footer-social a {
-  background: #f1f5f9;
+  background: #E6F6F1;
   border-color: rgba(0, 0, 0, 0.08);
-  color: #475569;
+  color: #0B1C17;
 }
 
 body.light-mode .footer-social a:hover {
-  background: #059669;
-  color: #fff;
+  background: #008956;
+  color: #FFFFFA;
 }
 
 body.light-mode .footer-quote {
-  color: #64748b;
+  color: #52655F;
 }
 
-/* Light mode for topics and journeys (already mostly dark-light, ensure white) */
 body.light-mode .topic-card {
-  background: #fff;
+  background: #FFFFFA;
 }
 
 body.light-mode .journey-card {
-  background: #fff;
+  background: #FFFFFA;
 }
 
 /* READER — Translation & Tafsir display in verse cards */
 
 .reader-select {
   width: 100%;
-  background: #1e293b;
+  background: #021313;
   color: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -3826,7 +3861,7 @@ body.light-mode .journey-card {
   margin-top: 0.5rem;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2310b981' stroke-width='2'%3E%3Cpath d='M3 5l3 3 3-3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2300B477' stroke-width='2'%3E%3Cpath d='M3 5l3 3 3-3'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.5rem;
@@ -3842,7 +3877,6 @@ body.light-mode .journey-card {
   padding: 0.5rem;
 }
 
-/* Translation block inside verse cards */
 .verse-reader-translation {
   background: var(--reader-tool-bg);
   border-left: 3px solid var(--reader-accent);
@@ -3865,7 +3899,6 @@ body.light-mode .journey-card {
   margin-bottom: 0.4rem;
 }
 
-/* Tafsir block inside verse cards */
 .verse-reader-tafsir {
   background: var(--reader-tool-bg);
   border: 1px solid var(--reader-card-border);
@@ -3891,23 +3924,22 @@ body.light-mode .journey-card {
 }
 
 body.light-mode .reader-select {
-  background-color: #f1f5f9;
+  background-color: #FFFFFA;
   color: var(--white);
 }
 
 body.light-mode .reader-select option {
-  background: #fff;
+  background: #FFFFFA;
   color: var(--white);
 }
 
-/* FOOTER ISLAMIC DATE STRIP — deliberately theme-independent (fixed colors, no vars). */
+/* FOOTER ISLAMIC DATE STRIP */
 
 .footer-islamic-date:hover {
   transform: translateY(-2px);
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: rgba(0, 180, 119, 0.45);
 }
 
-/* Diagonal shimmer sweep */
 .footer-islamic-date::before {
   content: "";
   position: absolute;
@@ -3917,8 +3949,8 @@ body.light-mode .reader-select option {
   height: 100%;
   background: linear-gradient(120deg,
       transparent,
-      rgba(16, 185, 129, 0.16),
-      rgba(6, 182, 212, 0.16),
+      rgba(0, 180, 119, 0.16),
+      rgba(0, 120, 125, 0.16),
       transparent);
   transform: skewX(-20deg);
   animation: fid-shimmer 6s ease-in-out infinite;
@@ -3944,13 +3976,12 @@ body.light-mode .reader-select option {
   height: 20px;
 }
 
-/* Breathing pulse ring around the moon icon */
 .fid-icon::after {
   content: "";
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  border: 1.5px solid rgba(0, 180, 119, 0.45);
   animation: fid-pulse 2.4s ease-out infinite;
 }
 
@@ -3973,7 +4004,7 @@ body.light-mode .reader-select option {
 
 @media (max-width: 600px) {}
 
-/* HIJRI CALENDAR CARD — two-part: teal Islamic date on top, dark week number below. */
+/* HIJRI CALENDAR CARD */
 
 .daily-ayah-header {
   display: flex;
@@ -4005,16 +4036,14 @@ body.light-mode .reader-select option {
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
 }
 
-/* Top section — teal with Islamic date */
 .hcc-top {
-  background: linear-gradient(135deg, #10b981, #06b6d4);
+  background: linear-gradient(135deg, #00B477, #00787D);
   padding: 0.6rem 0.8rem;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-/* Unique decorative shimmer on the teal section */
 .hcc-top::after {
   content: "";
   position: absolute;
@@ -4030,7 +4059,7 @@ body.light-mode .reader-select option {
 }
 
 .hcc-date {
-  color: #fff;
+  color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -4039,9 +4068,8 @@ body.light-mode .reader-select option {
   z-index: 1;
 }
 
-/* Bottom section — dark with week number */
 .hcc-bottom {
-  background: var(--dark-light, #1e293b);
+  background: var(--dark-light, #021313);
   padding: 0.5rem 0.8rem 0.7rem;
   text-align: center;
   display: flex;
@@ -4051,7 +4079,7 @@ body.light-mode .reader-select option {
 }
 
 .hcc-week-label {
-  color: var(--text, #cbd5e1);
+  color: var(--text, #A19F91);
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -4059,17 +4087,16 @@ body.light-mode .reader-select option {
 }
 
 .hcc-week-num {
-  color: var(--white, #fff);
+  color: var(--white, #F5F2E3);
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1;
-  background: linear-gradient(135deg, #34d399, #06b6d4);
+  background: linear-gradient(135deg, #00B477, #00787D);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Animations */
 @keyframes hccFloat {
 
   0%,
@@ -4093,22 +4120,21 @@ body.light-mode .reader-select option {
   }
 }
 
-/* Light mode */
 body.light-mode .hcc-top {
-  background: linear-gradient(135deg, #059669, #0891b2);
+  background: linear-gradient(135deg, #008956, #00696E);
 }
 
 body.light-mode .hcc-bottom {
-  background: #fff;
+  background: #FFFFFA;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 body.light-mode .hcc-week-label {
-  color: #64748b;
+  color: #52655F;
 }
 
 body.light-mode .hcc-week-num {
-  background: linear-gradient(135deg, #059669, #0891b2);
+  background: linear-gradient(135deg, #008956, #00696E);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -4134,7 +4160,7 @@ body.light-mode .hcc-week-num {
 .surah-rev-order {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(0, 180, 119, 0.12);
   color: var(--primary);
   border-radius: 6px;
   font-size: 0.7rem;
@@ -4143,11 +4169,10 @@ body.light-mode .hcc-week-num {
 }
 
 body.light-mode .surah-rev-order {
-  background: rgba(5, 150, 105, 0.1);
-  color: #059669;
+  background: rgba(0, 137, 86, 0.1);
+  color: #008956;
 }
 
-/* Filter pills with icons — ensure icons are sized correctly */
 .fpill i,
 .fpill svg {
   width: 14px;
@@ -4156,7 +4181,7 @@ body.light-mode .surah-rev-order {
   margin-right: 4px;
 }
 
-/* READER TAFSIR PANEL — styling for tafsir shown in verse cards */
+/* READER TAFSIR PANEL */
 
 .tafsir-panel {
   margin-top: 1rem;
@@ -4235,12 +4260,6 @@ body.light-mode .surah-rev-order {
   text-align: right;
 }
 
-/* ── READING MODAL / TAFSIR READABILITY FIXES ──
-   On mobile, the verse-card's 3rem padding + reader-content's 1.5rem
-   padding made the tafsir text squeezed into a narrow column. These
-   rules reduce padding on small screens and give the tafsir body
-   more breathing room so it's actually readable. */
-
 @media (max-width: 768px) {
   .reader-content {
     padding: 1rem 0.8rem;
@@ -4313,10 +4332,6 @@ body.light-mode .surah-rev-order {
   }
 }
 
-/* ── READING MODAL AUDIO SECTION — mobile fixes ──
-   On mobile the audio drawer was cramped: 60px play button,
-   3rem padding, and full-width select made everything squashed.
-   These rules tighten the layout for small screens. */
 @media (max-width: 640px) {
   .reader-audio-card {
     padding: 1rem 0.9rem;
@@ -4426,12 +4441,11 @@ body.light-mode .surah-rev-order {
 }
 
 .tafsir-error {
-  color: #f87171;
+  color: #FF655F;
   font-size: 0.88rem;
   margin: 0;
 }
 
-/* Favorite reciter button */
 #favorite-reciter {
   background: var(--reader-tool-bg) !important;
   color: var(--reader-text) !important;
@@ -4502,19 +4516,19 @@ body.light-mode .surah-rev-order {
 
 .floating-controls button:hover {
   background: var(--reader-accent) !important;
-  color: #fff !important;
+  color: var(--dark) !important;
   transform: translateY(-2px) !important;
   border-color: var(--reader-accent) !important;
 }
 
 #mini-close:hover {
-  background: #ef4444 !important;
-  border-color: #ef4444 !important;
+  background: #FF655F !important;
+  border-color: #FF655F !important;
 }
 
 #mini-play {
   background: var(--reader-accent) !important;
-  color: #fff !important;
+  color: var(--dark) !important;
   border-color: var(--reader-accent) !important;
 }
 
@@ -4536,12 +4550,6 @@ body.light-mode .surah-rev-order {
   color: var(--reader-text) !important;
 }
 
-/* Reader select dropdowns (translation & tafsir) — theme-color sync.
-   NOTE: background-color (not the `background` shorthand) is used here
-   on purpose. The `background` shorthand resets every background
-   sub-property it doesn't mention — including the background-image
-   arrow set on the base .reader-select rule above — which is what
-   made the dropdown arrow disappear. */
 .reader-select {
   background-color: var(--reader-drawer-bg) !important;
   color: var(--reader-text) !important;
@@ -4557,14 +4565,12 @@ body.light-mode .surah-rev-order {
   border-color: var(--reader-accent) !important;
 }
 
-/* Verse reader translation block */
 .verse-reader-translation {
   background: var(--reader-tool-bg) !important;
   color: var(--reader-subtext) !important;
   border-left-color: var(--reader-accent) !important;
 }
 
-/* Current reciter badge */
 #current-reciter-badge {
   background: rgba(var(--reader-accent-rgb), 0.15) !important;
   color: var(--reader-accent) !important;
@@ -4660,37 +4666,35 @@ body.reader-open .baca-chat-panel {
   cursor: pointer;
   appearance: none;
   color-scheme: dark;
-  /* makes the native dropdown list dark in dark mode */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A19F91' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
   padding-right: 2.2rem;
 }
 
-/* Style the dropdown options for dark mode (works in most modern browsers) */
 .feedback-card select option {
-  background: #1e293b;
-  color: #cbd5e1;
+  background: #021313;
+  color: #A19F91;
   padding: 0.5rem 0.7rem;
 }
 
 .feedback-card select option:checked,
 .feedback-card select option:hover {
-  background: #10b981;
-  color: #fff;
+  background: #00B477;
+  color: #F5F2E3;
 }
 
 .feedback-card input::placeholder,
 .feedback-card textarea::placeholder {
-  color: #64748b;
+  color: #A19F91;
 }
 
 .feedback-submit-btn {
   padding: 0.8rem 1.4rem;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #10b981, #06b6d4);
-  color: #fff;
+  background: linear-gradient(135deg, #00B477, #00787D);
+  color: #F5F2E3;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -4704,54 +4708,52 @@ body.reader-open .baca-chat-panel {
 
 .feedback-submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 180, 119, 0.3);
 }
 
 .feedback-submit-btn:active {
   transform: translateY(0);
 }
 
-/* Light mode adjustments */
 body.light-mode .feedback-card {
-  background: #ffffff;
+  background: #FFFFFA;
   border-color: rgba(0, 0, 0, 0.07);
 }
 
 body.light-mode .feedback-card h4 {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .feedback-card>p {
-  color: #475569;
+  color: #0B1C17;
 }
 
 body.light-mode .feedback-card input,
 body.light-mode .feedback-card select,
 body.light-mode .feedback-card textarea {
-  background: #f8fafc;
+  background: #FCFAF0;
   border-color: rgba(0, 0, 0, 0.1);
-  color: #0f172a;
+  color: #0B1C17;
 }
 
-/* Light mode: dropdown options use light background */
 body.light-mode .feedback-card select {
   color-scheme: light;
 }
 
 body.light-mode .feedback-card select option {
-  background: #ffffff;
-  color: #0f172a;
+  background: #FFFFFA;
+  color: #0B1C17;
 }
 
 body.light-mode .feedback-card select option:checked,
 body.light-mode .feedback-card select option:hover {
-  background: #10b981;
-  color: #fff;
+  background: #008956;
+  color: #FFFFFA;
 }
 
 body.light-mode .feedback-card input::placeholder,
 body.light-mode .feedback-card textarea::placeholder {
-  color: #94a3b8;
+  color: #52655F;
 }
 
 @media (max-width: 640px) {
@@ -4774,7 +4776,7 @@ body.light-mode .mobile-nav {
 }
 
 body.light-mode .mobile-nav a {
-  color: #0f172a;
+  color: #0B1C17;
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
@@ -4783,11 +4785,11 @@ body.light-mode .mobile-nav a:hover {
 }
 
 body.light-mode .hamburger-btn {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
-/* SCROLLABLE NAVBAR — horizontal scroll for many nav links */
+/* SCROLLABLE NAVBAR */
 
 .nav-links {
   overflow-x: auto;
@@ -4813,7 +4815,7 @@ body.light-mode .hamburger-btn {
   top: 0;
   bottom: 0;
   width: 30px;
-  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.8));
+  background: linear-gradient(90deg, transparent, rgba(0, 10, 10, 0.8));
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s;
@@ -4834,7 +4836,7 @@ body.light-mode .navbar {
 }
 
 body.light-mode .navbar .nav-links a {
-  color: #0f172a;
+  color: #0B1C17;
 }
 
 body.light-mode .navbar .nav-links a:hover {
@@ -4842,18 +4844,18 @@ body.light-mode .navbar .nav-links a:hover {
 }
 
 body.light-mode .nav-actions button {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode .nav-actions button:hover {
   background: var(--primary);
-  color: #fff;
+  color: #FFFFFA;
 }
 
 body.light-mode .hamburger-btn {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #E6F6F1;
+  color: #0B1C17;
 }
 
 body.light-mode .mobile-nav {
@@ -4862,20 +4864,20 @@ body.light-mode .mobile-nav {
 }
 
 body.light-mode .mobile-nav a {
-  color: #0f172a;
+  color: #0B1C17;
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 body.light-mode .mobile-nav a:hover {
   color: var(--primary);
 }
-/* === AYAH QUICK JUMP — matches the existing setting-group / drawer-buttons design === */
 
-/* The input field: same styling as .reader-select but without the dropdown arrow */
+/* === AYAH QUICK JUMP === */
+
 .reader-ayah-input {
   flex: 1;
   width: 100%;
-  background: #1e293b;
+  background: #021313;
   color: var(--white);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -4888,21 +4890,23 @@ body.light-mode .mobile-nav a:hover {
   margin-top: 0.5rem;
   -moz-appearance: textfield;
 }
+
 .reader-ayah-input::placeholder {
-  color: var(--reader-subtext, #64748b);
+  color: var(--reader-subtext, #A19F91);
   opacity: 0.7;
 }
+
 .reader-ayah-input::-webkit-inner-spin-button,
 .reader-ayah-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
 .reader-ayah-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 180, 119, 0.12);
 }
 
-/* The "Jump" button: same padding/radius as .drawer-buttons button, with the green active style */
 .ayah-jump-go-btn {
   white-space: nowrap;
   display: inline-flex;
@@ -4910,35 +4914,37 @@ body.light-mode .mobile-nav a:hover {
   margin-top: 0.5rem;
 }
 
-/* The row container: uses .drawer-buttons (already flex+gap) — just ensure it doesn't wrap */
 .ayah-jump-row {
   flex-wrap: nowrap !important;
   align-items: flex-start;
 }
 
-/* === MINI FLOATING BAR variant === */
 .ayah-jump-mini-row {
   align-items: center;
   gap: 0.4rem;
 }
+
 .ayah-jump-mini-row .reader-ayah-input {
   flex: 1;
   padding: 0.5rem 0.7rem;
   font-size: 0.8rem;
   border-radius: 10px;
   margin-top: 0;
-  background: var(--reader-tool-bg, rgba(255,255,255,0.08));
-  border-color: var(--reader-card-border, rgba(255,255,255,0.12));
-  color: var(--reader-text, #f0f5f0);
+  background: var(--reader-tool-bg, rgba(255, 255, 255, 0.08));
+  border-color: var(--reader-card-border, rgba(255, 255, 255, 0.12));
+  color: var(--reader-text, #F5F2E3);
 }
+
 .ayah-jump-mini-row .reader-ayah-input::placeholder {
-  color: var(--reader-subtext, #64748b);
+  color: var(--reader-subtext, #A19F91);
   font-size: 0.78rem;
 }
+
 .ayah-jump-mini-row .reader-ayah-input:focus {
-  border-color: var(--reader-accent, #10b981);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+  border-color: var(--reader-accent, #00B477);
+  box-shadow: 0 0 0 2px rgba(0, 180, 119, 0.1);
 }
+
 .ayah-jump-mini-row .mini-mode-btn {
   white-space: nowrap;
   display: inline-flex;
@@ -4946,12 +4952,12 @@ body.light-mode .mobile-nav a:hover {
   padding: 0.5rem 0.8rem;
 }
 
-/* Light mode sync */
 body.light-mode .reader-ayah-input {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #FFFFFA;
+  color: #0B1C17;
   border-color: rgba(0, 0, 0, 0.1);
 }
+
 body.light-mode .reader-ayah-input::placeholder {
-  color: #94a3b8;
+  color: #52655F;
 }

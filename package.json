@@ -1,7 +1,7 @@
 {
   "name": "baca-quran",
   "version": "1.0.0",
-  "description": "Baca — Quran reading platform with AI assistant",
+  "description": "Baca - Quran reading platform with AI assistant",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

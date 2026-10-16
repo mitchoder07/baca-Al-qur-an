@@ -4,28 +4,28 @@
 
     const COLORS = {
         dark: {
-            bg: "#0f172a",
-            bgGradient: ["#0f172a", "#1e293b"],
-            arabic: "#ffffff",
-            translit: "#34d399",
-            translation: "#cbd5e1",
-            reference: "#10b981",
+            bg: "#000A0A",
+            bgGradient: ["#000A0A", "#021313"],
+            arabic: "#F5F2E3",
+            translit: "#00B477",
+            translation: "#A19F91",
+            reference: "#00B477",
             border: "rgba(255,255,255,0.08)",
-            topBar: "linear-gradient(90deg, #10b981, #06b6d4)",
-            logoText: "rgba(255,255,255,0.35)",
-            pattern: "rgba(16,185,129,0.04)"
+            topBar: "linear-gradient(90deg, #00B477, #00787D)",
+            logoText: "rgba(245,242,227,0.35)",
+            pattern: "rgba(0,180,119,0.04)"
         },
         light: {
-            bg: "#f8f5ee",
-            bgGradient: ["#f8f5ee", "#f3ede0"],
-            arabic: "#0d4f3c",
-            translit: "#0d6e4f",
-            translation: "#374151",
-            reference: "#0d6e4f",
-            border: "rgba(0,0,0,0.06)",
-            topBar: "linear-gradient(90deg, #10b981, #06b6d4, #6366f1)",
-            logoText: "rgba(0,0,0,0.2)",
-            pattern: "rgba(16,185,129,0.03)"
+            bg: "#FCFAF0",
+            bgGradient: ["#FCFAF0", "#FFFFFA"],
+            arabic: "#0B1C17",
+            translit: "#008956",
+            translation: "#52655F",
+            reference: "#008956",
+            border: "#E3E2D7",
+            topBar: "linear-gradient(90deg, #00B477, #00787D, #008956)",
+            logoText: "rgba(11,28,23,0.2)",
+            pattern: "rgba(0,137,86,0.03)"
         }
     };
 
@@ -111,9 +111,9 @@
 
             // === Top decorative bar ===
             const barGrad = ctx.createLinearGradient(0, 0, W, 0);
-            barGrad.addColorStop(0, "#10b981");
-            barGrad.addColorStop(0.5, "#06b6d4");
-            barGrad.addColorStop(1, "#6366f1");
+            barGrad.addColorStop(0, "#00B477");
+            barGrad.addColorStop(0.5, "#00787D");
+            barGrad.addColorStop(1, "#008956");
             ctx.fillStyle = barGrad;
             ctx.fillRect(0, 0, W, 6);
 
@@ -211,9 +211,9 @@
             ctx.textAlign = "right";
             ctx.font = "700 28px Poppins, sans-serif";
             const logoGrad = ctx.createLinearGradient(W - 200, bottomY, W - 70, bottomY);
-            logoGrad.addColorStop(0, "#10b981");
-            logoGrad.addColorStop(0.5, "#06b6d4");
-            logoGrad.addColorStop(1, "#6366f1");
+            logoGrad.addColorStop(0, "#00B477");
+            logoGrad.addColorStop(0.5, "#00787D");
+            logoGrad.addColorStop(1, "#008956");
             ctx.fillStyle = logoGrad;
             ctx.fillText("Baca", W - 70, bottomY);
 
@@ -362,7 +362,7 @@
 
         const downloadBtn = document.createElement('button');
         downloadBtn.textContent = 'Download';
-        downloadBtn.style.cssText = 'padding: 0.7rem 1.5rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #10b981, #06b6d4); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.9rem;';
+        downloadBtn.style.cssText = 'padding: 0.7rem 1.5rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #00B477, #00787D); color: #F5F2E3; font-weight: 600; cursor: pointer; font-size: 0.9rem;';
         downloadBtn.onclick = () => {
             const a = document.createElement('a');
             a.href = url;

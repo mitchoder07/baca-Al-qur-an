@@ -169,12 +169,13 @@
     }
 
     // --- STEP 2: Measure all sections ---
-    var arabicLineHeight = arabicFontSize * 1.85;
+    // v38: significantly increased all gaps to prevent text merging
+    var arabicLineHeight = arabicFontSize * 1.9;
     var arabicLines = wrapText(ctx, arabic, maxWidth);
     var arabicBlockHeight = arabicLines.length * arabicLineHeight;
 
-    var translitLineHeight = 34;
-    var translitGapFromArabic = 50;
+    var translitLineHeight = 38;
+    var translitGapFromArabic = 80;  // v38: was 50, increased to prevent merge
     var translitLines = [];
     if (translit) {
       ctx.font = 'italic 24px "Poppins", sans-serif';
@@ -182,14 +183,14 @@
     }
     var translitBlockHeight = translit ? translitLines.length * translitLineHeight + translitGapFromArabic : 0;
 
-    var translitGapToTranslation = 55;
-    var transLineHeight = 30;
+    var translitGapToTranslation = 80;  // v38: was 55, increased to prevent merge
+    var transLineHeight = 34;
     var transLines = [];
     if (translation) {
       ctx.font = '20px "Poppins", sans-serif';
       transLines = wrapText(ctx, translation, maxWidth);
     }
-    var transBlockHeight = translation ? transLines.length * transLineHeight + (translit ? translitGapToTranslation : 40) : 0;
+    var transBlockHeight = translation ? transLines.length * transLineHeight + (translit ? translitGapToTranslation : 60) : 0;
 
     // --- STEP 3: Calculate total canvas height ---
     var topPadding = 180;     // Baca logo + subtitle area
@@ -202,42 +203,43 @@
     canvas.height = H;
 
     // --- STEP 4: Render background ---
+    // v38: colors matched to the user's design screenshots
     if (isLight) {
       var gradL = ctx.createLinearGradient(0, 0, W, H);
-      gradL.addColorStop(0, '#f8fafc');
-      gradL.addColorStop(1, '#f1f5f9');
+      gradL.addColorStop(0, '#FCFAF0');   // warm cream paper
+      gradL.addColorStop(1, '#FCFAF0');
       ctx.fillStyle = gradL;
     } else {
       var gradD = ctx.createLinearGradient(0, 0, W, H);
-      gradD.addColorStop(0, '#0a1f1c');
-      gradD.addColorStop(1, '#0f2823');
+      gradD.addColorStop(0, '#000A0A');   // deep charcoal-black
+      gradD.addColorStop(1, '#021313');   // deep teal-black
       ctx.fillStyle = gradD;
     }
     ctx.fillRect(0, 0, W, H);
 
     // --- STEP 5: Decorative borders ---
-    ctx.strokeStyle = isLight ? '#14b88a' : '#3deebb';
+    ctx.strokeStyle = isLight ? 'rgba(5, 150, 105, 0.3)' : 'rgba(16, 185, 129, 0.3)';
     ctx.lineWidth = 4;
     ctx.strokeRect(40, 40, W - 80, H - 80);
 
-    ctx.strokeStyle = isLight ? 'rgba(20, 184, 138, 0.3)' : 'rgba(61, 238, 187, 0.3)';
+    ctx.strokeStyle = isLight ? 'rgba(5, 150, 105, 0.3)' : 'rgba(16, 185, 129, 0.3)';
     ctx.lineWidth = 1;
     ctx.strokeRect(55, 55, W - 110, H - 110);
 
     // --- STEP 6: Baca logo + subtitle ---
     ctx.font = 'bold 28px "Poppins", sans-serif';
-    ctx.fillStyle = isLight ? '#14b88a' : '#3deebb';
+    ctx.fillStyle = isLight ? '#008956' : '#008956';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillText('Baca', W / 2, 80);
 
     ctx.font = '16px "Poppins", sans-serif';
-    ctx.fillStyle = isLight ? '#5a6a5a' : '#7a8a7a';
+    ctx.fillStyle = isLight ? '#52655F' : '#A19F91';
     ctx.fillText('Read the Quran', W / 2, 115);
 
     // --- STEP 7: Arabic text ---
     ctx.font = arabicFontSize + 'px "Amiri Quran", "Amiri", "Noto Naskh Arabic", "Scheherazade New", serif';
-    ctx.fillStyle = isLight ? '#1a3530' : '#f5f0e1';
+    ctx.fillStyle = isLight ? '#0B1C17' : '#F5F2E3';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.direction = 'rtl';
@@ -253,7 +255,7 @@
     // --- STEP 8: Transliteration ---
     if (translit) {
       ctx.font = 'italic 24px "Poppins", sans-serif';
-      ctx.fillStyle = isLight ? '#4a5a4a' : '#a8b5a8';
+      ctx.fillStyle = isLight ? '#52655F' : '#A19F91';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       var translitY = arabicBottom + translitGapFromArabic;
@@ -265,11 +267,11 @@
     // --- STEP 9: Translation ---
     if (translation) {
       ctx.font = '20px "Poppins", sans-serif';
-      ctx.fillStyle = isLight ? '#5a6a5a' : '#7a8a7a';
+      ctx.fillStyle = isLight ? '#0B1C17' : '#F5F2E3';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       var transY = arabicBottom + translitGapFromArabic +
-        (translit ? translitLines.length * translitLineHeight + translitGapToTranslation : 40);
+        (translit ? translitLines.length * translitLineHeight + translitGapToTranslation : 60);
       for (var k = 0; k < transLines.length; k++) {
         ctx.fillText(transLines[k], W / 2, transY + k * transLineHeight);
       }
@@ -277,14 +279,14 @@
 
     // --- STEP 10: Reference + reciter at the bottom ---
     ctx.font = 'bold 22px "Poppins", sans-serif';
-    ctx.fillStyle = isLight ? '#14b88a' : '#3deebb';
+    ctx.fillStyle = isLight ? '#008956' : '#008956';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillText(ref, W / 2, H - 70);
 
     if (reciter) {
       ctx.font = '16px "Poppins", sans-serif';
-      ctx.fillStyle = isLight ? '#5a6a5a' : '#7a8a7a';
+      ctx.fillStyle = isLight ? '#52655F' : '#A19F91';
       ctx.fillText('Recited by ' + reciter, W / 2, H - 40);
     }
   }

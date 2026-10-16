@@ -22,9 +22,9 @@
 }
 
 .baca-nav-toggle:hover {
-    background: rgba(16, 185, 129, 0.15);
-    border-color: rgba(16, 185, 129, 0.45);
-    color: #10b981;
+    background: rgba(0, 180, 119, 0.15);
+    border-color: rgba(0, 180, 119, 0.45);
+    color: #00B477;
     transform: scale(1.04);
 }
 
@@ -102,21 +102,21 @@ body.light-mode .baca-nav-toggle {
 }
 
 body.light-mode .baca-nav-toggle:hover {
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.4);
-    color: #059669;
+    background: rgba(0, 137, 86, 0.1);
+    border-color: rgba(0, 137, 86, 0.4);
+    color: #008956;
 }
 
 /* MUSHAF PAGE ADAPTATION */
 [data-mushaf-theme="light"] .baca-nav-toggle {
     background: rgba(0, 0, 0, 0.05);
     border-color: rgba(0, 0, 0, 0.1);
-    color: #0f172a;
+    color: #0B1C17;
 }
 
 [data-mushaf-theme="light"] .baca-nav-toggle:hover {
-    background: rgba(16, 185, 129, 0.12);
-    color: #059669;
+    background: rgba(0, 137, 86, 0.12);
+    color: #008956;
 }
 
 /* SLIDE-IN DRAWER — INITIAL VISIBILITY CONSTRAINTS (FOUC) */
@@ -126,8 +126,8 @@ body.light-mode .baca-nav-toggle:hover {
     right: 0;
     bottom: 0;
     width: min(320px, 85vw);
-    background: #0f172a;
-    color: #fff;
+    background: #021313;
+    color: #F5F2E3;
     z-index: 10020;
     transform: translateX(100%);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s, opacity 0.3s;
@@ -155,7 +155,7 @@ body.light-mode .baca-nav-toggle:hover {
     justify-content: space-between;
     padding: 1.2rem 1.4rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(16, 185, 129, 0.04);
+    background: rgba(0, 180, 119, 0.04);
     flex-shrink: 0;
 }
 
@@ -164,14 +164,14 @@ body.light-mode .baca-nav-toggle:hover {
     align-items: center;
     gap: 0.55rem;
     text-decoration: none;
-    color: #fff;
+    color: #F5F2E3;
 }
 
 .baca-nav-drawer-logo-text {
     font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: -0.8px;
-    background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+    background: linear-gradient(135deg, #00B477 0%, #00787D 50%, #008956 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -183,7 +183,7 @@ body.light-mode .baca-nav-toggle:hover {
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    color: #F5F2E3;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -194,7 +194,7 @@ body.light-mode .baca-nav-toggle:hover {
 
 .baca-nav-drawer-close:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(16, 185, 129, 0.4);
+    border-color: rgba(0, 180, 119, 0.4);
 }
 
 /* Drawer body */
@@ -210,7 +210,7 @@ body.light-mode .baca-nav-toggle:hover {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #64748b;
+    color: #A19F91;
     padding: 0.9rem 1rem 0.4rem;
 }
 
@@ -220,7 +220,7 @@ body.light-mode .baca-nav-toggle:hover {
     gap: 0.85rem;
     padding: 0.85rem 1rem;
     border-radius: 12px;
-    color: #cbd5e1;
+    color: #A19F91;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -229,8 +229,8 @@ body.light-mode .baca-nav-toggle:hover {
 }
 
 .baca-nav-drawer-link:hover {
-    background: rgba(16, 185, 129, 0.08);
-    color: #10b981;
+    background: rgba(0, 180, 119, 0.08);
+    color: #00B477;
     transform: translateX(2px);
 }
 
@@ -239,8 +239,8 @@ body.light-mode .baca-nav-toggle:hover {
 }
 
 .baca-nav-drawer-link.active {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    background: rgba(0, 180, 119, 0.12);
+    color: #00B477;
     font-weight: 600;
 }
 
@@ -257,7 +257,7 @@ body.light-mode .baca-nav-toggle:hover {
 
 .baca-nav-drawer-footer-text {
     font-size: 0.75rem;
-    color: #64748b;
+    color: #A19F91;
     text-align: center;
     line-height: 1.5;
 }
@@ -283,20 +283,20 @@ body.light-mode .baca-nav-toggle:hover {
 
 /* LIGHT MODE DRAWER */
 body.light-mode .baca-nav-drawer {
-    background: #f8fafc;
-    color: #0f172a;
+    background: #FFFFFA;
+    color: #0B1C17;
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
 }
 
 body.light-mode .baca-nav-drawer-head {
     border-bottom-color: rgba(0, 0, 0, 0.07);
-    background: rgba(16, 185, 129, 0.04);
+    background: rgba(0, 137, 86, 0.04);
 }
 
 body.light-mode .baca-nav-drawer-close {
     background: rgba(0, 0, 0, 0.04);
     border-color: rgba(0, 0, 0, 0.1);
-    color: #0f172a;
+    color: #0B1C17;
 }
 
 body.light-mode .baca-nav-drawer-close:hover {
@@ -304,21 +304,21 @@ body.light-mode .baca-nav-drawer-close:hover {
 }
 
 body.light-mode .baca-nav-drawer-link {
-    color: #475569;
+    color: #52655F;
 }
 
 body.light-mode .baca-nav-drawer-link:hover {
-    background: rgba(16, 185, 129, 0.06);
-    color: #059669;
+    background: rgba(0, 137, 86, 0.06);
+    color: #008956;
 }
 
 body.light-mode .baca-nav-drawer-link.active {
-    background: rgba(16, 185, 129, 0.1);
-    color: #059669;
+    background: rgba(0, 137, 86, 0.1);
+    color: #008956;
 }
 
 body.light-mode .baca-nav-drawer-section-label {
-    color: #94a3b8;
+    color: #52655F;
 }
 
 body.light-mode .baca-nav-drawer-footer {
@@ -326,11 +326,11 @@ body.light-mode .baca-nav-drawer-footer {
 }
 
 body.light-mode .baca-nav-drawer-footer-text {
-    color: #64748b;
+    color: #52655F;
 }
 
 body.light-mode .baca-nav-drawer-logo {
-    color: #0f172a;
+    color: #0B1C17;
 }
 
 /* SMALL SCREENS */

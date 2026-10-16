@@ -61,28 +61,28 @@
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: #10b981;
+            background: #00B477;
             border: none;
             cursor: pointer;
             z-index: 9000;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: #F5F2E3;
             font-size: 1.4rem;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 180, 119, 0.35);
             transition: transform 0.2s, box-shadow 0.2s;
             animation: chatFabPulse 3s ease-in-out infinite;
         }
         .baca-chat-fab:hover {
             transform: scale(1.08);
-            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 180, 119, 0.5);
         }
         .baca-chat-fab i { pointer-events: none; }
 
         @keyframes chatFabPulse {
-            0%, 100% { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35); }
-            50% { box-shadow: 0 8px 32px rgba(16, 185, 129, 0.55); }
+            0%, 100% { box-shadow: 0 8px 24px rgba(0, 180, 119, 0.35); }
+            50% { box-shadow: 0 8px 32px rgba(0, 180, 119, 0.55); }
         }
 
         .baca-chat-panel {
@@ -94,7 +94,7 @@
             height: 500px;
             max-height: calc(100vh - 140px);
             max-height: calc(100dvh - 140px);
-            background: #0f172a;
+            background: #000A0A;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 20px;
             z-index: 9001;
@@ -105,8 +105,8 @@
             animation: chatPanelSlide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         body.light-mode .baca-chat-panel {
-            background: #fff;
-            border-color: rgba(0, 0, 0, 0.08);
+            background: #FFFFFA;
+            border-color: #E3E2D7;
         }
 
         @keyframes chatPanelSlide {
@@ -118,8 +118,8 @@
 
         .baca-chat-header {
             padding: 0.8rem 1rem;
-            background: #10b981;
-            color: #fff;
+            background: #00B477;
+            color: #F5F2E3;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -132,12 +132,12 @@
         .baca-chat-header .chat-title { font-weight: 700; font-size: 0.95rem; flex: 1; }
         .baca-chat-header .chat-close {
             width: 30px; height: 30px; border: none; border-radius: 8px;
-            background: rgba(255, 255, 255, 0.2); color: #fff; cursor: pointer;
+            background: rgba(255, 255, 255, 0.2); color: #F5F2E3; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
         }
         .baca-chat-header .chat-fullpage {
             width: 30px; height: 30px; border: none; border-radius: 8px;
-            background: rgba(255, 255, 255, 0.2); color: #fff; cursor: pointer;
+            background: rgba(255, 255, 255, 0.2); color: #F5F2E3; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             text-decoration: none; margin-right: 0.3rem;
         }
@@ -157,23 +157,23 @@
         .baca-chat-welcome .wa-icon {
             width: 50px; height: 50px; margin: 0 auto 0.8rem;
             border-radius: 50%;
-            background: #10b981;
+            background: #00B477;
             display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 1.3rem;
+            color: #F5F2E3; font-size: 1.3rem;
         }
         .baca-chat-welcome h3 { font-size: 1rem; margin-bottom: 0.3rem; color: inherit; }
-        body.light-mode .baca-chat-welcome h3 { color: #0f172a; }
-        .baca-chat-welcome p { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.8rem; }
+        body.light-mode .baca-chat-welcome h3 { color: #0B1C17; }
+        .baca-chat-welcome p { font-size: 0.8rem; color: #A19F91; margin-bottom: 0.8rem; }
         .baca-chat-suggestions {
             display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center;
         }
         .baca-chat-suggestions .chip {
             padding: 0.35rem 0.7rem; border-radius: 50px; font-size: 0.72rem;
-            background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);
-            color: #10b981; cursor: pointer; transition: all 0.15s;
+            background: rgba(0, 180, 119, 0.1); border: 1px solid rgba(0, 180, 119, 0.2);
+            color: #00B477; cursor: pointer; transition: all 0.15s;
         }
         .baca-chat-suggestions .chip:hover {
-            background: rgba(16, 185, 129, 0.2); border-color: #10b981;
+            background: rgba(0, 180, 119, 0.2); border-color: #00B477;
         }
 
         .baca-chat-msg {
@@ -185,29 +185,29 @@
             display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
         }
         .baca-chat-msg.ai .baca-chat-msg-avatar {
-            background: #10b981; color: #fff;
+            background: #00B477; color: #F5F2E3;
         }
         .baca-chat-msg.user .baca-chat-msg-avatar {
-            background: #1e293b; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);
+            background: #021313; color: #A19F91; border: 1px solid rgba(255,255,255,0.08);
         }
         body.light-mode .baca-chat-msg.user .baca-chat-msg-avatar {
-            background: #f1f5f9; color: #475569;
+            background: #E6F6F1; color: #52655F;
         }
         .baca-chat-msg-bubble {
             max-width: 75%; padding: 0.6rem 0.9rem; border-radius: 14px;
             font-size: 0.83rem; line-height: 1.5; word-wrap: break-word;
         }
         .baca-chat-msg.ai .baca-chat-msg-bubble {
-            background: #1e293b; border: 1px solid rgba(255,255,255,0.06);
-            border-top-left-radius: 4px; color: #fff;
+            background: #021313; border: 1px solid rgba(255,255,255,0.06);
+            border-top-left-radius: 4px; color: #F5F2E3;
         }
         body.light-mode .baca-chat-msg.ai .baca-chat-msg-bubble {
-            background: #f8fafc; color: #0f172a; border-color: rgba(0,0,0,0.06);
+            background: #FFFFFA; color: #0B1C17; border-color: #E3E2D7;
         }
         .baca-chat-msg.user .baca-chat-msg-bubble {
-            background: #10b981; color: #fff; border-top-right-radius: 4px;
+            background: #00B477; color: #F5F2E3; border-top-right-radius: 4px;
         }
-        .baca-chat-msg-bubble a { color: #10b981; text-decoration: underline; }
+        .baca-chat-msg-bubble a { color: #00B477; text-decoration: underline; }
         .baca-chat-msg-bubble code {
             background: rgba(0,0,0,0.2); padding: 0.1rem 0.3rem;
             border-radius: 3px; font-size: 0.78rem;
@@ -226,13 +226,13 @@
         .baca-chat-typing { display: flex; align-items: center; gap: 6px; padding: 0.3rem 0; min-height: 24px; }
         .baca-chat-typing-dots { display: flex; gap: 3px; }
         .baca-chat-typing-dots span {
-            width: 5px; height: 5px; border-radius: 50%; background: #10b981;
+            width: 5px; height: 5px; border-radius: 50%; background: #00B477;
             animation: bacaBounce 1.2s infinite ease-in-out;
         }
         .baca-chat-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
         .baca-chat-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
         .baca-chat-typing-text {
-            font-size: 0.78rem; color: #94a3b8; font-style: italic;
+            font-size: 0.78rem; color: #A19F91; font-style: italic;
             animation: bacaTypingFade 0.4s ease;
         }
         @keyframes bacaTypingFade {
@@ -248,19 +248,19 @@
             padding: 0.6rem; border-top: 1px solid rgba(255,255,255,0.06);
             display: flex; gap: 0.4rem;
         }
-        body.light-mode .baca-chat-input-area { border-top-color: rgba(0,0,0,0.06); }
+        body.light-mode .baca-chat-input-area { border-top-color: #E3E2D7; }
         .baca-chat-input {
             flex: 1; padding: 0.6rem 0.8rem; border-radius: 12px;
-            background: #1e293b; border: 1px solid rgba(255,255,255,0.08);
-            color: #fff; font-family: inherit; font-size: 0.83rem; outline: none;
+            background: #021313; border: 1px solid rgba(255,255,255,0.08);
+            color: #F5F2E3; font-family: inherit; font-size: 0.83rem; outline: none;
         }
         body.light-mode .baca-chat-input {
-            background: #f1f5f9; color: #0f172a; border-color: rgba(0,0,0,0.08);
+            background: #E6F6F1; color: #0B1C17; border-color: #E3E2D7;
         }
-        .baca-chat-input:focus { border-color: #10b981; }
+        .baca-chat-input:focus { border-color: #00B477; }
         .baca-chat-send {
             width: 38px; height: 38px; border: none; border-radius: 12px;
-            background: #10b981; color: #fff;
+            background: #00B477; color: #F5F2E3;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
             font-size: 0.9rem; transition: transform 0.15s;
         }

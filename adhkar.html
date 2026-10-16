@@ -6,8 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PWA -->
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
+    <meta name="theme-color" content="#000A0A">
+    <meta name="description"
+        content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
@@ -15,7 +16,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Baca">
     <meta name="mobile-web-app-capable" content="yes">
-    <!-- New logo styles + Reem Kufi font + green gradient -->
     <link rel="stylesheet" href="/css/baca-logo.css">
     <title>Baca — Daily Adhkar with Audio</title>
 
@@ -59,24 +59,24 @@
             margin-bottom: 2rem;
             border: 1px solid var(--border);
             background:
-                radial-gradient(ellipse at top, rgba(16, 185, 129, 0.10), transparent 60%),
-                radial-gradient(ellipse at bottom right, rgba(99, 102, 241, 0.08), transparent 60%),
-                linear-gradient(135deg, rgba(16, 185, 129, 0.04) 0%, rgba(6, 182, 212, 0.03) 50%, rgba(99, 102, 241, 0.04) 100%),
+                radial-gradient(ellipse at top, rgba(0, 180, 119, 0.10), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(0, 120, 125, 0.08), transparent 60%),
+                linear-gradient(135deg, rgba(0, 180, 119, 0.04) 0%, rgba(0, 120, 125, 0.03) 50%, rgba(0, 120, 125, 0.04) 100%),
                 var(--dark-light);
         }
 
         body.light-mode .adhkar-hero {
             background:
-                radial-gradient(ellipse at top, rgba(16, 185, 129, 0.10), transparent 60%),
-                radial-gradient(ellipse at bottom right, rgba(99, 102, 241, 0.06), transparent 60%),
-                linear-gradient(135deg, rgba(16, 185, 129, 0.04) 0%, rgba(6, 182, 212, 0.03) 50%, rgba(99, 102, 241, 0.04) 100%),
-                #ffffff;
+                radial-gradient(ellipse at top, rgba(0, 137, 86, 0.10), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(0, 120, 125, 0.06), transparent 60%),
+                linear-gradient(135deg, rgba(0, 137, 86, 0.04) 0%, rgba(0, 120, 125, 0.03) 50%, rgba(0, 120, 125, 0.04) 100%),
+                #FFFFFA;
         }
 
         .hero-pattern-islamic {
             position: absolute;
             inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%2310b981' stroke-width='0.7' opacity='0.55'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='2.4' fill='%2310b981' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%2300B477' stroke-width='0.7' opacity='0.55'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='2.4' fill='%2300B477' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
             opacity: 0.18;
             pointer-events: none;
             animation: patternDrift 60s linear infinite;
@@ -128,16 +128,16 @@
             align-items: center;
             gap: .6rem;
             padding: .55rem 1.25rem;
-            background: rgba(16, 185, 129, 0.14);
+            background: rgba(0, 180, 119, 0.14);
             color: var(--primary);
-            border: 1px solid rgba(16, 185, 129, 0.32);
+            border: 1px solid rgba(0, 180, 119, 0.32);
             border-radius: 50px;
             font-size: .82rem;
             font-weight: 600;
             margin-bottom: 1.4rem;
             position: relative;
             backdrop-filter: blur(10px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.12);
+            box-shadow: 0 6px 20px rgba(0, 180, 119, 0.12);
         }
 
         .adhkar-hijri-badge i {
@@ -147,7 +147,7 @@
         .adhkar-hijri-badge .hijri-divider {
             width: 1px;
             height: 14px;
-            background: rgba(16, 185, 129, 0.3);
+            background: rgba(0, 180, 119, 0.3);
             margin: 0 .2rem;
         }
 
@@ -163,7 +163,7 @@
             line-height: 1.05;
             letter-spacing: -1.5px;
             margin-bottom: .9rem;
-            background: linear-gradient(120deg, #34d399 0%, #10b981 35%, #06b6d4 70%, #38bdf8 100%);
+            background: linear-gradient(120deg, #00B477 0%, #00B477 35%, #00787D 70%, #ECAB00 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -171,7 +171,7 @@
         }
 
         body.light-mode .adhkar-hero h1 {
-            background: linear-gradient(120deg, #059669 0%, #0d9488 45%, #0284c7 100%);
+            background: linear-gradient(120deg, #008956 0%, #00696E 45%, #ECAB00 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -216,9 +216,9 @@
         }
 
         .stat:hover {
-            border-color: rgba(16, 185, 129, 0.4);
+            border-color: rgba(0, 180, 119, 0.4);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(2, 6, 23, 0.25);
+            box-shadow: 0 10px 24px rgba(0, 10, 10, 0.25);
         }
 
         .stat-icon {
@@ -227,7 +227,7 @@
             border-radius: 13px;
             display: grid;
             place-items: center;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.12));
+            background: linear-gradient(135deg, rgba(0, 180, 119, 0.18), rgba(0, 120, 125, 0.12));
             color: var(--primary);
             font-size: 1.05rem;
             flex-shrink: 0;
@@ -248,7 +248,7 @@
         }
 
         body.light-mode .stat-num {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .stat-label {
@@ -279,7 +279,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), #06b6d4, transparent);
+            background: linear-gradient(90deg, transparent, var(--primary), #00787D, transparent);
             opacity: 0.6;
         }
 
@@ -329,7 +329,7 @@
         }
 
         body.light-mode .progress-pct {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-progress-text {
@@ -345,7 +345,7 @@
         }
 
         body.light-mode .adhkar-progress-text h3 {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-progress-text p {
@@ -389,7 +389,7 @@
         }
 
         body.light-mode .adhkar-btn {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-btn:hover {
@@ -399,21 +399,21 @@
         }
 
         .adhkar-btn.active {
-            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #00B477 0%, #00787D 100%);
+            color: #F5F2E3;
             border-color: transparent;
-            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+            box-shadow: 0 8px 22px rgba(0, 180, 119, 0.28);
         }
 
         .adhkar-btn.primary {
-            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #00B477 0%, #00787D 100%);
+            color: #F5F2E3;
             border-color: transparent;
-            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.25);
+            box-shadow: 0 8px 22px rgba(0, 180, 119, 0.25);
         }
 
         .adhkar-btn.primary:hover {
-            color: #fff;
+            color: #F5F2E3;
             filter: brightness(1.06);
         }
 
@@ -460,7 +460,7 @@
         }
 
         body.light-mode .adhkar-search input {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-search input::placeholder {
@@ -470,7 +470,7 @@
 
         .adhkar-search input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+            box-shadow: 0 0 0 3px rgba(0, 180, 119, 0.16);
         }
 
         /* CATEGORY PILLS */
@@ -522,15 +522,15 @@
 
         .adhkar-pill:hover {
             color: var(--primary);
-            border-color: rgba(16, 185, 129, 0.4);
+            border-color: rgba(0, 180, 119, 0.4);
             transform: translateY(-1px);
         }
 
         .adhkar-pill.active {
-            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #00B477 0%, #00787D 100%);
+            color: #F5F2E3;
             border-color: transparent;
-            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.30);
+            box-shadow: 0 8px 22px rgba(0, 180, 119, 0.30);
         }
 
         .adhkar-pill .pill-count {
@@ -585,7 +585,7 @@
             inset: -1px;
             border-radius: 24px;
             padding: 1.5px;
-            background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+            background: linear-gradient(135deg, #00B477 0%, #00787D 50%, #008956 100%);
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
@@ -597,7 +597,7 @@
 
         .adhkar-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.42);
+            box-shadow: 0 18px 42px rgba(0, 10, 10, 0.42);
         }
 
         .adhkar-card:hover::before {
@@ -606,12 +606,12 @@
 
         /* Completed state */
         .adhkar-card.completed {
-            border-color: rgba(16, 185, 129, 0.45);
-            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18), 0 14px 32px rgba(16, 185, 129, 0.14);
+            border-color: rgba(0, 180, 119, 0.45);
+            box-shadow: 0 0 0 1px rgba(0, 180, 119, 0.18), 0 14px 32px rgba(0, 180, 119, 0.14);
         }
 
         .adhkar-card.completed::before {
-            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            background: linear-gradient(135deg, #00B477 0%, #00B477 100%);
             opacity: 1;
         }
 
@@ -629,13 +629,13 @@
             gap: .35rem;
             padding: .3rem .7rem;
             border-radius: 50px;
-            background: linear-gradient(135deg, #10b981, #06b6d4);
-            color: #fff;
+            background: linear-gradient(135deg, #00B477, #00787D);
+            color: #F5F2E3;
             font-size: .68rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .6px;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 180, 119, 0.35);
             opacity: 0;
             transform: scale(.6) rotate(-8deg);
             transition: all .35s cubic-bezier(.34, 1.56, .64, 1);
@@ -660,13 +660,13 @@
             gap: .45rem;
             padding: .32rem .8rem;
             border-radius: 50px;
-            background: rgba(16, 185, 129, 0.12);
+            background: rgba(0, 180, 119, 0.12);
             color: var(--primary);
             font-size: .7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: .6px;
-            border: 1px solid rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(0, 180, 119, 0.18);
         }
 
         .adhkar-card-num {
@@ -717,7 +717,7 @@
         }
 
         body.light-mode .adhkar-arabic {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-translit {
@@ -728,7 +728,7 @@
             margin-bottom: .7rem;
             padding-left: .9rem;
             border-left: 3px solid;
-            border-image: linear-gradient(180deg, #10b981, #06b6d4) 1;
+            border-image: linear-gradient(180deg, #00B477, #00787D) 1;
         }
 
         .adhkar-translation {
@@ -740,7 +740,7 @@
         }
 
         body.light-mode .adhkar-translation {
-            color: #1e293b;
+            color: #0B1C17;
             opacity: 1;
         }
 
@@ -807,15 +807,15 @@
         }
 
         .adhkar-icon-btn.fav-active {
-            color: #f43f5e;
-            border-color: #f43f5e;
-            background: rgba(244, 63, 94, 0.12);
+            color: #FF655F;
+            border-color: #FF655F;
+            background: rgba(255, 101, 95, 0.12);
         }
 
         .adhkar-icon-btn.playing {
             color: var(--primary);
             border-color: var(--primary);
-            background: rgba(16, 185, 129, 0.14);
+            background: rgba(0, 180, 119, 0.14);
             animation: pulseRing 1.2s infinite;
         }
 
@@ -823,11 +823,11 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+                box-shadow: 0 0 0 0 rgba(0, 180, 119, 0.4);
             }
 
             50% {
-                box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+                box-shadow: 0 0 0 7px rgba(0, 180, 119, 0);
             }
         }
 
@@ -894,11 +894,11 @@
         }
 
         body.light-mode .adhkar-counter-circle .counter-num {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-counter-circle.done .ring-fill {
-            stroke: #10b981;
+            stroke: #00B477;
             stroke-width: 5;
             stroke-dashoffset: 0;
         }
@@ -915,7 +915,7 @@
             position: absolute;
             inset: 7px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.16);
+            background: rgba(0, 180, 119, 0.16);
             z-index: 0;
             animation: pulseDone 1.8s ease-in-out infinite;
         }
@@ -974,7 +974,7 @@
         }
 
         body.light-mode .adhkar-empty h3 {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-empty p {
@@ -996,11 +996,11 @@
             height: 50px;
             border-radius: 50%;
             border: none;
-            background: linear-gradient(135deg, #10b981, #06b6d4);
-            color: #fff;
+            background: linear-gradient(135deg, #00B477, #00787D);
+            color: #F5F2E3;
             font-size: 1.2rem;
             cursor: pointer;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 180, 119, 0.4);
             transition: transform .25s, box-shadow .25s;
             display: grid;
             place-items: center;
@@ -1009,7 +1009,7 @@
 
         .adhkar-reminder-toggle:hover {
             transform: scale(1.08) rotate(8deg);
-            box-shadow: 0 14px 38px rgba(16, 185, 129, 0.55);
+            box-shadow: 0 14px 38px rgba(0, 180, 119, 0.55);
         }
 
         .adhkar-reminder-toggle .reminder-dot {
@@ -1019,7 +1019,7 @@
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: #fbbf24;
+            background: #ECAB00;
             border: 2px solid var(--dark-light);
             display: none;
         }
@@ -1085,7 +1085,7 @@
         }
 
         body.light-mode .adhkar-reminder-panel h4 {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-reminder-panel h4 i {
@@ -1120,7 +1120,7 @@
         }
 
         body.light-mode .adhkar-reminder-row label {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-reminder-row label i {
@@ -1142,7 +1142,7 @@
 
         body.light-mode .adhkar-reminder-row input[type="time"] {
             background: rgba(0, 0, 0, 0.04);
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-reminder-status {
@@ -1160,7 +1160,7 @@
         }
 
         .adhkar-reminder-status.enabled {
-            background: rgba(16, 185, 129, 0.14);
+            background: rgba(0, 180, 119, 0.14);
             color: var(--primary);
             font-weight: 600;
         }
@@ -1191,7 +1191,7 @@
         }
 
         body.light-mode .adhkar-toast {
-            color: #0f172a;
+            color: #0B1C17;
         }
 
         .adhkar-toast.show {
@@ -1286,26 +1286,27 @@
 
         /* Light mode navbar */
         body.light-mode .navbar {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(252, 250, 240, 0.92);
             border-bottom-color: rgba(0, 0, 0, 0.08);
         }
 
         body.light-mode .navbar .nav-actions button.theme-btn {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
+            background: #E6F6F1 !important;
+            color: #0B1C17 !important;
             border: 1px solid rgba(0, 0, 0, 0.08);
         }
 
         body.light-mode .navbar .nav-actions button.theme-btn:hover {
             background: var(--primary) !important;
-            color: #fff !important;
+            color: #F5F2E3 !important;
             border-color: var(--primary);
         }
-    </style>    <!-- Open Graph / Facebook -->
+    </style> <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://baca-al-qur-an.vercel.app/adhkar.html">
     <meta property="og:title" content="Baca — Daily Adhkar with Audio">
-    <meta property="og:description" content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
+    <meta property="og:description"
+        content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
     <meta property="og:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -1315,7 +1316,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://baca-al-qur-an.vercel.app/adhkar.html">
     <meta name="twitter:title" content="Baca — Daily Adhkar with Audio">
-    <meta name="twitter:description" content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
+    <meta name="twitter:description"
+        content="Morning and evening adhkar with Arabic audio, transliteration, and English translation. Never miss your daily remembrances again.">
     <meta name="twitter:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
     <meta name="twitter:site" content="@m1tch0d3r">
     <meta name="twitter:creator" content="@m1tch0d3r">
@@ -1331,7 +1333,8 @@
     <!-- NAVBAR -->
     <header class="navbar">
         <a href="index.html" class="logo">
-            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36" loading="eager">
+            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36"
+                loading="eager">
             <span class="logo-text">Baca</span>
         </a>
 
@@ -1353,24 +1356,24 @@
 
                 <!-- Decorative corner ornaments (Arabesque flourish) -->
                 <svg class="hero-corner-ornament tl" viewBox="0 0 90 90" fill="none" aria-hidden="true">
-                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#10b981" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#10b981" stroke-width="1" fill="none" opacity="0.7" />
-                    <circle cx="14" cy="14" r="3" fill="#10b981" opacity="0.6" />
+                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#00B477" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#00B477" stroke-width="1" fill="none" opacity="0.7" />
+                    <circle cx="14" cy="14" r="3" fill="#00B477" opacity="0.6" />
                 </svg>
                 <svg class="hero-corner-ornament tr" viewBox="0 0 90 90" fill="none" aria-hidden="true">
-                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#06b6d4" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#06b6d4" stroke-width="1" fill="none" opacity="0.7" />
-                    <circle cx="14" cy="14" r="3" fill="#06b6d4" opacity="0.6" />
+                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#00787D" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#00787D" stroke-width="1" fill="none" opacity="0.7" />
+                    <circle cx="14" cy="14" r="3" fill="#00787D" opacity="0.6" />
                 </svg>
                 <svg class="hero-corner-ornament bl" viewBox="0 0 90 90" fill="none" aria-hidden="true">
-                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#6366f1" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#6366f1" stroke-width="1" fill="none" opacity="0.7" />
-                    <circle cx="14" cy="14" r="3" fill="#6366f1" opacity="0.6" />
+                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#008956" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#008956" stroke-width="1" fill="none" opacity="0.7" />
+                    <circle cx="14" cy="14" r="3" fill="#008956" opacity="0.6" />
                 </svg>
                 <svg class="hero-corner-ornament br" viewBox="0 0 90 90" fill="none" aria-hidden="true">
-                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#10b981" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#10b981" stroke-width="1" fill="none" opacity="0.7" />
-                    <circle cx="14" cy="14" r="3" fill="#10b981" opacity="0.6" />
+                    <path d="M5 5 L5 35 M5 5 L35 5" stroke="#00B477" stroke-width="1.2" stroke-linecap="round" />
+                    <path d="M5 5 Q25 5 25 25 Q25 5 45 5" stroke="#00B477" stroke-width="1" fill="none" opacity="0.7" />
+                    <circle cx="14" cy="14" r="3" fill="#00B477" opacity="0.6" />
                 </svg>
 
                 <span class="adhkar-hijri-badge">
@@ -1420,9 +1423,9 @@
                     <svg viewBox="0 0 100 100" aria-hidden="true">
                         <defs>
                             <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#10b981" />
-                                <stop offset="50%" stop-color="#06b6d4" />
-                                <stop offset="100%" stop-color="#6366f1" />
+                                <stop offset="0%" stop-color="#00B477" />
+                                <stop offset="50%" stop-color="#00787D" />
+                                <stop offset="100%" stop-color="#008956" />
                             </linearGradient>
                         </defs>
                         <circle class="ring-bg" cx="50" cy="50" r="44" />
@@ -1507,7 +1510,8 @@
         <div class="footer-content">
             <div class="footer-col footer-brand">
                 <div class="footer-logo">
-                    <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="40" height="40" loading="lazy">
+                    <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="40" height="40"
+                        loading="lazy">
                     <span class="footer-logo-text">Baca</span>
                 </div>
                 <p class="footer-tagline">Read • Reflect • Remember</p>
@@ -1539,7 +1543,9 @@
                 <a href="index.html#bookmarks">Bookmarks</a>
                 <a href="#" id="footer-theme-toggle">Toggle Theme</a>
                 <a href="#" id="footer-reset-progress">Reset Counters</a>
-                <a href="#" id="footer-install-app" class="baca-footer-install" style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-download" style="margin-right:0.4rem;font-size:0.8rem"></i>Install App</a>
+                <a href="#" id="footer-install-app" class="baca-footer-install"
+                    style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-download"
+                        style="margin-right:0.4rem;font-size:0.8rem"></i>Install App</a>
             </div>
 
             <div class="footer-col">
@@ -1556,7 +1562,7 @@
 
         <div class="footer-bottom">
             <p>&copy; <span id="footer-year"></span> Baca. All rights reserved.</p>
-            <p class="footer-credit">Made with <i class="fa-solid fa-heart" style="color:#ef4444;font-size:14px"></i>
+            <p class="footer-credit">Made with <i class="fa-solid fa-heart" style="color:#FF655F;font-size:14px"></i>
                 for the Ummah</p>
         </div>
     </footer>
@@ -1580,7 +1586,6 @@
             ];
 
             function renderHijriDate() {
-                // Show Intl date immediately, then upgrade to AlAdhan API for accuracy
                 try {
                     const now = new Date();
                     const parts = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", {
@@ -1601,7 +1606,6 @@
                     document.getElementById("hijriDateAr").textContent = "أَذْكَارُ الْيَوْمِ";
                 }
 
-                // Upgrade to AlAdhan API (real-time Hijri) for better accuracy
                 const dd = String(new Date().getDate()).padStart(2, '0');
                 const mm = String(new Date().getMonth() + 1).padStart(2, '0');
                 const yyyy = new Date().getFullYear();
@@ -1618,7 +1622,7 @@
                         document.getElementById("hijriDate").textContent = `${monthName} ${day} ${year} AH`;
                         document.getElementById("hijriDateAr").textContent = `${monthNameAr} ${day} ${year} هـ`;
                     })
-                    .catch(() => { }); // silent fail — Intl date is already showing
+                    .catch(() => { });
             }
 
             /* ADHKAR DATA — authentic, with tashkeel */
@@ -1883,9 +1887,8 @@
             const toastEl = document.getElementById("adhkarToast");
             const toastMsg = document.getElementById("toastMsg");
 
-            // Geometry constants for SVG rings
-            const RING_CIRC = 2 * Math.PI * 44;      // progress ring (r=44)
-            const COUNTER_CIRC = 2 * Math.PI * 28;   // card counter ring (r=28)
+            const RING_CIRC = 2 * Math.PI * 44;
+            const COUNTER_CIRC = 2 * Math.PI * 28;
 
             /* CATEGORY PILLS */
             function renderPills() {
@@ -1898,7 +1901,6 @@
                     btn.setAttribute("role", "tab");
                     btn.setAttribute("aria-selected", active ? "true" : "false");
 
-                    // Count badge per category
                     let count;
                     if (isFavCat) {
                         count = Object.keys(state.favorites).length;
@@ -2004,11 +2006,9 @@
                     </div>
                 `;
 
-                    // Counter
                     card.querySelector('[data-action="count"]').addEventListener("click", () => {
                         const cur = state.counters[a.id] || 0;
                         if (cur >= a.repeat) {
-                            // Tapping a completed counter resets it
                             state.counters[a.id] = 0;
                             toast("Counter reset for this dhikr");
                         } else {
@@ -2023,7 +2023,6 @@
                         render();
                     });
 
-                    // Favourite
                     card.querySelector('[data-action="fav"]').addEventListener("click", () => {
                         state.favorites[a.id] = !state.favorites[a.id];
                         if (!state.favorites[a.id]) delete state.favorites[a.id];
@@ -2033,7 +2032,6 @@
                         render();
                     });
 
-                    // Audio
                     card.querySelector('[data-action="audio"]').addEventListener("click", (e) => {
                         speakArabic(a, e.currentTarget);
                     });
@@ -2059,18 +2057,15 @@
                 const done = list.filter(a => (state.counters[a.id] || 0) >= a.repeat).length;
                 const pct = total ? Math.round((done / total) * 100) : 0;
 
-                // Ring
                 const offset = RING_CIRC * (1 - pct / 100);
                 progressFill.style.strokeDashoffset = offset;
                 progressPct.textContent = pct + "%";
                 progressLbl.textContent = `${done} of ${total} adhkar completed${pct === 100 && total ? " — mashaAllah!" : ""}`;
 
-                // Motivational message
                 let msg = MOTIVATIONAL[0];
                 for (const m of MOTIVATIONAL) if (pct >= m.threshold) msg = m;
                 progressMsg.innerHTML = `<i class="fa-solid ${msg.icon}"></i> ${msg.text}`;
 
-                // Stats
                 statTotal.textContent = ADHKAR.length;
                 statDone.textContent = ADHKAR.filter(a => (state.counters[a.id] || 0) >= a.repeat).length;
                 statFav.textContent = Object.keys(state.favorites).length;
@@ -2102,7 +2097,7 @@
                 render();
             });
 
-            /* ARABIC AUDIO PLAYBACK Uses Google Translate TTS API to generate real MP3 audio for Arabic text. This is MUCH more reliable than browser speechSynthesis (which often has no Arabic voices or silently fails). The Google TTS voice is a clear male Arabic voice that works on all browsers. */
+            /* ARABIC AUDIO PLAYBACK */
             let currentAudioBtn = null;
             let _audioEl = null;
 
@@ -2117,16 +2112,13 @@
             }
 
             function speakArabic(a, btn) {
-                // If clicking the same button that's playing, stop
                 if (currentAudioBtn === btn && _audioEl && !_audioEl.paused) {
                     stopSpeaking();
                     return;
                 }
 
-                // Stop any current audio
                 stopSpeaking();
 
-                // Build direct Google TTS URL (max ~200 chars, so split if needed)
                 const text = a.arabic;
                 const MAX_CHUNK = 180;
                 const chunks = [];
@@ -2139,7 +2131,6 @@
                 }
                 chunks.push(remaining);
 
-                // Create audio element
                 _audioEl = new Audio();
                 _audioEl.volume = 1.0;
                 btn.classList.add("playing");
@@ -2169,12 +2160,10 @@
                 }
 
                 _audioEl.addEventListener('error', () => {
-                    // Final safety net
                     fallbackToSpeechSynthesis(a, btn);
                 });
             }
 
-            // Fallback function – tries to use Web Speech API with Arabic voice
             function fallbackToSpeechSynthesis(a, btn) {
                 btn.classList.remove("playing");
                 currentAudioBtn = null;
@@ -2183,13 +2172,10 @@
                     return;
                 }
 
-                // Check if we're NOT on the Node server (e.g. Live Server on port 5500)
-                // In that case /api/tts won't work, so warn the user
                 if (window.location.port === '5500' || window.location.port === '3001') {
                     toast("For audio, run: node server.js (not Live Server)");
                 }
 
-                // Ensure voices are loaded (some browsers need this)
                 const speakWithVoices = () => {
                     const voices = speechSynthesis.getVoices();
                     const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
@@ -2220,7 +2206,6 @@
                     speechSynthesis.onvoiceschanged = () => {
                         speakWithVoices();
                     };
-                    // Also try after a short delay
                     setTimeout(() => {
                         if (speechSynthesis.getVoices().length) speakWithVoices();
                     }, 1000);
@@ -2239,10 +2224,9 @@
                     themeBtn.innerHTML = isLight
                         ? `<i class="fa-solid fa-sun"></i>`
                         : `<i class="fa-solid fa-moon"></i>`;
-                    // Set inline styles to ensure button is visible in light mode
                     if (isLight) {
-                        themeBtn.style.background = "#f1f5f9";
-                        themeBtn.style.color = "#0f172a";
+                        themeBtn.style.background = "#E6F6F1";
+                        themeBtn.style.color = "#0B1C17";
                     } else {
                         themeBtn.style.background = "";
                         themeBtn.style.color = "";
@@ -2250,13 +2234,11 @@
                     localStorage.setItem("siteTheme", isLight ? "light" : "dark");
                 });
 
-                // Apply initial button styles if starting in light mode
                 if (document.body.classList.contains("light-mode")) {
-                    themeBtn.style.background = "#f1f5f9";
-                    themeBtn.style.color = "#0f172a";
+                    themeBtn.style.background = "#E6F6F1";
+                    themeBtn.style.color = "#0B1C17";
                 }
 
-                // Footer theme toggle
                 const footerToggle = document.getElementById("footer-theme-toggle");
                 if (footerToggle) {
                     footerToggle.addEventListener("click", (e) => {
@@ -2264,7 +2246,6 @@
                         themeBtn.click();
                     });
                 }
-                // Footer reset
                 const footerReset = document.getElementById("footer-reset-progress");
                 if (footerReset) {
                     footerReset.addEventListener("click", (e) => {
@@ -2272,7 +2253,6 @@
                         resetBtn.click();
                     });
                 }
-                // Footer year
                 const fy = document.getElementById("footer-year");
                 if (fy) fy.textContent = new Date().getFullYear();
             })();
@@ -2395,7 +2375,7 @@
                 try {
                     new Notification(title, {
                         body: body,
-                        icon: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#10b981"/><path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z" fill="#fff" opacity="0.9"/></svg>'),
+                        icon: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#00B477"/><path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z" fill="#fff" opacity="0.9"/></svg>'),
                         tag: title
                     });
                 } catch (e) {
@@ -2408,9 +2388,6 @@
             }
 
             /* INIT */
-            // onvoiceschanged is already set up in the TTS section above
-            // to cache voices into _cachedVoices. No duplicate here.
-
             renderHijriDate();
             renderPills();
             render();

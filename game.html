@@ -5,18 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PWA -->
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="Learn Qur'anic vocabulary through an engaging word game. Fun for all ages, educational, and a great way to connect with the words of Allah.">
+    <meta name="theme-color" content="#000A0A">
+    <meta name="description"
+        content="Read the Qur'an with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant.">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" href="/images/icons/icon.svg">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Baca">
     <meta name="mobile-web-app-capable" content="yes">
-    <!-- New logo styles + Reem Kufi font + green gradient -->
-    <link rel="stylesheet" href="/css/baca-logo.css">
-    <title>Baca — Qur'an Word Game</title>
+    <title>Quran Word Game - Baca</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -24,18 +24,18 @@
     <link rel="stylesheet" href="css/shared-nav.css">
     <style>
         :root {
-            --primary: #10b981;
-            --primary-dim: rgba(16, 185, 129, 0.12);
-            --dark: #0f172a;
-            --dark-mid: #1e293b;
-            --dark-light: #263247;
-            --white: #fff;
-            --text: #cbd5e1;
-            --subtext: #64748b;
+            --primary: #00B477;
+            --primary-dim: rgba(0, 180, 119, 0.12);
+            --dark: #000A0A;
+            --dark-mid: #021313;
+            --dark-light: #0B1E1F;
+            --white: #F5F2E3;
+            --text: #A19F91;
+            --subtext: #A19F91;
             --border: rgba(255, 255, 255, 0.07);
-            --correct: #10b981;
-            --wrong: #ef4444;
-            --warn: #f59e0b;
+            --correct: #00B477;
+            --wrong: #FF655F;
+            --warn: #ECAB00;
         }
 
         * {
@@ -59,25 +59,25 @@
 
         /* LIGHT MODE */
         body.light-mode {
-            --dark: #f8fafc;
-            --dark-mid: #ffffff;
-            --dark-light: #f1f5f9;
-            --white: #0f172a;
-            --text: #475569;
-            --subtext: #64748b;
-            --border: rgba(0, 0, 0, 0.08);
-            background: #f1f5f9;
-            color: #0f172a
+            --dark: #FCFAF0;
+            --dark-mid: #FFFFFA;
+            --dark-light: #E6F6F1;
+            --white: #0B1C17;
+            --text: #52655F;
+            --subtext: #52655F;
+            --border: #E3E2D7;
+            background: #FCFAF0;
+            color: #0B1C17
         }
 
         body.light-mode .navbar {
-            background: rgba(248, 250, 252, 0.96);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08)
+            background: rgba(252, 250, 240, 0.96);
+            border-bottom: 1px solid #E3E2D7
         }
 
         body.light-mode .nav-back {
-            color: #475569;
-            border-color: rgba(0, 0, 0, 0.1)
+            color: #52655F;
+            border-color: #E3E2D7
         }
 
         body.light-mode .nav-back:hover {
@@ -86,23 +86,23 @@
         }
 
         body.light-mode .game-card {
-            background: #ffffff;
-            border-color: rgba(0, 0, 0, 0.07)
+            background: #FFFFFA;
+            border-color: #E3E2D7
         }
 
         body.light-mode .word-arabic {
-            color: #0f172a
+            color: #0B1C17
         }
 
         body.light-mode .stat-pill {
-            background: #ffffff;
-            border-color: rgba(0, 0, 0, 0.08)
+            background: #FFFFFA;
+            border-color: #E3E2D7
         }
 
         body.light-mode .option-btn {
             background: rgba(0, 0, 0, 0.02);
-            border-color: rgba(0, 0, 0, 0.1);
-            color: #0f172a
+            border-color: #E3E2D7;
+            color: #0B1C17
         }
 
         body.light-mode .option-btn:hover:not(:disabled) {
@@ -112,17 +112,17 @@
 
         body.light-mode .btn-skip {
             background: rgba(0, 0, 0, 0.06);
-            color: #475569
+            color: #52655F
         }
 
         body.light-mode .result-stat {
-            background: #ffffff;
-            border-color: rgba(0, 0, 0, 0.07)
+            background: #FFFFFA;
+            border-color: #E3E2D7
         }
 
         body.light-mode .diff-btn {
-            color: #64748b;
-            border-color: rgba(0, 0, 0, 0.1)
+            color: #52655F;
+            border-color: #E3E2D7
         }
 
         body.light-mode .progress-wrap {
@@ -138,7 +138,7 @@
             justify-content: space-between;
             align-items: center;
             backdrop-filter: blur(20px);
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(0, 10, 10, 0.92);
             border-bottom: 1px solid var(--border);
             z-index: 100
         }
@@ -159,18 +159,18 @@
             width: 32px;
             height: 32px;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.25));
+            filter: drop-shadow(0 2px 4px rgba(0, 180, 119, 0.25));
         }
 
         .topbar-logo:hover .baca-logo-icon {
-            filter: drop-shadow(0 3px 8px rgba(16, 185, 129, 0.4));
+            filter: drop-shadow(0 3px 8px rgba(0, 180, 119, 0.4));
         }
 
         .topbar-logo-text {
             font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: -0.8px;
-            background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+            background: linear-gradient(135deg, #00B477, #00787D, #008956);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -178,7 +178,7 @@
         }
 
         body.light-mode .topbar-logo-text {
-            background: linear-gradient(135deg, #059669, #0891b2, #4f46e5);
+            background: linear-gradient(135deg, #008956, #00696E, #008956);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -256,23 +256,23 @@
         }
 
         .stat-pill.correct {
-            border-color: rgba(16, 185, 129, .35);
+            border-color: rgba(0, 180, 119, .35);
             color: var(--correct)
         }
 
         .stat-pill.wrong {
-            border-color: rgba(239, 68, 68, .35);
+            border-color: rgba(255, 101, 95, .35);
             color: var(--wrong)
         }
 
         .stat-pill.streak {
-            border-color: rgba(245, 158, 11, .35);
+            border-color: rgba(236, 171, 0, .35);
             color: var(--warn)
         }
 
         .stat-pill.level {
-            border-color: rgba(139, 92, 246, .35);
-            color: #a78bfa
+            border-color: rgba(0, 120, 125, .35);
+            color: #00787D
         }
 
         .progress-wrap {
@@ -286,7 +286,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), #34d399);
+            background: linear-gradient(90deg, var(--primary), #00B477);
             border-radius: 99px;
             transition: width .5s ease
         }
@@ -306,12 +306,12 @@
 
         .game-card.correct-card {
             border-color: var(--correct);
-            box-shadow: 0 0 30px rgba(16, 185, 129, .15)
+            box-shadow: 0 0 30px rgba(0, 180, 119, .15)
         }
 
         .game-card.wrong-card {
             border-color: var(--wrong);
-            box-shadow: 0 0 30px rgba(239, 68, 68, .12)
+            box-shadow: 0 0 30px rgba(255, 101, 95, .12)
         }
 
         .word-arabic {
@@ -338,7 +338,7 @@
         .hint-btn {
             margin-top: .9rem;
             border: none;
-            background: rgba(245, 158, 11, .1);
+            background: rgba(236, 171, 0, .1);
             color: var(--warn);
             padding: .4rem .9rem;
             border-radius: 999px;
@@ -353,7 +353,7 @@
         }
 
         .hint-btn:hover {
-            background: rgba(245, 158, 11, .2)
+            background: rgba(236, 171, 0, .2)
         }
 
         .hint-text {
@@ -399,13 +399,13 @@
 
         .option-btn.correct-ans {
             border-color: var(--correct);
-            background: rgba(16, 185, 129, .18);
+            background: rgba(0, 180, 119, .18);
             color: var(--correct)
         }
 
         .option-btn.wrong-ans {
             border-color: var(--wrong);
-            background: rgba(239, 68, 68, .15);
+            background: rgba(255, 101, 95, .15);
             color: var(--wrong)
         }
 
@@ -437,7 +437,7 @@
 
         .btn-confirm {
             background: var(--primary);
-            color: #fff;
+            color: #F5F2E3;
             flex: 1;
             max-width: 220px
         }
@@ -479,13 +479,13 @@
         }
 
         .feedback-toast.correct {
-            background: rgba(16, 185, 129, .9);
-            color: #fff
+            background: rgba(0, 180, 119, .9);
+            color: #F5F2E3
         }
 
         .feedback-toast.wrong {
-            background: rgba(239, 68, 68, .9);
-            color: #fff
+            background: rgba(255, 101, 95, .9);
+            color: #F5F2E3
         }
 
         .result-screen {
@@ -546,7 +546,7 @@
 
         .btn-restart {
             background: var(--primary);
-            color: #fff;
+            color: #F5F2E3;
             padding: 1rem 2.5rem;
             border-radius: 50px;
             border: none;
@@ -562,7 +562,7 @@
 
         .btn-restart:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, .35)
+            box-shadow: 0 10px 25px rgba(0, 180, 119, .35)
         }
 
         .diff-row {
@@ -605,24 +605,10 @@
                 font-size: 3.2rem
             }
         }
-    </style>    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://baca-al-qur-an.vercel.app/game.html">
-    <meta property="og:title" content="Baca — Qur'an Word Game">
-    <meta property="og:description" content="Learn Qur'anic vocabulary through an engaging word game. Fun for all ages, educational, and a great way to connect with the words of Allah.">
-    <meta property="og:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Baca — Read the Qur'an">
-    <meta property="og:locale" content="en_US">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://baca-al-qur-an.vercel.app/game.html">
-    <meta name="twitter:title" content="Baca — Qur'an Word Game">
-    <meta name="twitter:description" content="Learn Qur'anic vocabulary through an engaging word game. Fun for all ages, educational, and a great way to connect with the words of Allah.">
-    <meta name="twitter:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
-    <meta name="twitter:site" content="@m1tch0d3r">
-    <meta name="twitter:creator" content="@m1tch0d3r">
+    </style>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/shared-nav.css">
+    <link rel="stylesheet" href="/css/baca-logo.css">
 </head>
 
 <body>
@@ -630,8 +616,42 @@
     <!-- Baca - Word Quiz game -->
 
     <header class="navbar">
-        <a href="index.html" class="topbar-logo" aria-label="Baca — Home">
-            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36" loading="eager">
+        <a href="index.html" class="topbar-logo" aria-label="Baca - Home">
+            <svg class="baca-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <!-- Open book (Quran) silhouette -->
+                <path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z"
+                    fill="url(#bacaLogoGrad)" opacity="0.18" />
+                <path d="M24 14C20 12 14 11 8 12V36C14 35 20 36 24 38C28 36 34 35 40 36V12C34 11 28 12 24 14Z"
+                    stroke="url(#bacaLogoGrad)" stroke-width="1.8" stroke-linejoin="round" />
+                <!-- Center spine -->
+                <line x1="24" y1="14" x2="24" y2="38" stroke="url(#bacaLogoGrad)" stroke-width="1.5"
+                    stroke-linecap="round" />
+                <!-- Decorative star/crescent above book -->
+                <path d="M24 4L25.5 8.5L30 9L26.5 12L28 16.5L24 14L20 16.5L21.5 12L18 9L22.5 8.5L24 4Z"
+                    fill="url(#bacaLogoGrad)" opacity="0.9" />
+                <!-- Page lines (left) -->
+                <line x1="12" y1="18" x2="20" y2="17" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="12" y1="22" x2="20" y2="21" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="12" y1="26" x2="20" y2="25" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <!-- Page lines (right) -->
+                <line x1="28" y1="17" x2="36" y2="18" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="28" y1="21" x2="36" y2="22" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <line x1="28" y1="25" x2="36" y2="26" stroke="url(#bacaLogoGrad)" stroke-width="1" opacity="0.5"
+                    stroke-linecap="round" />
+                <defs>
+                    <linearGradient id="bacaLogoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#00B477" />
+                        <stop offset="0.5" stop-color="#00787D" />
+                        <stop offset="1" stop-color="#ECAB00" />
+                    </linearGradient>
+                </defs>
+            </svg>
             <span class="topbar-logo-text">Baca</span>
         </a>
         <div class="nav-actions" style="display:flex;align-items:center;gap:0.6rem;margin-left:auto;">
@@ -642,7 +662,7 @@
     <div class="game-wrap">
         <div class="game-header">
             <h1 class="game-title">Quran <span>Word Quiz</span></h1>
-            <p class="game-subtitle">Learn the meaning of Quranic words — one verse at a time</p>
+            <p class="game-subtitle">Learn the meaning of Quranic words - one verse at a time</p>
         </div>
 
         <div class="diff-row" id="diff-row">
@@ -664,7 +684,7 @@
 
         <div id="game-area" style="width:100%">
             <div class="game-card" id="game-card">
-                <div class="word-arabic" id="word-arabic">—</div>
+                <div class="word-arabic" id="word-arabic">-</div>
                 <div class="word-translit" id="word-translit"></div>
                 <div class="word-location" id="word-location"></div>
                 <button class="hint-btn" id="hint-btn"><i class="fa-solid fa-lightbulb"></i> Show Hint</button>
@@ -702,12 +722,12 @@
     <div class="feedback-toast" id="feedback-toast"></div>
 
     <script>
-        // LIGHT MODE SYNC — reads site-wide preference from localStorage
+        // LIGHT MODE SYNC - reads site-wide preference from localStorage
         if (localStorage.getItem("siteTheme") === "light") document.body.classList.add("light-mode");
 
         // ═══════════════════════════════════════════════════════════════
-        // WORD BANK — 105 words, manually tagged by conceptual difficulty
-        // (NOT letter count — Islamic vocabulary difficulty doesn't
+        // WORD BANK - 105 words, manually tagged by conceptual difficulty
+        // (NOT letter count - Islamic vocabulary difficulty doesn't
         //  correlate with Arabic letter count as we found)
         //
         // diff 1 = Easy:   everyday Arabic words most beginners know
@@ -736,7 +756,7 @@
             { arabic: "نَبِيٌّ", translit: "Nabiyy", meaning: "Prophet", surah: 33, ayah: 40, diff: 1, hint: "One who receives divine revelation" },
             { arabic: "صَلَاةٌ", translit: "Salah", meaning: "Prayer", surah: 2, ayah: 3, diff: 1, hint: "One of the five pillars of Islam" },
             { arabic: "نَفْسٌ", translit: "Nafs", meaning: "Soul / Self", surah: 89, ayah: 27, diff: 1, hint: "An-Nafs Al-Mutma'inna = The tranquil soul" },
-            { arabic: "عِلْمٌ", translit: "'Ilm", meaning: "Knowledge", surah: 96, ayah: 1, diff: 1, hint: "Read! — the first command revealed" },
+            { arabic: "عِلْمٌ", translit: "'Ilm", meaning: "Knowledge", surah: 96, ayah: 1, diff: 1, hint: "Read! - the first command revealed" },
             { arabic: "حَقٌّ", translit: "Haqq", meaning: "Truth / Right", surah: 2, ayah: 91, diff: 1, hint: "Al-Haqq is one of Allah's beautiful names" },
             { arabic: "خَيْرٌ", translit: "Khayr", meaning: "Good / Goodness", surah: 2, ayah: 148, diff: 1, hint: "Hasten towards good deeds" },
             { arabic: "رِزْقٌ", translit: "Rizq", meaning: "Provision / Sustenance", surah: 62, ayah: 11, diff: 1, hint: "Allah is the best of providers" },
@@ -838,7 +858,7 @@
 
         const LEVEL_NAMES = { 1: "Easy", 2: "Medium", 3: "Hard" };
 
-        // DIFFICULTY — data-diff="1"/"2"/"3" so Number() works correctly
+        // DIFFICULTY - data-diff="1"/"2"/"3" so Number() works correctly
         document.querySelectorAll(".diff-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
@@ -954,7 +974,7 @@
             const title = pct >= 80 ? "Excellent!" : pct >= 60 ? "Well Done!" : pct >= 40 ? "Good Effort" : "Keep Learning!";
             document.getElementById("result-emoji").textContent = emoji;
             document.getElementById("result-title").textContent = title;
-            document.getElementById("result-score").textContent = `You scored ${pct}% — ${score.correct} correct out of ${ROUND_LEN} words`;
+            document.getElementById("result-score").textContent = `You scored ${pct}% - ${score.correct} correct out of ${ROUND_LEN} words`;
             document.getElementById("res-correct").textContent = score.correct;
             document.getElementById("res-wrong").textContent = score.wrong;
             document.getElementById("res-best").textContent = score.bestStreak;
@@ -992,7 +1012,7 @@
     <!-- Floating player bar (resumes audio from reciter page) -->
     <script src="js/floating-player-bar.js"></script>
 
-    <!-- PWA: Service Worker + install prompt -->
+    <!-- PWA: Service Worker registration + install prompt -->
     <script src="/js/pwa-register.js"></script>
 </body>
 

@@ -7,6 +7,7 @@
  *   - Full body content for every post (read more)
  *   - Read-more modal with full article
  *   - Pagination (8 posts per page) with category filter
+ *   - Theme toggle (navbar + footer) — handled here so blog.html stays clean
  *
  * The blog is WEB ONLY. Hidden in the installed mobile app (standalone mode).
  */
@@ -857,24 +858,23 @@
                 : '';
             return '' +
                 '<article class="blog-card" data-post-index="' + POSTS.indexOf(post) + '">' +
-                    '<div class="blog-card-body">' +
-                        '<span class="blog-card-category ' + post.category + '">' +
-                            '<i class="fa-solid ' + post.icon + '"></i> ' + post.categoryLabel +
-                        '</span>' +
-                        '<h3 class="blog-card-title">' + escapeHtml(post.title) + '</h3>' +
-                        '<p class="blog-card-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
-                        '<div class="blog-card-meta">' +
-                            '<i class="fa-regular fa-calendar"></i> ' + dateStr +
-                        '</div>' +
-                        bodyHint +
-                    '</div>' +
+                '<div class="blog-card-body">' +
+                '<span class="blog-card-category ' + post.category + '">' +
+                '<i class="fa-solid ' + post.icon + '"></i> ' + post.categoryLabel +
+                '</span>' +
+                '<h3 class="blog-card-title">' + escapeHtml(post.title) + '</h3>' +
+                '<p class="blog-card-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
+                '<div class="blog-card-meta">' +
+                '<i class="fa-regular fa-calendar"></i> ' + dateStr +
+                '</div>' +
+                bodyHint +
+                '</div>' +
                 '</article>';
         }).join('');
 
         if (empty) empty.hidden = true;
 
         renderPagination(sorted.length);
-        // Re-bind card clicks (delegated click handler is wired separately, see below)
     }
 
     function renderPagination(totalPosts) {
@@ -994,10 +994,56 @@
         });
     }
 
+    /* === Theme toggle ================================================
+       Handles the navbar .theme-btn and the footer #footer-theme-toggle.
+       Uses cloneNode() to strip any earlier listeners bound by script.js
+       (which swaps in lucide <i data-lucide> tags that never get processed
+       on this page), so this is the single source of truth.
+       ================================================================ */
+    function initThemeToggle() {
+        var oldBtn = document.querySelector(".theme-btn");
+        if (!oldBtn) return;
+
+        // Clone to drop any stale listeners
+        var newBtn = oldBtn.cloneNode(true);
+        oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+
+        // Sync from localStorage on load
+        var saved = localStorage.getItem("siteTheme") || "dark";
+        if (saved === "light") {
+            document.body.classList.add("light-mode");
+            newBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            document.body.classList.remove("light-mode");
+            newBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+
+        // Single clean listener
+        newBtn.addEventListener("click", function () {
+            var isLight = document.body.classList.toggle("light-mode");
+            newBtn.innerHTML = isLight
+                ? '<i class="fa-solid fa-sun"></i>'
+                : '<i class="fa-solid fa-moon"></i>';
+            localStorage.setItem("siteTheme", isLight ? "light" : "dark");
+        });
+
+        // Footer "Toggle Theme" link -> click the navbar button
+        var oldFooter = document.getElementById("footer-theme-toggle");
+        if (oldFooter) {
+            var newFooter = oldFooter.cloneNode(true);
+            oldFooter.parentNode.replaceChild(newFooter, oldFooter);
+            newFooter.addEventListener("click", function (e) {
+                e.preventDefault();
+                newBtn.click();
+            });
+        }
+    }
+
     function init() {
         renderCategoryFilters();
         renderBlog();
         wireEvents();
+        initThemeToggle();
     }
 
     if (document.readyState === 'loading') {

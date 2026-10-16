@@ -10,7 +10,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').then(function (reg) {
-        setInterval(function () { reg.update().catch(function () {}); }, 5 * 60 * 1000);
+        setInterval(function () { reg.update().catch(function () { }); }, 5 * 60 * 1000);
         var refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', function () {
           if (!refreshing) { refreshing = true; window.location.reload(); }
@@ -70,17 +70,17 @@
     installBanner.id = 'baca-install-banner';
     installBanner.innerHTML =
       '<div class="baca-install-banner-inner">' +
-        '<div class="baca-install-banner-icon">' +
-          '<img src="/images/baca-logo.webp" alt="Baca" style="width:32px;height:32px">' +
-        '</div>' +
-        '<div class="baca-install-banner-text">' +
-          '<strong>Install Baca</strong>' +
-          '<span>Read the Qur\'an anytime — even offline</span>' +
-        '</div>' +
-        '<button class="baca-install-banner-btn" type="button">Install</button>' +
-        '<button class="baca-install-banner-close" type="button" aria-label="Dismiss">' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-        '</button>' +
+      '<div class="baca-install-banner-icon">' +
+      '<img src="/images/baca-logo.webp" alt="Baca" style="width:32px;height:32px">' +
+      '</div>' +
+      '<div class="baca-install-banner-text">' +
+      '<strong>Install Baca</strong>' +
+      '<span>Read the Qur\'an anytime — even offline</span>' +
+      '</div>' +
+      '<button class="baca-install-banner-btn" type="button">Install</button>' +
+      '<button class="baca-install-banner-close" type="button" aria-label="Dismiss">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+      '</button>' +
       '</div>';
     document.body.insertBefore(installBanner, document.body.firstChild);
     requestAnimationFrame(function () { installBanner.classList.add('baca-install-banner-visible'); });
@@ -108,16 +108,16 @@
     modal.innerHTML =
       '<div class="baca-install-modal-overlay"></div>' +
       '<div class="baca-install-modal-card">' +
-        '<button class="baca-install-modal-close" aria-label="Close">&times;</button>' +
-        '<img src="/images/baca-logo.webp" alt="Baca" style="width:72px;height:72px;margin:0 auto 12px;display:block">' +
-        '<h3>Install Baca</h3>' +
-        (isIOS ?
-          '<p>Add Baca to your home screen for a full-screen, app-like experience:</p>' +
-          '<ol><li>Tap the <strong>Share</strong> button in Safari</li><li>Tap <strong>Add to Home Screen</strong></li><li>Tap <strong>Add</strong></li></ol>' :
-          '<p>To install Baca:</p>' +
-          '<ol><li>Open the browser menu (three dots)</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong></li></ol>' +
-          '<p style="margin-top:8px;font-size:0.8rem;color:#94a3b8">If you don\'t see the option, try Chrome or Edge.</p>'
-        ) +
+      '<button class="baca-install-modal-close" aria-label="Close">&times;</button>' +
+      '<img src="/images/baca-logo.webp" alt="Baca" style="width:72px;height:72px;margin:0 auto 12px;display:block">' +
+      '<h3>Install Baca</h3>' +
+      (isIOS ?
+        '<p>Add Baca to your home screen for a full-screen, app-like experience:</p>' +
+        '<ol><li>Tap the <strong>Share</strong> button in Safari</li><li>Tap <strong>Add to Home Screen</strong></li><li>Tap <strong>Add</strong></li></ol>' :
+        '<p>To install Baca:</p>' +
+        '<ol><li>Open the browser menu (three dots)</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong></li></ol>' +
+        '<p style="margin-top:8px;font-size:0.8rem;color:#A19F91">If you don\'t see the option, try Chrome or Edge.</p>'
+      ) +
       '</div>';
     document.body.appendChild(modal);
     requestAnimationFrame(function () { modal.classList.add('open'); });
@@ -168,8 +168,8 @@
   style.textContent = `
     #baca-install-banner {
       position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+      background: linear-gradient(135deg, #000A0A 0%, #021313 100%);
+      border-bottom: 1px solid rgba(0, 180, 119, 0.3);
       padding: 0.75rem 1rem;
       padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
       transform: translateY(-100%);
@@ -180,35 +180,35 @@
     .baca-install-banner-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 0.75rem; }
     .baca-install-banner-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .baca-install-banner-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-    .baca-install-banner-text strong { color: #f1f5f9; font-size: 0.9rem; font-weight: 600; font-family: 'Poppins', sans-serif; }
-    .baca-install-banner-text span { color: #94a3b8; font-size: 0.78rem; font-family: 'Poppins', sans-serif; }
-    .baca-install-banner-btn { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 8px; padding: 0.5rem 1.1rem; font-size: 0.85rem; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; flex-shrink: 0; transition: transform 0.15s; -webkit-tap-highlight-color: transparent; }
+    .baca-install-banner-text strong { color: #F5F2E3; font-size: 0.9rem; font-weight: 600; font-family: 'Poppins', sans-serif; }
+    .baca-install-banner-text span { color: #A19F91; font-size: 0.78rem; font-family: 'Poppins', sans-serif; }
+    .baca-install-banner-btn { background: linear-gradient(135deg, #00B477, #008956); color: #F5F2E3; border: none; border-radius: 8px; padding: 0.5rem 1.1rem; font-size: 0.85rem; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; flex-shrink: 0; transition: transform 0.15s; -webkit-tap-highlight-color: transparent; }
     .baca-install-banner-btn:active { transform: scale(0.95); }
-    .baca-install-banner-close { background: rgba(255, 255, 255, 0.08); border: none; color: #94a3b8; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
-    .baca-install-banner-close:hover { background: rgba(255, 255, 255, 0.15); color: #f1f5f9; }
-    body.light-mode #baca-install-banner { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border-bottom-color: rgba(16, 185, 129, 0.4); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
-    body.light-mode .baca-install-banner-text strong { color: #0f172a; }
-    body.light-mode .baca-install-banner-text span { color: #64748b; }
-    body.light-mode .baca-install-banner-close { background: rgba(0, 0, 0, 0.06); color: #64748b; }
-    body.light-mode .baca-install-banner-close:hover { background: rgba(0, 0, 0, 0.1); color: #0f172a; }
+    .baca-install-banner-close { background: rgba(255, 255, 255, 0.08); border: none; color: #A19F91; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
+    .baca-install-banner-close:hover { background: rgba(255, 255, 255, 0.15); color: #F5F2E3; }
+    body.light-mode #baca-install-banner { background: linear-gradient(135deg, #FFFFFA 0%, #FCFAF0 100%); border-bottom-color: rgba(0, 137, 86, 0.4); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+    body.light-mode .baca-install-banner-text strong { color: #0B1C17; }
+    body.light-mode .baca-install-banner-text span { color: #52655F; }
+    body.light-mode .baca-install-banner-close { background: rgba(0, 0, 0, 0.06); color: #52655F; }
+    body.light-mode .baca-install-banner-close:hover { background: rgba(0, 0, 0, 0.1); color: #0B1C17; }
 
     /* Install instructions modal */
     .baca-install-modal { position: fixed; inset: 0; z-index: 100001; display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; transition: opacity 0.25s; }
     .baca-install-modal.open { opacity: 1; }
     .baca-install-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
-    .baca-install-modal-card { position: relative; background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 24px 24px 20px; max-width: 380px; width: 100%; font-family: 'Poppins', sans-serif; color: #e2e8f0; transform: scale(0.95); transition: transform 0.25s; }
+    .baca-install-modal-card { position: relative; background: #021313; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 24px 24px 20px; max-width: 380px; width: 100%; font-family: 'Poppins', sans-serif; color: #F5F2E3; transform: scale(0.95); transition: transform 0.25s; }
     .baca-install-modal.open .baca-install-modal-card { transform: scale(1); }
-    .baca-install-modal-card h3 { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .baca-install-modal-card p { font-size: 0.88rem; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px; }
-    .baca-install-modal-card ol { font-size: 0.85rem; line-height: 1.7; color: #cbd5e1; padding-left: 1.2rem; }
+    .baca-install-modal-card h3 { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #00B477, #00787D, #008956); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .baca-install-modal-card p { font-size: 0.88rem; line-height: 1.5; color: #A19F91; margin-bottom: 10px; }
+    .baca-install-modal-card ol { font-size: 0.85rem; line-height: 1.7; color: #A19F91; padding-left: 1.2rem; }
     .baca-install-modal-card ol li { margin-bottom: 6px; }
-    .baca-install-modal-card strong { color: #10b981; }
-    .baca-install-modal-close { position: absolute; top: 10px; right: 12px; background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; border-radius: 6px; transition: background 0.15s; }
-    .baca-install-modal-close:hover { background: rgba(255,255,255,0.08); color: #f1f5f9; }
-    body.light-mode .baca-install-modal-card { background: #ffffff; color: #0f172a; }
-    body.light-mode .baca-install-modal-card p, body.light-mode .baca-install-modal-card ol { color: #475569; }
-    body.light-mode .baca-install-modal-close { color: #94a3b8; }
-    body.light-mode .baca-install-modal-close:hover { background: rgba(0,0,0,0.06); color: #0f172a; }
+    .baca-install-modal-card strong { color: #00B477; }
+    .baca-install-modal-close { position: absolute; top: 10px; right: 12px; background: none; border: none; color: #A19F91; font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; border-radius: 6px; transition: background 0.15s; }
+    .baca-install-modal-close:hover { background: rgba(255,255,255,0.08); color: #F5F2E3; }
+    body.light-mode .baca-install-modal-card { background: #FFFFFA; color: #0B1C17; }
+    body.light-mode .baca-install-modal-card p, body.light-mode .baca-install-modal-card ol { color: #52655F; }
+    body.light-mode .baca-install-modal-close { color: #52655F; }
+    body.light-mode .baca-install-modal-close:hover { background: rgba(0,0,0,0.06); color: #0B1C17; }
   `;
   document.head.appendChild(style);
 })();

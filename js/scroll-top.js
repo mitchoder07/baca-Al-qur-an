@@ -29,8 +29,8 @@
       '<span class="baca-scroll-top-ring"></span>' +
       '<span class="baca-scroll-top-glow"></span>' +
       '<svg class="baca-scroll-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M12 19V5"/>' +
-        '<path d="m5 12 7-7 7 7"/>' +
+      '<path d="M12 19V5"/>' +
+      '<path d="m5 12 7-7 7 7"/>' +
       '</svg>';
 
     // === SCROLL TO BOTTOM ===
@@ -42,8 +42,8 @@
     downBtn.innerHTML =
       '<span class="baca-scroll-bottom-glow"></span>' +
       '<svg class="baca-scroll-bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M12 5v14"/>' +
-        '<path d="m19 12-7 7-7-7"/>' +
+      '<path d="M12 5v14"/>' +
+      '<path d="m19 12-7 7-7-7"/>' +
       '</svg>';
 
     document.body.appendChild(upBtn);
@@ -90,9 +90,9 @@
         .baca-scroll-top {
           position: fixed; bottom: 1.5rem; left: 1.5rem;
           width: 48px; height: 48px; border-radius: 50%; border: none;
-          background: rgba(15, 23, 42, 0.85);
+          background: rgba(0, 10, 10, 0.85);
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-          color: #34d399; cursor: pointer; display: grid; place-items: center;
+          color: #00B477; cursor: pointer; display: grid; place-items: center;
           opacity: 0; pointer-events: none;
           transform: translateY(16px) scale(0.7);
           transition: opacity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -100,20 +100,20 @@
                       box-shadow 0.3s ease, background 0.3s ease;
           z-index: 3000;
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3),
-                      0 0 0 1px rgba(52, 211, 153, 0.15) inset,
-                      0 0 20px rgba(16, 185, 129, 0.15);
+                      0 0 0 1px rgba(0, 180, 119, 0.15) inset,
+                      0 0 20px rgba(0, 180, 119, 0.15);
           -webkit-tap-highlight-color: transparent; isolation: isolate;
         }
         .baca-scroll-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
         .baca-scroll-top-glow {
           position: absolute; inset: -8px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(0, 180, 119, 0.25) 0%, transparent 70%);
           opacity: 0.6; transition: opacity 0.3s ease; z-index: -1; pointer-events: none;
         }
         .baca-scroll-top:hover .baca-scroll-top-glow { opacity: 1; }
         .baca-scroll-top-ring {
           position: absolute; inset: 0; border-radius: 50%;
-          background: conic-gradient(from -90deg, #10b981 0%, #34d399 calc(var(--scroll-pct, 0) * 1%),
+          background: conic-gradient(from -90deg, #00B477 0%, #00B477 calc(var(--scroll-pct, 0) * 1%),
                       rgba(255, 255, 255, 0.08) calc(var(--scroll-pct, 0) * 1%), rgba(255, 255, 255, 0.08) 100%);
           -webkit-mask: radial-gradient(circle, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
           mask: radial-gradient(circle, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
@@ -126,9 +126,9 @@
           filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
         }
         .baca-scroll-top:hover {
-          background: rgba(15, 23, 42, 0.95);
+          background: rgba(0, 10, 10, 0.95);
           box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4),
-                      0 0 0 1px rgba(52, 211, 153, 0.3) inset, 0 0 28px rgba(16, 185, 129, 0.3);
+                      0 0 0 1px rgba(0, 180, 119, 0.3) inset, 0 0 28px rgba(0, 180, 119, 0.3);
           transform: translateY(-3px) scale(1.06);
         }
         .baca-scroll-top:hover .baca-scroll-top-icon { transform: translateY(-2px); }
@@ -138,9 +138,9 @@
         .baca-scroll-bottom {
           position: fixed; bottom: calc(1.5rem + 56px); left: 1.5rem;
           width: 48px; height: 48px; border-radius: 50%; border: none;
-          background: rgba(15, 23, 42, 0.85);
+          background: rgba(0, 10, 10, 0.85);
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-          color: #06b6d4; cursor: pointer; display: grid; place-items: center;
+          color: #00787D; cursor: pointer; display: grid; place-items: center;
           opacity: 0; pointer-events: none;
           transform: translateY(16px) scale(0.7);
           transition: opacity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -148,14 +148,14 @@
                       box-shadow 0.3s ease, background 0.3s ease;
           z-index: 3000;
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3),
-                      0 0 0 1px rgba(6, 182, 212, 0.15) inset,
-                      0 0 20px rgba(6, 182, 212, 0.15);
+                      0 0 0 1px rgba(0, 120, 125, 0.15) inset,
+                      0 0 20px rgba(0, 120, 125, 0.15);
           -webkit-tap-highlight-color: transparent; isolation: isolate;
         }
         .baca-scroll-bottom.visible { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
         .baca-scroll-bottom-glow {
           position: absolute; inset: -8px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(0, 120, 125, 0.25) 0%, transparent 70%);
           opacity: 0.6; transition: opacity 0.3s ease; z-index: -1; pointer-events: none;
         }
         .baca-scroll-bottom:hover .baca-scroll-bottom-glow { opacity: 1; }
@@ -165,9 +165,9 @@
           filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
         }
         .baca-scroll-bottom:hover {
-          background: rgba(15, 23, 42, 0.95);
+          background: rgba(0, 10, 10, 0.95);
           box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4),
-                      0 0 0 1px rgba(6, 182, 212, 0.3) inset, 0 0 28px rgba(6, 182, 212, 0.3);
+                      0 0 0 1px rgba(0, 120, 125, 0.3) inset, 0 0 28px rgba(0, 120, 125, 0.3);
           transform: translateY(-3px) scale(1.06);
         }
         .baca-scroll-bottom:hover .baca-scroll-bottom-icon { transform: translateY(2px); }
@@ -175,12 +175,12 @@
 
         /* Light mode */
         body.light-mode .baca-scroll-top, body.light-mode .baca-scroll-bottom {
-          background: rgba(255, 255, 255, 0.85);
+          background: rgba(255, 255, 250, 0.85);
         }
-        body.light-mode .baca-scroll-top { color: #059669; }
-        body.light-mode .baca-scroll-bottom { color: #0891b2; }
+        body.light-mode .baca-scroll-top { color: #008956; }
+        body.light-mode .baca-scroll-bottom { color: #00696E; }
         [data-mushaf-theme="light"] .baca-scroll-top, [data-mushaf-theme="light"] .baca-scroll-bottom {
-          background: rgba(255, 255, 255, 0.85);
+          background: rgba(255, 255, 250, 0.85);
         }
 
         /* Mobile — smaller */

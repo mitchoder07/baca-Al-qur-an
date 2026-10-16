@@ -7,16 +7,16 @@
     z-index: 9990;
     width: 480px;
     max-width: calc(100vw - 24px);
-    background: rgba(15, 23, 42, 0.96);
+    background: rgba(0, 10, 10, 0.96);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(0, 180, 119, 0.25);
     border-radius: 16px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
     opacity: 0;
     font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #fff;
+    color: #F5F2E3;
     overflow: hidden;
 }
 
@@ -26,9 +26,9 @@
 }
 
 body.light-mode .baca-fb {
-    background: rgba(255, 255, 255, 0.97);
-    border-color: rgba(16, 185, 129, 0.3);
-    color: #0f172a;
+    background: rgba(255, 255, 250, 0.97);
+    border-color: rgba(0, 137, 86, 0.3);
+    color: #0B1C17;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.03);
 }
 
@@ -61,7 +61,7 @@ body.light-mode .baca-fb {
 
 .baca-fb-reciter {
     font-size: 0.71rem;
-    color: #94a3b8;
+    color: #A19F91;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -69,7 +69,7 @@ body.light-mode .baca-fb {
 }
 
 body.light-mode .baca-fb-reciter {
-    color: #64748b;
+    color: #52655F;
 }
 
 /* Controls row */
@@ -125,14 +125,14 @@ body.light-mode .baca-fb-btn:hover {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #10b981, #06b6d4);
-    color: #fff;
+    background: linear-gradient(135deg, #00B477, #00787D);
+    color: #F5F2E3;
     opacity: 1;
-    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 3px 10px rgba(0, 180, 119, 0.35);
 }
 
 .baca-fb-btn-play:hover {
-    background: linear-gradient(135deg, #059669, #0891b2);
+    background: linear-gradient(135deg, #008956, #00696E);
     opacity: 1;
     transform: scale(1.05);
 }
@@ -151,8 +151,8 @@ body.light-mode .baca-fb-btn:hover {
 
 .baca-fb-btn-close:hover {
     opacity: 1;
-    background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
+    background: rgba(255, 101, 95, 0.15);
+    color: #FF655F;
 }
 
 .baca-fb-btn-close svg {
@@ -163,11 +163,11 @@ body.light-mode .baca-fb-btn:hover {
 /* Repeat button — highlight when active */
 .baca-fb-repeat.active {
     opacity: 1;
-    color: #10b981;
+    color: #00B477;
 }
 
 .baca-fb-repeat.active:hover {
-    background: rgba(16, 185, 129, 0.12);
+    background: rgba(0, 180, 119, 0.12);
 }
 
 /* Progress bar */
@@ -190,7 +190,7 @@ body.light-mode .baca-fb-progress-bar {
 
 .baca-fb-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #10b981, #06b6d4);
+    background: linear-gradient(90deg, #00B477, #00787D);
     border-radius: 99px;
     width: 0%;
     transition: width 0.1s linear;
@@ -208,8 +208,8 @@ body.light-mode .baca-fb-progress-bar {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+    background: #00B477;
+    box-shadow: 0 0 6px rgba(0, 180, 119, 0.5);
 }
 
 .baca-fb-time-row {
@@ -217,13 +217,13 @@ body.light-mode .baca-fb-progress-bar {
     justify-content: space-between;
     margin-top: 0.25rem;
     font-size: 0.65rem;
-    color: #94a3b8;
+    color: #A19F91;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.3px;
 }
 
 body.light-mode .baca-fb-time-row {
-    color: #64748b;
+    color: #52655F;
 }
 
 /* Loading spinner */
@@ -231,7 +231,7 @@ body.light-mode .baca-fb-time-row {
     width: 16px;
     height: 16px;
     border: 2px solid rgba(255, 255, 255, 0.25);
-    border-top-color: #10b981;
+    border-top-color: #00B477;
     border-radius: 50%;
     animation: bacaFbSpin 0.6s linear infinite;
     display: inline-block;

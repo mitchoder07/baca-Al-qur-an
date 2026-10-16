@@ -6,8 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PWA -->
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
+    <meta name="theme-color" content="#000A0A">
+    <meta name="description"
+        content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
@@ -17,152 +18,184 @@
     <meta name="mobile-web-app-capable" content="yes">
     <!-- New logo styles + Reem Kufi font + green gradient -->
     <link rel="stylesheet" href="/css/baca-logo.css">
-    <!-- MOBILE APP ONLY: Hide sections that have their own pages in the More sheet.
-         Web app shows everything. Mobile app hides topics, journeys, bookmarks,
-         featured-reciters, daily-reflection, reading-progress, daily-challenge,
-         achievements since they're accessible via the More sheet.
-         Also hide the full footer in mobile app, but keep the feedback section. -->
     <style>
-      @media (display-mode: standalone) {
-        .topics, .journeys, .bookmarks-section, .featured-reciters,
-        .daily-reflection, .reading-progress-section, .daily-challenge-section,
-        .achievements-section { display: none !important; }
-        /* Hide the full footer in mobile app */
-        .baca-footer { display: none !important; }
-      }
-      /* Feedback section: visible on web (inside footer), visible on mobile (outside footer) */
-      @media (display-mode: standalone) {
-        .footer-feedback {
-          display: block !important;
-          position: relative;
-          max-width: 600px;
-          margin: 2rem auto;
-          padding: 0 1.5rem;
+        @media (display-mode: standalone) {
+
+            .topics,
+            .journeys,
+            .bookmarks-section,
+            .featured-reciters,
+            .daily-reflection,
+            .reading-progress-section,
+            .daily-challenge-section,
+            .achievements-section {
+                display: none !important;
+            }
+
+            .baca-footer {
+                display: none !important;
+            }
         }
-      }
 
-      /* === Repeat panel (Fix 1) - ayah ×N + range play === */
-      .repeat-panel {
-        margin-top: 10px;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease, opacity 0.2s ease;
-        opacity: 0;
-      }
-      .repeat-panel.open {
-        max-height: 320px;
-        opacity: 1;
-      }
-      .repeat-section {
-        display: none;
-        padding: 10px 12px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-      .repeat-panel[data-mode="ayah"] .repeat-section[data-show-when="ayah"] { display: block; }
-      .repeat-panel[data-mode="range"] .repeat-section[data-show-when="range"] { display: block; }
-      .repeat-section-label {
-        display: block;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: var(--reader-subtext, #94a3b8);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 6px;
-      }
-      .repeat-count-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 6px;
-      }
-      .repeat-count-row button,
-      .play-range-btn {
-        flex: 1 1 0;
-        min-width: 44px;
-        padding: 6px 8px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--reader-text, #e2e8f0);
-        font-size: 0.78rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.15s ease;
-      }
-      .repeat-count-row button:hover,
-      .play-range-btn:hover {
-        background: rgba(16, 185, 129, 0.12);
-        border-color: rgba(16, 185, 129, 0.4);
-      }
-      .repeat-count-row button.active {
-        background: rgba(16, 185, 129, 0.22);
-        border-color: rgba(16, 185, 129, 0.6);
-        color: #10b981;
-      }
-      .repeat-range-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 4px 0 10px;
-      }
-      .repeat-range-row input {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--reader-text, #e2e8f0);
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-align: center;
-      }
-      .repeat-range-row input:focus {
-        outline: none;
-        border-color: rgba(16, 185, 129, 0.5);
-      }
-      .repeat-range-arrow { color: var(--reader-subtext, #94a3b8); font-size: 0.9rem; }
-      .repeat-section-hint {
-        margin: 6px 0 0;
-        font-size: 0.72rem;
-        color: var(--reader-subtext, #94a3b8);
-        line-height: 1.45;
-      }
-      .play-range-btn {
-        margin-top: 10px;
-        background: rgba(16, 185, 129, 0.18) !important;
-        border-color: rgba(16, 185, 129, 0.5) !important;
-        color: #10b981 !important;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        flex: 0 0 100%;
-      }
-      .play-range-btn:hover {
-        background: rgba(16, 185, 129, 0.28) !important;
-      }
-      .play-range-btn i { width: 14px; height: 14px; }
+        @media (display-mode: standalone) {
+            .footer-feedback {
+                display: block !important;
+                position: relative;
+                max-width: 600px;
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+            }
+        }
 
-      /* Light mode */
-      body.light-mode .repeat-section {
-        background: rgba(0, 0, 0, 0.03);
-        border-color: rgba(0, 0, 0, 0.06);
-      }
-      body.light-mode .repeat-count-row button,
-      body.light-mode .play-range-btn,
-      body.light-mode .repeat-range-row input {
-        background: rgba(0, 0, 0, 0.03);
-        color: #1e293b;
-        border-color: rgba(0, 0, 0, 0.08);
-      }
-      body.light-mode .repeat-section-label,
-      body.light-mode .repeat-section-hint,
-      body.light-mode .repeat-range-arrow {
-        color: #64748b;
-      }
+        .repeat-panel {
+            margin-top: 10px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease, opacity 0.2s ease;
+            opacity: 0;
+        }
+
+        .repeat-panel.open {
+            max-height: 320px;
+            opacity: 1;
+        }
+
+        .repeat-section {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .repeat-panel[data-mode="ayah"] .repeat-section[data-show-when="ayah"] {
+            display: block;
+        }
+
+        .repeat-panel[data-mode="range"] .repeat-section[data-show-when="range"] {
+            display: block;
+        }
+
+        .repeat-section-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--reader-subtext, #A19F91);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+
+        .repeat-count-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .repeat-count-row button,
+        .play-range-btn {
+            flex: 1 1 0;
+            min-width: 44px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--reader-text, #F5F2E3);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .repeat-count-row button:hover,
+        .play-range-btn:hover {
+            background: rgba(0, 180, 119, 0.12);
+            border-color: rgba(0, 180, 119, 0.4);
+        }
+
+        .repeat-count-row button.active {
+            background: rgba(0, 180, 119, 0.22);
+            border-color: rgba(0, 180, 119, 0.6);
+            color: #00B477;
+        }
+
+        .repeat-range-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0 10px;
+        }
+
+        .repeat-range-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--reader-text, #F5F2E3);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .repeat-range-row input:focus {
+            outline: none;
+            border-color: rgba(0, 180, 119, 0.5);
+        }
+
+        .repeat-range-arrow {
+            color: var(--reader-subtext, #A19F91);
+            font-size: 0.9rem;
+        }
+
+        .repeat-section-hint {
+            margin: 6px 0 0;
+            font-size: 0.72rem;
+            color: var(--reader-subtext, #A19F91);
+            line-height: 1.45;
+        }
+
+        .play-range-btn {
+            margin-top: 10px;
+            background: rgba(0, 180, 119, 0.18) !important;
+            border-color: rgba(0, 180, 119, 0.5) !important;
+            color: #00B477 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 0 0 100%;
+        }
+
+        .play-range-btn:hover {
+            background: rgba(0, 180, 119, 0.28) !important;
+        }
+
+        .play-range-btn i {
+            width: 14px;
+            height: 14px;
+        }
+
+        body.light-mode .repeat-section {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode .repeat-count-row button,
+        body.light-mode .play-range-btn,
+        body.light-mode .repeat-range-row input {
+            background: rgba(0, 0, 0, 0.03);
+            color: #0B1C17;
+            border-color: #E3E2D7;
+        }
+
+        body.light-mode .repeat-section-label,
+        body.light-mode .repeat-section-hint,
+        body.light-mode .repeat-range-arrow {
+            color: #52655F;
+        }
     </style>
     <title>Baca - Experience the Qur'an Like Never Before</title>
 
@@ -181,7 +214,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://baca-al-qur-an.vercel.app/">
     <meta property="og:title" content="Baca - Experience the Qur'an Like Never Before">
-    <meta property="og:description" content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
+    <meta property="og:description"
+        content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
     <meta property="og:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -191,7 +225,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://baca-al-qur-an.vercel.app/">
     <meta name="twitter:title" content="Baca - Experience the Qur'an Like Never Before">
-    <meta name="twitter:description" content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
+    <meta name="twitter:description"
+        content="A beautiful, modern Qur'an reader with 604-page Uthmani mushaf, 34+ reciters, daily adhkar, prayer guide, and AI assistant. 100% free, no ads, works offline.">
     <meta name="twitter:image" content="https://baca-al-qur-an.vercel.app/images/baca-social-preview.jpg">
     <meta name="twitter:site" content="@m1tch0d3r">
     <meta name="twitter:creator" content="@m1tch0d3r">
@@ -199,22 +234,15 @@
 
 <body>
 
-    <!-- Baca - Home page -->
-
-    <!-- GLOW BACKGROUND -->
-
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-glow glow-3"></div>
 
-    <!-- GLOW BACKGROUND -->
-
-    <!-- NAVBAR -->
-
     <header class="navbar">
 
         <a href="index.html" class="logo">
-            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36" loading="eager">
+            <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="36" height="36"
+                loading="eager">
             <span class="logo-text">Baca</span>
         </a>
 
@@ -228,15 +256,13 @@
                 <i class="fa-solid fa-moon"></i>
             </button>
 
-            <!-- The shared hamburger button is injected here by js/shared-nav.js -->
         </div>
 
     </header>
 
-    <!-- HERO SECTION -->
-
     <section class="hero">
-        <div class="hero-pattern"></div>
+        <!-- <div class="hero-pattern"></div> -->
+        <div id="hero-canvas"></div>
         <div class="hero-content">
 
             <span class="hero-badge">
@@ -272,8 +298,6 @@
         </div>
 
     </section>
-
-    <!-- DAILY AYAH SECTION -->
 
     <section class="daily-ayah" id="daily-ayah">
         <div class="section-header daily-ayah-header">
@@ -333,8 +357,6 @@
 
     </section>
 
-    <!-- AUDIO PLAYER SECTION -->
-
     <section class="audio-player-section" id="audio-player-section">
 
         <div class="section-header">
@@ -365,57 +387,19 @@
 
                 <select id="reciter-select">
 
-                    <option value="ar.alafasy">
-                        Mishary Alafasy
-                    </option>
-
-                    <option value="ar.abdulsamad">
-                        Abdul Basit Abdul Samad
-                    </option>
-
-                    <option value="ar.husary">
-                        Mahmoud Khalil Al-Husary
-                    </option>
-
-                    <option value="ar.husarymujawwad">
-                        Husary Mujawwad
-                    </option>
-
-                    <option value="ar.minshawi">
-                        Muhammad Siddiq Al-Minshawi
-                    </option>
-
-                    <option value="ar.shaatree">
-                        Abu Bakr Ash-Shaatree
-                    </option>
-
-                    <option value="ar.abdurrahmaansudais">
-                        Abdul Rahman As-Sudais
-                    </option>
-
-                    <option value="ar.saoodshuraym">
-                        Saud Al-Shuraim
-                    </option>
-
-                    <option value="ar.mahermuaiqly">
-                        Maher Al-Muaiqly
-                    </option>
-
-                    <option value="ar.hudhaify">
-                        Ali Al-Hudhaify
-                    </option>
-
-                    <option value="ar.ahmedajamy">
-                        Ahmed Al-Ajamy
-                    </option>
-
-                    <option value="ar.muhammadjibreel">
-                        Muhammad Jibreel
-                    </option>
-
-                    <option value="ar.muhammadayyoub">
-                        Muhammad Ayyoub
-                    </option>
+                    <option value="ar.alafasy">Mishary Alafasy</option>
+                    <option value="ar.abdulsamad">Abdul Basit Abdul Samad</option>
+                    <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                    <option value="ar.husarymujawwad">Husary Mujawwad</option>
+                    <option value="ar.minshawi">Muhammad Siddiq Al-Minshawi</option>
+                    <option value="ar.shaatree">Abu Bakr Ash-Shaatree</option>
+                    <option value="ar.abdurrahmaansudais">Abdul Rahman As-Sudais</option>
+                    <option value="ar.saoodshuraym">Saud Al-Shuraim</option>
+                    <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+                    <option value="ar.hudhaify">Ali Al-Hudhaify</option>
+                    <option value="ar.ahmedajamy">Ahmed Al-Ajamy</option>
+                    <option value="ar.muhammadjibreel">Muhammad Jibreel</option>
+                    <option value="ar.muhammadayyoub">Muhammad Ayyoub</option>
 
                 </select>
 
@@ -424,41 +408,26 @@
             <div class="audio-controls">
 
                 <button id="skip-back-btn" class="audio-btn">
-
                     <i data-lucide="skip-back"></i>
-
                 </button>
 
                 <button id="play-btn" class="audio-play-btn">
-
                     <i data-lucide="play"></i>
-
                 </button>
 
                 <button id="skip-forward-btn" class="audio-btn">
-
                     <i data-lucide="skip-forward"></i>
-
                 </button>
 
             </div>
 
             <div class="audio-progress" id="audio-progress">
-
                 <div class="audio-progress-fill"></div>
-
             </div>
 
             <div class="audio-time">
-
-                <span id="current-time">
-                    0:00
-                </span>
-
-                <span id="duration">
-                    0:00
-                </span>
-
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
             </div>
 
             <div class="audio-bottom">
@@ -466,9 +435,7 @@
                 <div class="volume-wrapper">
 
                     <button id="mute-btn" class="audio-small-btn">
-
                         <i data-lucide="volume-2"></i>
-
                     </button>
 
                     <input type="range" id="volume-slider" min="0" max="100" value="80">
@@ -476,9 +443,7 @@
                 </div>
 
                 <button id="speed-bton" class="audio-small-btn">
-
                     1x
-
                 </button>
 
             </div>
@@ -489,30 +454,21 @@
 
     <audio id="quran-audio"></audio>
 
-    <!-- AYAH EXPLORER -->
-
     <section class="ayah-explorer" id="surah-explorer">
 
         <div class="section-header">
-
             <h2>Explore The Qur'an</h2>
-
-            <p>
-                Search and discover Surahs beautifully.
-            </p>
-
+            <p>Search and discover Surahs beautifully.</p>
         </div>
 
         <div class="explorer-search">
             <i data-lucide="search"></i>
             <input type="text" id="surah-search" placeholder="Search Surah name...">
 
-            <!-- Filter button -->
             <button id="explorer-filter-btn" title="Filter surahs">
                 <i data-lucide="sliders-horizontal"></i>
             </button>
 
-            <!-- Filter dropdown panel -->
             <div id="filter-dropdown">
 
                 <div class="filter-section-label">Place of Revelation</div>
@@ -539,14 +495,10 @@
                 </div>
 
                 <div class="filter-section-label">By Juz</div>
-                <div class="filter-pill-row" id="juz-pills">
-                    <!-- Populated by JS after meta fetch -->
-                </div>
+                <div class="filter-pill-row" id="juz-pills"></div>
 
                 <div class="filter-section-label">By Hizb</div>
-                <div class="filter-pill-row" id="hizb-pills">
-                    <!-- Populated by JS after meta fetch -->
-                </div>
+                <div class="filter-pill-row" id="hizb-pills"></div>
 
                 <div class="filter-clear-row">
                     <button id="filter-clear-btn">
@@ -557,24 +509,15 @@
             </div>
         </div>
 
-        <div class="surah-grid" id="surah-grid">
-
-        </div>
+        <div class="surah-grid" id="surah-grid"></div>
 
     </section>
-
-    <!-- TOPICS SECTION -->
 
     <section class="topics" id="topics">
 
         <div class="section-header">
-
             <h2>Explore By Topic</h2>
-
-            <p>
-                Find verses related to important areas of life.
-            </p>
-
+            <p>Find verses related to important areas of life.</p>
         </div>
 
         <div class="topics-grid">
@@ -584,64 +527,51 @@
                 <i data-lucide="heart"></i>
                 <h3>Mercy</h3>
             </div>
-
             <div class="topic-card" data-topic="prayer" data-keywords="prayer,salat,worship,prostrate,establish prayer">
                 <i data-lucide="moon-star"></i>
                 <h3>Prayer</h3>
             </div>
-
             <div class="topic-card" data-topic="knowledge"
                 data-keywords="knowledge,wisdom,learn,understanding,ilm,teach">
                 <i data-lucide="book-open"></i>
                 <h3>Knowledge</h3>
             </div>
-
             <div class="topic-card" data-topic="protection" data-keywords="protect,refuge,shelter,guard,safety,evil">
                 <i data-lucide="shield-check"></i>
                 <h3>Protection</h3>
             </div>
-
             <div class="topic-card" data-topic="charity"
                 data-keywords="charity,zakat,sadaqah,give,spend,poor,needy,wealth">
                 <i data-lucide="hand-heart"></i>
                 <h3>Charity</h3>
             </div>
-
             <div class="topic-card" data-topic="hope" data-keywords="hope,patience,perseverance,sabr,trust,peace,calm">
                 <i data-lucide="sparkles"></i>
                 <h3>Hope</h3>
             </div>
-
             <div class="topic-card" data-topic="patience"
                 data-keywords="patience,sabr,perseverance,endurance,trial,test">
                 <i data-lucide="hourglass"></i>
                 <h3>Patience</h3>
             </div>
-
-            <div class="topic-card" data-topic="gratitude"
-                data-keywords="gratitude,thankful,shukr,blessing,thanks">
+            <div class="topic-card" data-topic="gratitude" data-keywords="gratitude,thankful,shukr,blessing,thanks">
                 <i data-lucide="sun"></i>
                 <h3>Gratitude</h3>
             </div>
-
             <div class="topic-card" data-topic="forgiveness"
                 data-keywords="forgiveness,forgive,pardon,tolerance,mercy to others">
                 <i data-lucide="heart-handshake"></i>
                 <h3>Forgiveness</h3>
             </div>
-
             <div class="topic-card" data-topic="family"
                 data-keywords="family,parents,marriage,spouse,children,kindness to parents">
                 <i data-lucide="users"></i>
                 <h3>Family</h3>
             </div>
-
-            <div class="topic-card" data-topic="repentance"
-                data-keywords="repentance,tawbah,return,sin,turn back">
+            <div class="topic-card" data-topic="repentance" data-keywords="repentance,tawbah,return,sin,turn back">
                 <i data-lucide="refresh-ccw"></i>
                 <h3>Repentance</h3>
             </div>
-
             <div class="topic-card" data-topic="hereafter"
                 data-keywords="hereafter,akhirah,death,afterlife,day of judgement,resurrection">
                 <i data-lucide="infinity"></i>
@@ -652,18 +582,11 @@
 
     </section>
 
-    <!-- JOURNEY SECTION -->
-
     <section class="journeys" id="journeys">
 
         <div class="section-header">
-
             <h2>Guided Journeys</h2>
-
-            <p>
-                One verse a day, at your own pace - come back each day to continue where you left off.
-            </p>
-
+            <p>One verse a day, at your own pace - come back each day to continue where you left off.</p>
         </div>
 
         <div class="journey-grid">
@@ -672,23 +595,14 @@
                 data-verses="13:28,16:106,40:55,2:153,94:5,94:6,20:130">
 
                 <span class="journey-badge">7 Days</span>
-
-                <h3>
-                    Finding Peace
-                </h3>
-
-                <p>
-                    Discover verses that bring calm,
-                    patience and reassurance.
-                </p>
+                <h3>Finding Peace</h3>
+                <p>Discover verses that bring calm, patience and reassurance.</p>
 
                 <div class="journey-progress" hidden>
                     <div class="journey-progress-fill"></div>
                 </div>
 
-                <button>
-                    Start Journey
-                </button>
+                <button>Start Journey</button>
 
             </div>
 
@@ -696,23 +610,14 @@
                 data-verses="2:3,2:43,2:45,2:153,4:103,5:6,5:91,7:170,13:22,14:31,17:78,19:31,20:14,29:45">
 
                 <span class="journey-badge">14 Days</span>
-
-                <h3>
-                    Strengthening Salah
-                </h3>
-
-                <p>
-                    Build consistency and improve
-                    your connection with Allah.
-                </p>
+                <h3>Strengthening Salah</h3>
+                <p>Build consistency and improve your connection with Allah.</p>
 
                 <div class="journey-progress" hidden>
                     <div class="journey-progress-fill"></div>
                 </div>
 
-                <button>
-                    Start Journey
-                </button>
+                <button>Start Journey</button>
 
             </div>
 
@@ -720,23 +625,14 @@
                 data-verses="2:153,2:155,2:214,3:139,13:28,16:127,39:53,40:55,65:3,94:5">
 
                 <span class="journey-badge">10 Days</span>
-
-                <h3>
-                    Overcoming Anxiety
-                </h3>
-
-                <p>
-                    Reflect on verses that nurture
-                    trust and reliance upon Allah.
-                </p>
+                <h3>Overcoming Anxiety</h3>
+                <p>Reflect on verses that nurture trust and reliance upon Allah.</p>
 
                 <div class="journey-progress" hidden>
                     <div class="journey-progress-fill"></div>
                 </div>
 
-                <button>
-                    Start Journey
-                </button>
+                <button>Start Journey</button>
 
             </div>
 
@@ -744,24 +640,14 @@
                 data-verses="31:17,2:177,3:134,3:159,17:37,25:63,31:18,31:19,41:34,49:11,49:12,57:4">
 
                 <span class="journey-badge">12 Days</span>
-
-                <h3>
-                    Building Character
-                </h3>
-
-                <p>
-                    Learn sincerity, patience
-                    and honesty through
-                    the Qur'an.
-                </p>
+                <h3>Building Character</h3>
+                <p>Learn sincerity, patience and honesty through the Qur'an.</p>
 
                 <div class="journey-progress" hidden>
                     <div class="journey-progress-fill"></div>
                 </div>
 
-                <button>
-                    Start Journey
-                </button>
+                <button>Start Journey</button>
 
             </div>
 
@@ -769,86 +655,44 @@
 
     </section>
 
-    <!-- CONTINUE READING SECTION -->
-
     <section class="continue-reading">
 
         <div class="section-header">
-
             <h2>Continue Your Journey</h2>
-
-            <p>
-                Pick up exactly where you left off.
-            </p>
-
+            <p>Pick up exactly where you left off.</p>
         </div>
 
         <div class="continue-card">
 
             <div class="continue-info">
 
-                <span class="surah-tag">
-                    Last Read
-                </span>
-
-                <h3 id="continue-surah">
-                    No Reading History
-                </h3>
-
-                <p id="continue-ayah">
-                    Start Reading
-                </p>
-
-                <p id="continue-meta" class="continue-meta">
-                    No saved position
-                </p>
+                <span class="surah-tag">Last Read</span>
+                <h3 id="continue-surah">No Reading History</h3>
+                <p id="continue-ayah">Start Reading</p>
+                <p id="continue-meta" class="continue-meta">No saved position</p>
 
                 <div class="progress-bar">
-
                     <div class="progress-fill"></div>
-
                 </div>
 
                 <div class="progress-footer">
-
-                    <span class="progress-text" id="continue-progress">
-
-                        0% Completed
-
-                    </span>
-
-                    <span id="reading-status">
-
-                        In Progress
-
-                    </span>
-
+                    <span class="progress-text" id="continue-progress">0% Completed</span>
+                    <span id="reading-status">In Progress</span>
                 </div>
 
             </div>
 
-            <button class="resume-btn" id="resume-reading-btn">
-
-                Resume Reading
-
-            </button>
+            <button class="resume-btn" id="resume-reading-btn">Resume Reading</button>
 
         </div>
 
     </section>
 
-    <!-- BOOKMARKS SECTION -->
-
     <section class="bookmarks-section" id="bookmarks">
 
         <div class="section-header">
-
             <h2>Saved Bookmarks</h2>
-
-            <p>
-                Verses you have saved for reflection and review.
-            </p>
-
+            <p>Verses you have saved for reflection and review.</p>
         </div>
 
         <div class="bookmarks-toolbar">
@@ -870,7 +714,6 @@
 
     </section>
 
-    <!-- RECITERS SECTION -->
     <section class="featured-reciters" id="featured-reciters">
 
         <div class="section-header">
@@ -878,9 +721,6 @@
             <p>Choose a reciter and listen to the entire Qur'an in their voice.</p>
         </div>
 
-        <!-- Compact preview: shows a few reciter avatars + a button to the full list.
-             The full reciter grid now lives on reciters/index.html so this page
-             stays short. The grid below is just a teaser - populated by JS. -->
         <div class="reciters-preview" id="reciters-preview">
             <div class="reciters-preview-avatars" id="reciters-preview-avatars"></div>
             <a href="reciters/index.html" class="reciters-see-all-btn">
@@ -891,39 +731,26 @@
 
     </section>
 
-    <!-- DAILY REFLECTION SECTION -->
-
     <section class="daily-reflection">
 
         <div class="section-header">
-
             <h2>Reflection of the Day</h2>
-
-            <p>
-                Take a moment to connect deeply with today's lesson.
-            </p>
-
+            <p>Take a moment to connect deeply with today's lesson.</p>
         </div>
 
         <div class="reflection-card">
 
             <blockquote>
-
                 "When Allah closes one door,
                 He opens another through wisdom,
                 patience and trust."
-
             </blockquote>
 
-            <span>
-                Inspired by Surah Ash-Sharh
-            </span>
+            <span>Inspired by Surah Ash-Sharh</span>
 
         </div>
 
     </section>
-
-    <!-- READING PROGRESS SECTION -->
 
     <section class="reading-progress-section" id="reading-progress">
         <div class="section-header">
@@ -932,7 +759,6 @@
         </div>
 
         <div class="progress-grid">
-            <!-- Reading Streak -->
             <div class="progress-card streak-card">
                 <div class="progress-icon"><i data-lucide="flame"></i></div>
                 <div class="progress-info">
@@ -942,7 +768,6 @@
                 <div class="streak-flame" id="streak-flame"></div>
             </div>
 
-            <!-- Time Spent Reading -->
             <div class="progress-card">
                 <div class="progress-icon"><i data-lucide="clock"></i></div>
                 <div class="progress-info">
@@ -951,7 +776,6 @@
                 </div>
             </div>
 
-            <!-- Daily Goal -->
             <div class="progress-card">
                 <div class="progress-icon"><i data-lucide="target"></i></div>
                 <div class="progress-info">
@@ -963,7 +787,6 @@
                 </div>
             </div>
 
-            <!-- Completed Surahs -->
             <div class="progress-card">
                 <div class="progress-icon"><i data-lucide="book-check"></i></div>
                 <div class="progress-info">
@@ -973,7 +796,6 @@
             </div>
         </div>
 
-        <!-- Reading Statistics -->
         <div class="stats-grid">
             <div class="stat-item">
                 <span class="stat-number" id="stat-verses">0</span>
@@ -993,8 +815,6 @@
             </div>
         </div>
     </section>
-
-    <!-- DAILY CHALLENGE -->
 
     <section class="daily-challenge-section" id="daily-challenge">
         <div class="section-header">
@@ -1020,27 +840,22 @@
         </div>
     </section>
 
-    <!-- ACHIEVEMENTS -->
-
     <section class="achievements-section" id="achievements">
         <div class="section-header">
             <h2>Achievements</h2>
             <p>Unlock badges as you progress on your Qur'an journey.</p>
         </div>
 
-        <div class="achievements-grid" id="achievements-grid">
-            <!-- Populated by JS -->
-        </div>
+        <div class="achievements-grid" id="achievements-grid"></div>
     </section>
-
-    <!-- FOOTER -->
 
     <footer class="baca-footer">
 
         <div class="footer-content">
             <div class="footer-col footer-brand">
                 <div class="footer-logo">
-                    <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="40" height="40" loading="lazy">
+                    <img class="baca-logo-icon" src="/images/baca-logo.webp" alt="Baca logo" width="40" height="40"
+                        loading="lazy">
                     <span class="footer-logo-text">Baca</span>
                 </div>
                 <p class="footer-tagline">Read • Reflect • Grow</p>
@@ -1076,7 +891,9 @@
                 <a href="#" id="footer-theme-toggle">Toggle Theme</a>
                 <a href="#" id="footer-replay-tour">Replay Tour</a>
                 <a href="#" id="footer-reset-progress">Reset Progress</a>
-                <a href="#" id="footer-install-app" class="baca-footer-install" style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-download" style="margin-right:0.4rem;font-size:0.8rem"></i>Install App</a>
+                <a href="#" id="footer-install-app" class="baca-footer-install"
+                    style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-download"
+                        style="margin-right:0.4rem;font-size:0.8rem"></i>Install App</a>
                 <a href="#" id="footer-meet-developer" style="color: var(--primary); font-weight: 600;">Meet
                     Developer</a>
             </div>
@@ -1099,7 +916,6 @@
             </div>
         </div>
 
-        <!-- Feedback section (inside footer for web app) -->
         <div class="footer-feedback">
             <div class="feedback-card">
                 <h4><i class="fa-solid fa-comment-dots"></i> Send Feedback</h4>
@@ -1126,12 +942,11 @@
         <div class="footer-bottom">
             <p>&copy; <span id="footer-year">2026</span> Baca. All rights reserved.</p>
             <p class="footer-credit">Made with <i data-lucide="heart"
-                    style="width:14px;height:14px;color:#ef4444;display:inline;vertical-align:middle"></i> for the Ummah
+                    style="width:14px;height:14px;color:#FF655F;display:inline;vertical-align:middle"></i> for the Ummah
             </p>
         </div>
     </footer>
 
-    <!-- Feedback section (outside footer so it shows in mobile app too) -->
     <div class="footer-feedback" id="mobile-feedback" style="display:none;">
         <div class="feedback-card">
             <h4><i class="fa-solid fa-comment-dots"></i> Send Feedback</h4>
@@ -1155,91 +970,48 @@
         </div>
     </div>
     <style>
-      /* Show feedback on mobile app (hidden by default since it's outside footer) */
-      @media (display-mode: standalone) {
-        #mobile-feedback { display: block !important; max-width: 600px; margin: 2rem auto; padding: 0 1.5rem; }
-      }
-      /* Show feedback inside footer on web app */
-      @media not all and (display-mode: standalone) {
-        #mobile-feedback { display: none !important; }
-        .baca-footer .footer-feedback { display: block !important; }
-      }
+        @media (display-mode: standalone) {
+            #mobile-feedback {
+                display: block !important;
+                max-width: 600px;
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media not all and (display-mode: standalone) {
+            #mobile-feedback {
+                display: none !important;
+            }
+
+            .baca-footer .footer-feedback {
+                display: block !important;
+            }
+        }
     </style>
 
-    <!-- SURAH MODAL -->
-
     <div class="surah-modal">
-
         <div class="surah-modal-overlay"></div>
-
         <div class="surah-modal-content">
-
             <button class="surah-modal-close">
-
                 <i data-lucide="x"></i>
-
             </button>
-
-            <div id="modal-surah-number" class="modal-number">
-
-                1
-
-            </div>
-
-            <h2 id="modal-surah-name">
-
-                Al-Fatiha
-
-            </h2>
-
-            <div id="modal-surah-arabic" class="modal-arabic">
-
-                الفاتحة
-
-            </div>
-
+            <div id="modal-surah-number" class="modal-number">1</div>
+            <h2 id="modal-surah-name">Al-Fatiha</h2>
+            <div id="modal-surah-arabic" class="modal-arabic">الفاتحة</div>
             <div class="modal-meta">
-
-                <span id="modal-surah-ayahs">
-
-                    7 Ayahs
-
-                </span>
-
-                <span id="modal-surah-type">
-
-                    Meccan
-
-                </span>
-
+                <span id="modal-surah-ayahs">7 Ayahs</span>
+                <span id="modal-surah-type">Meccan</span>
             </div>
-
             <div class="modal-actions">
-
-                <button id="read-surah-btn">
-
-                    Read Surah
-
-                </button>
-
-                <button id="listen-surah-btn">
-
-                    Listen
-
-                </button>
-
+                <button id="read-surah-btn">Read Surah</button>
+                <button id="listen-surah-btn">Listen</button>
             </div>
-
         </div>
-
     </div>
 
-    <!-- READER MODAL -->
-
     <div class="reader-modal">
-
         <div class="reader-overlay"></div>
-
         <div class="reader-content dark-theme">
 
             <div class="reader-theme-wrap">
@@ -1280,115 +1052,56 @@
             </div>
 
             <button class="reader-close">
-
                 <i data-lucide="x"></i>
-
             </button>
 
             <div class="reader-header">
-
                 <div class="surah-header-card">
-
-                    <div id="reader-arabic-name" class="reader-arabic-name">
-                    </div>
-
-                    <h2 id="reader-title" class="reader-surah-title">
-                    </h2>
-
-                    <p id="reader-meaning" class="reader-meaning">
-                    </p>
-
-                    <div id="reader-meta" class="reader-meta">
-                    </div>
-
+                    <div id="reader-arabic-name" class="reader-arabic-name"></div>
+                    <h2 id="reader-title" class="reader-surah-title"></h2>
+                    <p id="reader-meaning" class="reader-meaning"></p>
+                    <div id="reader-meta" class="reader-meta"></div>
                 </div>
 
                 <div class="reader-toolbar">
-
                     <button id="reader-settings-btn" class="reader-tool-btn">
-
                         <i data-lucide="settings"></i>
                         Settings
-
                     </button>
-
                     <button id="reader-audio-btn" class="reader-tool-btn">
-
                         <i data-lucide="headphones"></i>
                         Audio
-
                     </button>
-
                 </div>
-
             </div>
 
             <div class="settings-drawer" id="settings-drawer">
-
                 <div class="drawer-header">
-
                     <div class="drawer-icon">
-
                         <i data-lucide="sliders-horizontal"></i>
-
                     </div>
-
                     <div>
-
-                        <h4>
-                            Reader Preferences
-                        </h4>
-
-                        <span>
-                            Customize your reading experience
-                        </span>
-
+                        <h4>Reader Preferences</h4>
+                        <span>Customize your reading experience</span>
                     </div>
-
                 </div>
 
                 <div class="setting-group">
-
                     <label>Reading Mode</label>
-
                     <div class="drawer-buttons">
-
-                        <button id="mode-both" class="toggle-btn active">
-                            Both
-                        </button>
-
-                        <button id="mode-arabic" class="toggle-btn">
-                            Arabic
-                        </button>
-
-                        <button id="mode-translation" class="toggle-btn">
-                            Translation
-                        </button>
-
+                        <button id="mode-both" class="toggle-btn active">Both</button>
+                        <button id="mode-arabic" class="toggle-btn">Arabic</button>
+                        <button id="mode-translation" class="toggle-btn">Translation</button>
                     </div>
-
                 </div>
 
                 <div class="setting-group">
-
                     <label>Text Size</label>
-
                     <div class="drawer-buttons">
-
-                        <button id="font-decrease">
-                            A-
-                        </button>
-
-                        <button id="font-reset">
-                            A
-                        </button>
-
-                        <button id="font-increase">
-                            A+
-                        </button>
-
+                        <button id="font-decrease">A-</button>
+                        <button id="font-reset">A</button>
+                        <button id="font-increase">A+</button>
                     </div>
-
                 </div>
 
                 <div class="setting-group">
@@ -1425,139 +1138,69 @@
                     </select>
                 </div>
 
-                <!-- AYAH QUICK JUMP -->
                 <div class="setting-group">
                     <label>Jump to Ayah</label>
                     <div class="drawer-buttons ayah-jump-row">
-                        <input type="number" id="reader-ayah-jump-input" class="reader-ayah-input" min="1" placeholder="Enter ayah number">
+                        <input type="number" id="reader-ayah-jump-input" class="reader-ayah-input" min="1"
+                            placeholder="Enter ayah number">
                         <button id="reader-ayah-jump-btn" class="toggle-btn active ayah-jump-go-btn">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:0.35rem;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                style="display:inline;vertical-align:middle;margin-right:0.35rem;">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
                             Jump
                         </button>
                     </div>
                 </div>
-
             </div>
 
-            <div id="bismillah-container">
-
-            </div>
+            <div id="bismillah-container"></div>
 
             <div class="reader-audio-card" id="audio-drawer">
                 <div class="audio-top2">
-
                     <div class="audio-reciter-info">
-
                         <div class="audio-icon">
-
                             <i data-lucide="headphones"></i>
-
                         </div>
-
                         <div>
-
-                            <h4 class="audio-title">
-                                Audio Player
-                            </h4>
-
-                            <span id="current-reciter-badge">
-                                Mishary Alafasy
-                            </span>
-
+                            <h4 class="audio-title">Audio Player</h4>
+                            <span id="current-reciter-badge">Mishary Alafasy</span>
                         </div>
-
                     </div>
-
                     <button id="favorite-reciter">
-
                         <i data-lucide="heart"></i>
-
                     </button>
-
                 </div>
 
                 <select id="reciter-select2">
-
-                    <option value="ar.alafasy">
-                        Mishary Alafasy
-                    </option>
-
-                    <option value="ar.abdulsamad">
-                        Abdul Basit Abdul Samad
-                    </option>
-
-                    <option value="ar.husary">
-                        Mahmoud Khalil Al-Husary
-                    </option>
-
-                    <option value="ar.husarymujawwad">
-                        Husary Mujawwad
-                    </option>
-
-                    <option value="ar.minshawi">
-                        Muhammad Siddiq Al-Minshawi
-                    </option>
-
-                    <option value="ar.shaatree">
-                        Abu Bakr Ash-Shaatree
-                    </option>
-
-                    <option value="ar.abdurrahmaansudais">
-                        Abdul Rahman As-Sudais
-                    </option>
-
-                    <option value="ar.saoodshuraym">
-                        Saud Al-Shuraim
-                    </option>
-
-                    <option value="ar.mahermuaiqly">
-                        Maher Al-Muaiqly
-                    </option>
-
-                    <option value="ar.hudhaify">
-                        Ali Al-Hudhaify
-                    </option>
-
-                    <option value="ar.ahmedajamy">
-                        Ahmed Al-Ajamy
-                    </option>
-
-                    <option value="ar.muhammadjibreel">
-                        Muhammad Jibreel
-                    </option>
-
-                    <option value="ar.muhammadayyoub">
-                        Muhammad Ayyoub
-                    </option>
-
+                    <option value="ar.alafasy">Mishary Alafasy</option>
+                    <option value="ar.abdulsamad">Abdul Basit Abdul Samad</option>
+                    <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                    <option value="ar.husarymujawwad">Husary Mujawwad</option>
+                    <option value="ar.minshawi">Muhammad Siddiq Al-Minshawi</option>
+                    <option value="ar.shaatree">Abu Bakr Ash-Shaatree</option>
+                    <option value="ar.abdurrahmaansudais">Abdul Rahman As-Sudais</option>
+                    <option value="ar.saoodshuraym">Saud Al-Shuraim</option>
+                    <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+                    <option value="ar.hudhaify">Ali Al-Hudhaify</option>
+                    <option value="ar.ahmedajamy">Ahmed Al-Ajamy</option>
+                    <option value="ar.muhammadjibreel">Muhammad Jibreel</option>
+                    <option value="ar.muhammadayyoub">Muhammad Ayyoub</option>
                 </select>
 
                 <div class="custom-player">
-
                     <button id="audio-play-bton">
-
                         <i data-lucide="play"></i>
-
                     </button>
-
                     <div class="player-info">
-
                         <div class="player-time">
-
-                            <span id="current-time2">
-                                0:00
-                            </span>
-
-                            <span id="duration-time">
-                                0:00
-                            </span>
-
+                            <span id="current-time2">0:00</span>
+                            <span id="duration-time">0:00</span>
                         </div>
-
                         <input type="range" id="audio-progress2" min="0" value="0">
-
                     </div>
-
                 </div>
 
                 <audio id="surah-audio"></audio>
@@ -1569,9 +1212,7 @@
                     <button id="repeat-btn" title="Repeat mode"><i data-lucide="repeat"></i> Off</button>
                 </div>
 
-                <!-- Repeat panel: expands when repeat mode = "ayah" or "range" -->
                 <div id="repeat-panel" class="repeat-panel">
-                    <!-- Ayah repeat section (visible when mode=ayah) -->
                     <div class="repeat-section" data-show-when="ayah">
                         <span class="repeat-section-label">Repeat each ayah</span>
                         <div class="repeat-count-row">
@@ -1582,10 +1223,10 @@
                             <button class="ayah-repeat-count-btn" data-count="10">10×</button>
                             <button class="ayah-repeat-count-btn" data-count="inf">∞</button>
                         </div>
-                        <p class="repeat-section-hint">Tap any verse play button. It will repeat the count you chose, then stop.</p>
+                        <p class="repeat-section-hint">Tap any verse play button. It will repeat the count you chose,
+                            then stop.</p>
                     </div>
 
-                    <!-- Range section (visible when mode=range) -->
                     <div class="repeat-section" data-show-when="range">
                         <span class="repeat-section-label">Ayah range</span>
                         <div class="repeat-range-row">
@@ -1607,22 +1248,16 @@
                         </button>
                     </div>
                 </div>
-
             </div>
 
-            <div id="reader-verses" class="reader-verses">
-
-            </div>
+            <div id="reader-verses" class="reader-verses"></div>
 
             <audio id="ayah-player" hidden></audio>
 
         </div>
 
-        <!-- Mini Player -->
         <div class="floating-player" id="floating-player">
-
             <div class="floating-player-top-row">
-
                 <div class="floating-info">
                     <div id="floating-surah">Al-Fatihah</div>
                     <div id="floating-ayah">Ayah 1</div>
@@ -1632,15 +1267,14 @@
                     <button id="mini-prev" title="Previous"><i data-lucide="skip-back"></i></button>
                     <button id="mini-play" title="Play / Pause"><i data-lucide="play"></i></button>
                     <button id="mini-next" title="Next"><i data-lucide="skip-forward"></i></button>
-                    <button id="mini-download" title="Download this ayah's audio"><i data-lucide="download"></i></button>
+                    <button id="mini-download" title="Download this ayah's audio"><i
+                            data-lucide="download"></i></button>
                     <button id="mini-settings-btn" title="Reader settings"><i data-lucide="settings-2"></i></button>
                     <button id="mini-close" title="Close player"><i data-lucide="x"></i></button>
                 </div>
-
             </div>
 
             <div id="mini-settings-drawer">
-
                 <div class="mini-drawer-section">
                     <span class="mini-drawer-label">Text Size</span>
                     <div class="mini-drawer-row">
@@ -1662,51 +1296,36 @@
                 <div class="mini-drawer-section">
                     <span class="mini-drawer-label">Jump to Ayah</span>
                     <div class="mini-drawer-row ayah-jump-mini-row">
-                        <input type="number" id="mini-ayah-jump-input" class="reader-ayah-input" min="1" placeholder="Ayah #">
+                        <input type="number" id="mini-ayah-jump-input" class="reader-ayah-input" min="1"
+                            placeholder="Ayah #">
                         <button id="mini-ayah-jump-btn" class="mini-mode-btn active">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:0.25rem;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                style="display:inline;vertical-align:middle;margin-right:0.25rem;">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
                             Jump
                         </button>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
-    <!-- SEARCH MODAL -->
 
     <div class="search-modal">
-
         <div class="search-overlay"></div>
-
         <div class="search-container">
-
             <div class="search-header">
-
                 <i data-lucide="search"></i>
-
                 <input type="text" placeholder="Search Surah, Topic, Verse..." id="searchInput">
-
                 <button class="close-search">
-
                     <i data-lucide="x"></i>
-
                 </button>
-
             </div>
-
-            <div class="search-results" id="search-results">
-                <!-- Populated by JS when the modal opens -->
-            </div>
-
+            <div class="search-results" id="search-results"></div>
         </div>
-
     </div>
-
-    <!-- RECITER PICKER MODAL -->
 
     <div class="reciter-picker-modal" id="reciter-picker-modal">
         <div class="reciter-picker-overlay" id="reciter-picker-overlay"></div>
@@ -1727,41 +1346,61 @@
     <script>
         if (window.lucide) lucide.createIcons();
     </script>
-    <!-- AI Chat Widget -->
     <script src="js/chat-widget.js"></script>
-
-    <!-- Share as Image -->
     <script src="js/share-image.js"></script>
-
-    <!-- v31: Share as Video (image + ayah audio with chosen reciter) -->
     <script src="js/video-share.js"></script>
-
-    <!-- Shared hamburger menu (injects the nav button into this navbar) -->
     <script src="js/shared-nav.js"></script>
     <script src="js/jumuah.js"></script>
-
-    <!-- Floating player bar (resumes audio from reciter page) -->
     <script src="js/floating-player-bar.js"></script>
-    <!-- Ayah audio downloader (used by mini-player download button) -->
     <script src="js/ayah-downloader.js"></script>
     <script src="js/onboarding-tour-steps-home.js"></script>
     <script src="js/onboarding-tour-steps-mobile.js"></script>
     <script src="js/onboarding-tour.js"></script>
-
-    <!-- PWA: Service Worker + install prompt -->
     <script src="/js/pwa-register.js"></script>
-    <!-- Professional scroll-to-top -->
     <script src="/js/scroll-top.js"></script>
-    <!-- Page section shortcuts (quick jump to sections) -->
-    <!-- Page section shortcuts (hidden in mobile app) -->
     <script>
-      // Only load baca-shortcuts.js on the web app, not the mobile app
-      if (!window.matchMedia('(display-mode: standalone)').matches &&
-          !window.navigator.standalone) {
-        var s = document.createElement('script');
-        s.src = '/js/baca-shortcuts.js';
-        document.body.appendChild(s);
-      }
+        if (!window.matchMedia('(display-mode: standalone)').matches &&
+            !window.navigator.standalone) {
+            var s = document.createElement('script');
+            s.src = '/js/baca-shortcuts.js';
+            document.body.appendChild(s);
+        }
+    </script>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="js/baca-hero-three.js"></script>
+    <script>
+        (function () {
+            if (!document.body.classList.contains('light-mode')) {
+                document.documentElement.classList.add('dark');
+            }
+            var themeBtn = document.querySelector('.theme-btn');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function () {
+                    setTimeout(function () {
+                        if (document.body.classList.contains('light-mode')) {
+                            document.documentElement.classList.remove('dark');
+                        } else {
+                            document.documentElement.classList.add('dark');
+                        }
+                    }, 100);
+                });
+            }
+            var footerToggle = document.getElementById('footer-theme-toggle');
+            if (footerToggle) {
+                footerToggle.addEventListener('click', function () {
+                    setTimeout(function () {
+                        if (document.body.classList.contains('light-mode')) {
+                            document.documentElement.classList.remove('dark');
+                        } else {
+                            document.documentElement.classList.add('dark');
+                        }
+                    }, 100);
+                });
+            }
+            if (window.BacaHero) {
+                BacaHero.init({ container: '#hero-canvas' });
+            }
+        })();
     </script>
 </body>
 
