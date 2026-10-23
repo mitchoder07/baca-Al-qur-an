@@ -531,12 +531,13 @@
         var Muxer = window.mp4Muxer.Muxer;
         var ArrayBufferTarget = window.mp4Muxer.ArrayBufferTarget;
 
+        // ✅ FIX: Use the dynamic canvas dimensions
         var muxer = new Muxer({
           target: new ArrayBufferTarget(),
           video: {
             codec: 'avc',
-            width: 1080,
-            height: 1080
+            width: canvas.width,   // Use canvas.width
+            height: canvas.height  // Use canvas.height
           },
           audio: {
             codec: 'aac',
@@ -551,10 +552,12 @@
           output: function (chunk, meta) { muxer.addVideoChunk(chunk, meta); },
           error: function (e) { console.error('VideoEncoder error:', e); }
         });
+
+        // FIX: Use the dynamic canvas dimensions
         videoEncoder.configure({
           codec: 'avc1.42E01E',
-          width: 1080,
-          height: 1080,
+          width: canvas.width,   // Use canvas.width
+          height: canvas.height, // Use canvas.height
           bitrate: 2500000,
           framerate: fps
         });
