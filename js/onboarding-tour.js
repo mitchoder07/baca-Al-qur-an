@@ -38,6 +38,18 @@
     mushaf: 'baca:tour:mushaf:seen',
   };
 
+  // "What's New" tour for returning users. The key is versioned so each
+  // release can ship a new what's-new tour and it will play exactly once,
+  // even for users who already saw a previous what's-new tour. Bump the
+  // version string here AND in onboarding-tour-whats-new.js when you
+  // ship a new update that should re-trigger the tour.
+  var WHATS_NEW_VERSION = 'v42';
+  var WHATS_NEW_KEY = 'baca:tour:whats-new:' + WHATS_NEW_VERSION + ':seen';
+
+  function getWhatsNewSteps() {
+    return (window.BacaTour && window.BacaTour.WHATS_NEW_STEPS) || [];
+  }
+
   var state = {
     list: [],       // active step list
     index: 0,       // current step index
@@ -104,7 +116,7 @@
       // The highlight element is now just a subtle border around the target
       // (no box-shadow needed - the clip-path handles the "cutout")
       '.baca-tour-highlight {',
-      '  position: absolute; border: 2px solid #10b981; border-radius: 8px;',
+      '  position: absolute; border: 2px solid #00B477; border-radius: 8px;',
       '  pointer-events: none; transition: all 0.25s ease;',
       '  z-index: 99999;',
       '  display: none;',
@@ -113,7 +125,7 @@
       '.baca-tour-tooltip {',
       '  position: absolute; z-index: 100000;',
       '  max-width: 360px; min-width: 260px;',
-      '  background: #0f172a; color: #f1f5f9;',
+      '  background: #000A0A; color: #f1f5f9;',
       '  border: 1px solid rgba(16, 185, 129, 0.4);',
       '  border-radius: 14px; padding: 1rem 1.1rem 0.9rem;',
       '  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);',
@@ -122,39 +134,39 @@
       '  display: none;',                   /* hidden by default; engine shows it on renderStep */
       '}',
       '.baca-tour-tooltip h3 {',
-      '  font-size: 1rem; font-weight: 700; color: #34d399;',
+      '  font-size: 1rem; font-weight: 700; color: #008956;',
       '  margin: 0 0 0.45rem; line-height: 1.3;',
       '  padding-right: 1.8rem;',                   /* leave room for the close X */
       '}',
       '.baca-tour-tooltip p {',
-      '  font-size: 0.85rem; line-height: 1.55; color: #cbd5e1;',
+      '  font-size: 0.85rem; line-height: 1.55; color: #A19F91;',
       '  margin: 0 0 0.9rem;',
       '}',
       '.baca-tour-tooltip-close {',
       '  position: absolute; top: 8px; right: 8px;',
       '  width: 28px; height: 28px; border-radius: 50%;',
       '  background: transparent; border: none; cursor: pointer;',
-      '  color: #94a3b8; font-size: 1.1rem; line-height: 1;',
+      '  color: #A19F91; font-size: 1.1rem; line-height: 1;',
       '  display: inline-flex; align-items: center; justify-content: center;',
       '  transition: all 0.15s ease; padding: 0;',
       '}',
       '.baca-tour-tooltip-close:hover {',
       '  background: rgba(255, 255, 255, 0.08);',
-      '  color: #e2e8f0;',
+      '  color: #E5E7EB;',
       '}',
       '.baca-tour-tooltip-actions {',
       '  display: flex; align-items: center; justify-content: space-between;',
       '  gap: 0.5rem; flex-wrap: wrap;',
       '}',
       '.baca-tour-tooltip-counter {',
-      '  font-size: 0.75rem; color: #64748b; font-weight: 600;',
+      '  font-size: 0.75rem; color: #52655F; font-weight: 600;',
       '}',
       '.baca-tour-tooltip-buttons { display: flex; gap: 0.4rem; align-items: center; }',
       '.baca-tour-tooltip button {',
       '  font-family: inherit; font-size: 0.8rem; font-weight: 600;',
       '  padding: 6px 12px; border-radius: 8px; cursor: pointer;',
       '  border: 1px solid rgba(255, 255, 255, 0.12);',
-      '  background: rgba(255, 255, 255, 0.04); color: #e2e8f0;',
+      '  background: rgba(255, 255, 255, 0.04); color: #E5E7EB;',
       '  transition: all 0.15s ease;',
       '}',
       '.baca-tour-tooltip button:hover {',
@@ -162,20 +174,20 @@
       '  border-color: rgba(16, 185, 129, 0.5);',
       '}',
       '.baca-tour-tooltip button.primary {',
-      '  background: rgba(16, 185, 129, 0.25); color: #10b981;',
+      '  background: rgba(16, 185, 129, 0.25); color: #00B477;',
       '  border-color: rgba(16, 185, 129, 0.5);',
       '}',
       '.baca-tour-tooltip button.primary:hover {',
       '  background: rgba(16, 185, 129, 0.4);',
       '}',
       '.baca-tour-tooltip button.skip-btn {',
-      '  color: #94a3b8;',
+      '  color: #A19F91;',
       '  background: transparent;',
       '  border-color: transparent;',
       '  padding: 6px 8px;',
       '}',
       '.baca-tour-tooltip button.skip-btn:hover {',
-      '  color: #e2e8f0;',
+      '  color: #E5E7EB;',
       '  background: rgba(255, 255, 255, 0.06);',
       '  border-color: rgba(255, 255, 255, 0.08);',
       '}',
@@ -445,7 +457,9 @@
     // Restore body scroll if we had locked it (we currently don't, but future-proof)
     document.body.style.overflow = '';
     // Mark as seen
-    if (state.name && STORAGE_KEYS[state.name]) {
+    if (state.name === 'whatsNew') {
+      try { localStorage.setItem(WHATS_NEW_KEY, '1'); } catch (e) {}
+    } else if (state.name && STORAGE_KEYS[state.name]) {
       try { localStorage.setItem(STORAGE_KEYS[state.name], '1'); } catch (e) {}
     }
   }
@@ -505,33 +519,133 @@
     renderStep();
   }
 
+  // startWhatsNew(): plays the "What's New" tour for returning users.
+  // Same engine, just a different step list and a versioned localStorage key.
+  function startWhatsNew() {
+    var list = getWhatsNewSteps();
+    if (!list || !list.length) return;
+
+    state.name = 'whatsNew';
+    state.list = list;
+    state.index = 0;
+
+    ensureDOM();
+    state.overlayEl.classList.add('open');
+
+    // Wire button events once (delegate) — same handler as start()
+    if (!state.tooltipEl.dataset.wired) {
+      state.tooltipEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var action = btn.dataset.action;
+        if (action === 'next') next();
+        else if (action === 'prev') prev();
+        else if (action === 'skip') skip();
+        else if (action === 'finish') endTour();
+      });
+      state.tooltipEl.dataset.wired = '1';
+    }
+
+    // Keyboard navigation (shared with start())
+    if (!state.keyboardWired) {
+      document.addEventListener('keydown', function (e) {
+        if (!state.overlayEl || !state.overlayEl.classList.contains('open')) return;
+        if (e.key === 'Escape') skip();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') next();
+        else if (e.key === 'ArrowLeft') prev();
+      });
+      state.keyboardWired = true;
+    }
+
+    // Recompute positions on scroll/resize (shared with start())
+    if (!state.resizeWired) {
+      window.addEventListener('resize', function () {
+        if (!state.overlayEl || !state.overlayEl.classList.contains('open')) return;
+        renderStep();
+      });
+      window.addEventListener('scroll', function () {
+        if (!state.overlayEl || !state.overlayEl.classList.contains('open')) return;
+        if (state._scrollRaf) cancelAnimationFrame(state._scrollRaf);
+        state._scrollRaf = requestAnimationFrame(renderStep);
+      }, { passive: true });
+      state.resizeWired = true;
+    }
+
+    renderStep();
+  }
+
   function reset() {
     Object.keys(STORAGE_KEYS).forEach(function (k) {
       try { localStorage.removeItem(STORAGE_KEYS[k]); } catch (e) {}
     });
+    // Also clear every whats-new key we know about. We clear the current
+    // version's key plus any future ones so a manual reset really wipes
+    // the slate clean. (Iterating all localStorage keys for the prefix
+    // is the safest way.)
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('baca:tour:whats-new:') === 0) keys.push(k);
+      }
+      keys.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
   }
 
   function maybeAutoStart() {
     var name = pickTourName();
     var key = STORAGE_KEYS[name];
-    if (!key) return;
-    var seen;
-    try { seen = localStorage.getItem(key); } catch (e) { seen = null; }
-    if (seen) return; // already played
+    if (!key) {
+      // Unknown page (e.g. a standalone page without its own tour) — fall
+      // through to the what's-new check below so returning users still
+      // get the new-update tour if one is pending.
+    } else {
+      var seen;
+      try { seen = localStorage.getItem(key); } catch (e) { seen = null; }
+      if (!seen) {
+        // Brand-new user (or returning user who never finished the regular
+        // tour). Play the full first-time tour. The leaderboard steps are
+        // already included inline in HOME_STEPS / MOBILE_STEPS, so they
+        // learn about the new feature as part of the walkthrough.
+        setTimeout(function () { start(name); }, 800);
+        return;
+      }
+    }
 
-    // Wait for the page to settle
-    setTimeout(function () { start(name); }, 800);
+    // Returning user: they have already seen the regular tour. Check
+    // whether they have seen the current version's "What's New" tour.
+    // The what's-new tour is home/mobile only — skip it on the mushaf
+    // page since the new features live on the home page.
+    if (name === 'mushaf') return;
+
+    var wnSeen;
+    try { wnSeen = localStorage.getItem(WHATS_NEW_KEY); } catch (e) { wnSeen = null; }
+    if (!wnSeen && getWhatsNewSteps().length) {
+      setTimeout(function () { startWhatsNew(); }, 800);
+    }
   }
 
   // Public API
   window.BacaTour = window.BacaTour || {};
   window.BacaTour.start = start;
+  window.BacaTour.startWhatsNew = startWhatsNew;
   window.BacaTour.reset = reset;
   window.BacaTour.isStandalone = isStandalone;
+  window.BacaTour.WHATS_NEW_VERSION = WHATS_NEW_VERSION;
 
   // Wire the footer "Replay Tour" links (delegated, so they work whether
   // the link exists at load time or is added later)
   document.addEventListener('click', function (e) {
+    // "Replay What's New" — separate selector so it doesn't conflict
+    // with the regular replay link.
+    var wn = e.target.closest('#footer-replay-whats-new, [data-action="replay-whats-new"]');
+    if (wn) {
+      e.preventDefault();
+      try { localStorage.removeItem(WHATS_NEW_KEY); } catch (err) {}
+      startWhatsNew();
+      return;
+    }
+
     var t = e.target.closest('#footer-replay-tour, #replay-tour-btn, [data-action="replay-tour"]');
     if (!t) return;
     e.preventDefault();

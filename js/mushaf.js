@@ -279,42 +279,101 @@ function bumpReadingStreak(stats) {
     stats.totalDays = (stats.totalDays || 0) + 1;
 }
 
-// Page read tracking (page view)
-function recordPageRead(pageNum, ayahsOnPage) {
-    if (!ayahsOnPage || !ayahsOnPage.length) return;
-    const stats = loadReadingStats();
-    resetDailyCounterIfNeeded(stats);
-    if (!stats.visitedPages) stats.visitedPages = [];
-    if (!stats.completedSurahs) stats.completedSurahs = [];
+// v42: Page read tracking with 60-second minimum reading time.
+// The timer starts 5 seconds after the page loads (to confirm the user
+// has actually started reading, not just navigating through). If the user
+// spends at least 60 seconds on the page (65 seconds total including the
+// 5-second delay), the page is counted as "read" and stats are updated.
+// If the user navigates away before 60 seconds, the page is NOT counted.
 
-    // Only count a given page toward pagesRead/versesRead the first time
-    // it's visited, so flipping back and forth doesn't inflate the stats.
-    if (!stats.visitedPages.includes(pageNum)) {
-        stats.visitedPages.push(pageNum);
-        stats.pagesRead = (stats.pagesRead || 0) + 1;
-        stats.todayPages = (stats.todayPages || 0) + 1;
-        stats.versesRead = (stats.versesRead || 0) + ayahsOnPage.length;
-        stats.todayVerses = (stats.todayVerses || 0) + ayahsOnPage.length;
+var pageReadTimer = null;
+var pageReadStartTime = null;
+var pageReadDelayTimer = null;
+var pageReadTracked = false;
+var PAGE_READ_DELAY_MS = 5000;    // 5 second delay before timer starts
+var PAGE_READ_MIN_TIME_MS = 60000; // 60 seconds minimum reading time
 
-        const juzNum = Math.ceil(pageNum / 20.13); // ~20 pages per juz
-        if (juzNum > (stats.juzExplored || 0)) stats.juzExplored = juzNum;
+function startPageReadTimer(pageNum) {
+    // Clear any existing timer
+    clearPageReadTimer();
+    pageReadTracked = false;
 
-        bumpReadingStreak(stats);
-    }
+    // Wait 5 seconds before starting the timer
+    pageReadDelayTimer = setTimeout(function () {
+        pageReadStartTime = Date.now();
 
-    // If the last ayah of a surah appears on this page, that surah is done.
-    const bySurah = {};
-    ayahsOnPage.forEach(v => { (bySurah[v.surah] = bySurah[v.surah] || []).push(v.ayah); });
-    Object.keys(bySurah).forEach(sNumStr => {
-        const sNum = Number(sNumStr);
-        const meta = SURAH_LIST[sNum - 1];
-        if (meta && bySurah[sNum].includes(meta.total_verses) && !stats.completedSurahs.includes(sNum)) {
-            stats.completedSurahs.push(sNum);
-            stats.todaySurahs = (stats.todaySurahs || 0) + 1;
+        // Start the actual reading timer
+        pageReadTimer = setInterval(function () {
+            var elapsed = Date.now() - pageReadStartTime;
+            if (elapsed >= PAGE_READ_MIN_TIME_MS && !pageReadTracked) {
+                pageReadTracked = true;
+                // Page has been read for 60+ seconds - count it
+                recordPageReadWithTime(pageNum);
+                clearPageReadTimer();
+            }
+        }, 1000); // check every second
+    }, PAGE_READ_DELAY_MS);
+}
+
+function clearPageReadTimer() {
+    if (pageReadDelayTimer) { clearTimeout(pageReadDelayTimer); pageReadDelayTimer = null; }
+    if (pageReadTimer) { clearInterval(pageReadTimer); pageReadTimer = null; }
+    pageReadStartTime = null;
+}
+
+function recordPageReadWithTime(pageNum) {
+    // Get ayahs on the current page
+    getAyahsForPage(pageNum).then(function (ayahsOnPage) {
+        if (!ayahsOnPage || !ayahsOnPage.length) return;
+
+        var stats = loadReadingStats();
+        resetDailyCounterIfNeeded(stats);
+        if (!stats.visitedPages) stats.visitedPages = [];
+        if (!stats.completedSurahs) stats.completedSurahs = [];
+
+        // Only count a given page toward pagesRead/versesRead the first time
+        if (!stats.visitedPages.includes(pageNum)) {
+            stats.visitedPages.push(pageNum);
+            stats.pagesRead = (stats.pagesRead || 0) + 1;
+            stats.todayPages = (stats.todayPages || 0) + 1;
+            stats.versesRead = (stats.versesRead || 0) + ayahsOnPage.length;
+            stats.todayVerses = (stats.todayVerses || 0) + ayahsOnPage.length;
+
+            var juzNum = Math.ceil(pageNum / 20.13);
+            if (juzNum > (stats.juzExplored || 0)) stats.juzExplored = juzNum;
+
+            bumpReadingStreak(stats);
+        }
+
+        // Add 60 seconds of reading time
+        stats.readingTime = (stats.readingTime || 0) + 60;
+        stats.todayReadingSeconds = (stats.todayReadingSeconds || 0) + 60;
+
+        // Check surah completion
+        var bySurah = {};
+        ayahsOnPage.forEach(function (v) { (bySurah[v.surah] = bySurah[v.surah] || []).push(v.ayah); });
+        Object.keys(bySurah).forEach(function (sNumStr) {
+            var sNum = Number(sNumStr);
+            var meta = SURAH_LIST[sNum - 1];
+            if (meta && bySurah[sNum].includes(meta.total_verses) && !stats.completedSurahs.includes(sNum)) {
+                stats.completedSurahs.push(sNum);
+                stats.todaySurahs = (stats.todaySurahs || 0) + 1;
+            }
+        });
+
+        saveReadingStats(stats);
+
+        // v42: Sync to Supabase leaderboard if logged in
+        if (window.BacaAuth && BacaAuth.isLoggedIn()) {
+            BacaAuth.syncReadingStats(stats);
         }
     });
+}
 
-    saveReadingStats(stats);
+// Legacy function kept for backward compatibility but now just delegates to timer system
+function recordPageRead(pageNum, ayahsOnPage) {
+    // This is now a no-op - the timer-based system handles everything
+    // The actual recording happens in recordPageReadWithTime() after 60s
 }
 
 // Page read tracking (surah view)
@@ -976,9 +1035,9 @@ async function renderPageView() {
     const pageNum = state.page;
     const ayahs = await getAyahsForPage(pageNum);
 
-    // Record this page as read (updates the shared reading-journey stats,
-    // streak, daily challenge progress, and surah-completion tracking).
-    recordPageRead(pageNum, ayahs);
+    // v42: Start the 60-second reading timer (5s delay + 60s read time)
+    // The page is only counted as "read" after the user spends 60+ seconds on it
+    startPageReadTimer(pageNum);
 
     // Page info: surah name, juz number
     const firstSurah = ayahs[0]?.surah || 1;

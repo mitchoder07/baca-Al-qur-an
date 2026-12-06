@@ -122,7 +122,17 @@
       skipIfMissing: true,
     },
 
-    // ─── 11. Closing ──────────────────────────────────────────────────
+    // ─── 11. Reading Leaderboard (v42) ───────────────────────────────
+    {
+      target: '#leaderboard-section',
+      title: 'Reading Leaderboard',
+      body: "New in this update: a daily and weekly leaderboard. Sign up for a free account to see where you rank among Baca readers worldwide, keep your reading streak alive, and climb the board. Once signed in, a green 'Start Reading' (or 'Continue Reading') button appears right here so you can jump straight into the mushaf at your last page.",
+      placement: 'top',
+      // Hidden until Supabase is configured. Skipped silently if missing.
+      skipIfMissing: true,
+    },
+
+    // ─── 12. Closing ──────────────────────────────────────────────────
     {
       target: 'body',
       title: 'You are ready',

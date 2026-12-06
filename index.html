@@ -41,7 +41,22 @@
         }
       }
 
-      /* === Repeat panel (Fix 1) - ayah ×N + range play === */
+      /* === v35: Fix horizontal scrollbar in reading modal ===
+         The reader-content had overflow-y:auto but no overflow-x:hidden,
+         so any element slightly wider than the container (e.g. the 6
+         verse action buttons, or the audio drawer when it slides in)
+         caused a horizontal scrollbar to appear and disappear in a loop.
+         Adding overflow-x:hidden to reader-content and verse-actions
+         prevents this. */
+      .reader-content {
+        overflow-x: hidden !important;
+      }
+      .verse-actions {
+        overflow-x: hidden;
+        flex-wrap: wrap;
+      }
+
+      /* === Repeat panel (Fix 1) - ayah x N + range play === */
       .repeat-panel {
         margin-top: 10px;
         max-height: 0;
@@ -99,7 +114,7 @@
       .repeat-count-row button.active {
         background: rgba(16, 185, 129, 0.22);
         border-color: rgba(16, 185, 129, 0.6);
-        color: #10b981;
+        color: #00B477;
       }
       .repeat-range-row {
         display: flex;
@@ -134,7 +149,7 @@
         margin-top: 10px;
         background: rgba(16, 185, 129, 0.18) !important;
         border-color: rgba(16, 185, 129, 0.5) !important;
-        color: #10b981 !important;
+        color: #00B477 !important;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -177,6 +192,7 @@
     <link rel="stylesheet" href="css/reader-themes.css">
     <link rel="stylesheet" href="css/reader-additions.css">
     <link rel="stylesheet" href="css/shared-nav.css">
+    <!-- v36: Modern color system + utility classes + animations (loaded AFTER style.css) -->
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://baca-al-qur-an.vercel.app/">
@@ -237,6 +253,8 @@
 
     <section class="hero">
         <div class="hero-pattern"></div>
+        <!-- v36: Three.js hero animation (starfield + rings) replaces the old dot pattern -->
+        <div id="hero-canvas"></div>
         <div class="hero-content">
 
             <span class="hero-badge">
@@ -1020,6 +1038,9 @@
         </div>
     </section>
 
+    <!-- v42: LEADERBOARD SECTION (hidden until Supabase is configured) -->
+    <section class="leaderboard-section" id="leaderboard-section" style="display:none;"></section>
+
     <!-- ACHIEVEMENTS -->
 
     <section class="achievements-section" id="achievements">
@@ -1742,10 +1763,14 @@
 
     <!-- Floating player bar (resumes audio from reciter page) -->
     <script src="js/floating-player-bar.js"></script>
+    <!-- v42: Auth + Leaderboard -->
+    <script src="js/baca-auth.js"></script>
+    <script src="js/baca-leaderboard.js"></script>
     <!-- Ayah audio downloader (used by mini-player download button) -->
     <script src="js/ayah-downloader.js"></script>
     <script src="js/onboarding-tour-steps-home.js"></script>
     <script src="js/onboarding-tour-steps-mobile.js"></script>
+    <script src="js/onboarding-tour-whats-new.js"></script>
     <script src="js/onboarding-tour.js"></script>
 
     <!-- PWA: Service Worker + install prompt -->
@@ -1762,6 +1787,48 @@
         s.src = '/js/baca-shortcuts.js';
         document.body.appendChild(s);
       }
+    </script>
+    <!-- v36: Three.js hero animation (starfield + rings) -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="js/baca-hero-three.js"></script>
+    <script>
+      // Initialize the hero animation after the page loads
+      // Add .dark class to <html> for the Three.js theme detection
+      (function() {
+        if (!document.body.classList.contains('light-mode')) {
+          document.documentElement.classList.add('dark');
+        }
+        // Watch for theme toggle
+        var themeBtn = document.querySelector('.theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function() {
+            setTimeout(function() {
+              if (document.body.classList.contains('light-mode')) {
+                document.documentElement.classList.remove('dark');
+              } else {
+                document.documentElement.classList.add('dark');
+              }
+            }, 100);
+          });
+        }
+        // Also watch the footer theme toggle
+        var footerToggle = document.getElementById('footer-theme-toggle');
+        if (footerToggle) {
+          footerToggle.addEventListener('click', function() {
+            setTimeout(function() {
+              if (document.body.classList.contains('light-mode')) {
+                document.documentElement.classList.remove('dark');
+              } else {
+                document.documentElement.classList.add('dark');
+              }
+            }, 100);
+          });
+        }
+        // Init hero
+        if (window.BacaHero) {
+          BacaHero.init({ container: '#hero-canvas' });
+        }
+      })();
     </script>
 </body>
 

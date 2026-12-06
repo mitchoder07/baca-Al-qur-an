@@ -31,6 +31,51 @@ body {
   overflow: auto;
 }
 
+/* ============================================================
+   GLOBAL SCROLLBAR STYLING
+   Removes the ugly default scrollbar (white track, gray slider,
+   and the up/down arrow buttons on Windows/Edge) across the
+   whole site. Draws a thin, rounded, translucent thumb that
+   matches the dark UI and only darkens on hover.
+   ============================================================ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 50px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+/* Kill the up/down/left/right arrow buttons on every scrollbar */
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:start,
+*::-webkit-scrollbar-button:end,
+*::-webkit-scrollbar-button:horizontal,
+*::-webkit-scrollbar-button:vertical {
+  display: none;
+  width: 0;
+  height: 0;
+}
+body.light-mode {
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+body.light-mode *::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+}
+body.light-mode *::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
 .bg-glow {
   position: fixed;
   border-radius: 50%;
@@ -4954,4 +4999,688 @@ body.light-mode .reader-ayah-input {
 }
 body.light-mode .reader-ayah-input::placeholder {
   color: #94a3b8;
+}
+
+/* =========================================================================
+   v42: LEADERBOARD + AUTH STYLES (appended - does NOT modify any existing styles)
+   ========================================================================= */
+
+.leaderboard-section {
+  padding: 4rem 8%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.leaderboard-card {
+  background: var(--dark-light);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  color: var(--white);
+}
+
+body.light-mode .leaderboard-header h2 { color: var(--white); }
+
+.leaderboard-header h2 i { color: var(--primary); margin-right: 0.3rem; }
+
+.leaderboard-header p {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.leaderboard-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.leaderboard-tab {
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.leaderboard-tab.active {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+
+.leaderboard-user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.leaderboard-user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+body.light-mode .leaderboard-user-name { color: var(--white); }
+
+.leaderboard-user-name i { color: var(--primary); margin-right: 0.3rem; }
+
+.leaderboard-signout-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.leaderboard-signout-btn:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 400px;
+  overflow-y: auto;
+  /* Firefox: thin, translucent scrollbar that matches the dark theme */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
+  /* Smooth scrolling when tapping tabs */
+  scroll-behavior: smooth;
+  /* Leave a little breathing room on the right so content
+     doesn't sit under the scrollbar gutter */
+  padding-right: 0.25rem;
+}
+
+/* Webkit (Chrome / Safari / Edge): hide the default clunky scrollbar
+   with the gray track + arrow buttons, and draw a thin rounded
+   thumb that only appears on hover. Matches the dark UI. */
+.leaderboard-list::-webkit-scrollbar {
+  width: 6px;
+}
+.leaderboard-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.leaderboard-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+}
+.leaderboard-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+/* Kill the ugly up/down arrow buttons entirely */
+.leaderboard-list::-webkit-scrollbar-button,
+.leaderboard-list::-webkit-scrollbar-button:start,
+.leaderboard-list::-webkit-scrollbar-button:end {
+  display: none;
+  height: 0;
+  width: 0;
+}
+body.light-mode .leaderboard-list {
+  scrollbar-color: rgba(16, 185, 129, 0.4) transparent;
+}
+body.light-mode .leaderboard-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+body.light-mode .leaderboard-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 50px 70px 60px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+
+body.light-mode .leaderboard-row { background: rgba(0, 0, 0, 0.02); }
+
+.leaderboard-row:hover { background: rgba(16, 185, 129, 0.06); }
+
+.leaderboard-row.current-user {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.leaderboard-row.rank-1 { background: rgba(251, 191, 36, 0.08); }
+.leaderboard-row.rank-2 { background: rgba(150, 150, 150, 0.06); }
+.leaderboard-row.rank-3 { background: rgba(180, 100, 50, 0.06); }
+
+.leaderboard-rank {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+}
+
+.rank-1 .leaderboard-rank { color: #fbbf24; font-size: 1.1rem; }
+.rank-2 .leaderboard-rank { color: var(--text); font-size: 1rem; }
+.rank-3 .leaderboard-rank { color: #f97316; font-size: 1rem; }
+
+.leaderboard-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.light-mode .leaderboard-name { color: var(--white); }
+
+.leaderboard-bot-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(150, 150, 150, 0.2);
+  color: var(--text);
+  margin-left: 0.3rem;
+}
+
+.leaderboard-you-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--primary);
+  margin-left: 0.3rem;
+}
+
+.leaderboard-pages {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}
+
+.leaderboard-time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-align: right;
+}
+
+.leaderboard-streak {
+  font-size: 0.72rem;
+  color: #f97316;
+  text-align: right;
+}
+
+.leaderboard-loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text);
+}
+
+.leaderboard-loading i { font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem; }
+
+.leaderboard-auth-prompt {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.leaderboard-auth-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.leaderboard-auth-prompt h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+body.light-mode .leaderboard-auth-prompt h3 { color: var(--white); }
+
+.leaderboard-auth-prompt p {
+  color: var(--text);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.leaderboard-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: var(--dark-light);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 0 0.3rem;
+}
+
+body.light-mode .leaderboard-auth-btn { color: var(--white); }
+
+.leaderboard-auth-btn.primary {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+
+.leaderboard-auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.baca-auth-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.baca-auth-modal {
+  background: var(--dark-light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+body.light-mode .baca-auth-modal {
+  background: white;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.baca-auth-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+body.light-mode .baca-auth-close { background: rgba(0, 0, 0, 0.04); }
+
+.baca-auth-header { text-align: center; margin-bottom: 1.5rem; }
+.baca-auth-logo { border-radius: 10px; margin-bottom: 0.75rem; }
+
+.baca-auth-header h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+body.light-mode .baca-auth-header h2 { color: var(--white); }
+
+.baca-auth-header p {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.baca-auth-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.baca-auth-field { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.baca-auth-field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.baca-auth-field input {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  font-size: 0.88rem;
+  font-family: "Poppins", sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+body.light-mode .baca-auth-field input {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: var(--white);
+}
+
+.baca-auth-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.baca-auth-error {
+  display: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  font-size: 0.78rem;
+}
+
+.baca-auth-submit {
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+
+.baca-auth-submit:hover { filter: brightness(1.1); }
+.baca-auth-submit:disabled { opacity: 0.6; cursor: wait; }
+
+.baca-auth-switch {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.baca-auth-switch:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .leaderboard-section { padding: 3rem 1.25rem; }
+  .leaderboard-card { padding: 1.25rem; }
+  .leaderboard-row {
+    grid-template-columns: 40px 1fr 40px 55px 50px;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+
+
+/* ============================================================
+   v42 ONBOARDING + CTA UPGRADES
+   - .leaderboard-welcome : signed-in greeting bar (replaces user-info)
+   - .leaderboard-cta     : Start Reading / Continue Reading button
+   - .baca-auth-benefits  : value-prop bullets on signup modal
+   - .baca-auth-password-wrap + toggle : show/hide password
+   ============================================================ */
+
+/* Welcome bar -------------------------------------------------- */
+.leaderboard-welcome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 14px;
+  margin-bottom: 0.85rem;
+}
+
+.leaderboard-welcome-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.leaderboard-welcome-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.leaderboard-welcome-text strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-welcome-text small {
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+body.light-mode .leaderboard-welcome-text strong { color: var(--white); }
+
+/* Keep the old .leaderboard-user-info rule working in case anything
+   else still references it, but the welcome bar is now preferred. */
+
+/* Start/Continue Reading CTA ----------------------------------- */
+.leaderboard-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+  cursor: pointer;
+}
+
+.leaderboard-cta > i:first-child {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.leaderboard-cta span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.leaderboard-cta strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: white;
+}
+
+.leaderboard-cta small {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.leaderboard-cta-arrow {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.leaderboard-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.4);
+  filter: brightness(1.05);
+}
+
+.leaderboard-cta:hover .leaderboard-cta-arrow {
+  transform: translateX(4px);
+}
+
+.leaderboard-cta:active { transform: translateY(0); }
+
+/* Auth modal benefits list ------------------------------------- */
+.baca-auth-benefits {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.baca-auth-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.baca-auth-benefits li i {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  margin-top: 1px;
+}
+
+body.light-mode .baca-auth-benefits {
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Password field with show/hide toggle ------------------------- */
+.baca-auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.baca-auth-password-wrap input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+
+.baca-auth-password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: color 0.15s, background 0.15s;
+}
+
+.baca-auth-password-toggle:hover {
+  color: var(--primary);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* Make the modal a bit taller to fit benefits + new spacing */
+.baca-auth-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Mobile tweaks for the new components */
+@media (max-width: 640px) {
+  .leaderboard-welcome { padding: 0.6rem 0.75rem; gap: 0.5rem; }
+  .leaderboard-welcome-avatar { width: 34px; height: 34px; font-size: 0.85rem; }
+  .leaderboard-welcome-text strong { font-size: 0.82rem; }
+  .leaderboard-welcome-text small { font-size: 0.68rem; }
+  .leaderboard-cta { padding: 0.7rem 0.85rem; gap: 0.65rem; }
+  .leaderboard-cta > i:first-child { width: 32px; height: 32px; font-size: 0.85rem; }
+  .leaderboard-cta strong { font-size: 0.82rem; }
+  .leaderboard-cta small { font-size: 0.66rem; }
+  .baca-auth-benefits { padding: 0.65rem 0.75rem; }
+  .baca-auth-benefits li { font-size: 0.72rem; }
 }

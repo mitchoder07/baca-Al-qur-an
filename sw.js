@@ -1,7 +1,7 @@
 /* sw.js - Baca Qur'an Service Worker
  * Caching: HTML=network-first, assets=cache-first, API=network-only, CDN=stale-while-revalidate
  */
-const CACHE_VERSION = 'baca-v29';
+const CACHE_VERSION = 'baca-v42';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
@@ -13,8 +13,10 @@ const PRECACHE_URLS = [
   '/js/chat-widget.js', '/js/floating-player-bar.js', '/js/pwa-register.js', '/js/scroll-top.js',
   '/js/jumuah.js', '/js/onboarding-tour.js', '/js/onboarding-tour-steps-home.js',
   '/js/onboarding-tour-steps-mushaf.js', '/js/onboarding-tour-steps-mobile.js',
+  '/js/onboarding-tour-whats-new.js',
   '/js/share-image.js', '/js/logo-info-trigger.js', '/js/blog.js',
   '/js/ayah-downloader.js', '/js/video-share.js',
+  '/js/baca-auth.js', '/js/baca-leaderboard.js',
   '/js/baca-hero-three.js',
   '/manifest.json',
   '/images/baca-logo.webp', '/images/baca-logo.png', '/images/baca-logo-small.png',

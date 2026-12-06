@@ -798,6 +798,241 @@
                 'The lessons of Bilal\'s story are many. The first is the dignity that Islam gives to the marginalised. Bilal was a slave, a black man, a foreigner. In the society of his time, he was at the bottom. Islam elevated him to one of the highest ranks. The second is the power of "Ahad." One word, repeated under torture, was stronger than the entire apparatus of the tyrant. The third is the importance of beautiful recitation. The Prophet (PBUH) chose Bilal for the adhan because of his voice. The voice that calls people to Allah should be beautiful, because beauty calls to beauty. The fourth is the lesson of patience in suffering. Bilal did not break under torture. He held on. The fifth is the lesson of devotion. After the Prophet\'s death, Bilal could not stay in Madinah - the absence was too painful. He spent the rest of his life in the path of Allah, longing for the day he would see the Prophet again.',
                 'May Allah be pleased with Bilal, the first muezzin of Islam, the one whose voice reached the heavens, the slave who became one of the most beloved companions of the Messenger of Allah.'
             ]
+        },
+
+        // === OCTOBER 2026 (5 posts) ===
+        {
+            category: 'hadith',
+            categoryLabel: 'Hadith',
+            title: 'The Reward of Congregation',
+            excerpt: 'The Prophet (PBUH) said: "Prayer in congregation is twenty-seven times better than prayer alone." A single number that changed how Muslims think about community worship forever.',
+            date: '2026-10-05',
+            icon: 'fa-users',
+            body: [
+                'The Prophet Muhammad (peace and blessings be upon him) said: "Prayer in congregation is twenty-seven times better than prayer offered alone." (Sahih al-Bukhari and Muslim). This single hadith has shaped the Islamic understanding of community worship for over fourteen centuries. The number twenty-seven is not arbitrary. It represents a multiplier so significant that it transforms the calculation of reward from linear to exponential.',
+                'The companions of the Prophet understood this immediately. They would walk long distances in darkness to reach the masjid, knowing that each step was rewarded. Uthman ibn Affan, the third caliph, was known for never missing a congregational prayer, even in his final years. When asked why he risked his health to attend, he simply quoted this hadith.',
+                'The wisdom behind the multiplier is profound. Congregational prayer builds community, creates bonds of brotherhood, establishes discipline, and makes the worship visible. When Muslims pray together, they demonstrate to the world that their faith is not a private matter but a public commitment. The rows (saf) of the congregation are a physical manifestation of unity, equality, and submission.',
+                'The Prophet (PBUH) also said: "Whoever goes to the masjid in the morning and evening, Allah prepares for him a place in Paradise." (Bukhari and Muslim). The phrase "morning and evening" refers to the daily habit of attending congregational prayers. It is not about occasional attendance but about building a rhythm of worship that structures the entire day around the masjid.',
+                'Practical steps: make a commitment to attend at least one congregational prayer per day at the masjid. If you cannot attend all five, choose the one that fits your schedule best. Fajr and Maghrib are often the easiest for working people. The key is consistency, not perfection. The reward of twenty-seven times applies to every single congregational prayer, so even one per day is a significant increase in your reward.'
+            ]
+        },
+        {
+            category: 'reflection',
+            categoryLabel: 'Reflection',
+            title: 'The Month of Muharram',
+            excerpt: 'The first month of the Islamic calendar. A sacred month. A time for new beginnings, reflection, and the day of Ashura.',
+            date: '2026-10-12',
+            icon: 'fa-calendar',
+            body: [
+                'Muharram is the first month of the Islamic Hijri calendar. It is one of the four sacred months mentioned in the Quran: "Indeed, the number of months with Allah is twelve months in the register of Allah from the day He created the heavens and the earth; of these, four are sacred." (9:36). The sacred months are Muharram, Rajab, Dhul-Qadah, and Dhul-Hijjah.',
+                'The word Muharram itself means "forbidden" or "sacred." During this month, fighting was traditionally prohibited in pre-Islamic Arabia, and Islam continued this practice. The sanctity of the month is not just about the absence of war but about the presence of heightened spiritual awareness. Good deeds are multiplied, and bad deeds are more heavily weighed.',
+                'The tenth day of Muharram, known as Ashura, is one of the most significant days in the Islamic calendar. The Prophet (PBUH) said: "Fasting the day of Ashura, I hope, will expiate the sins of the previous year." (Muslim). This is a day of fasting, reflection, and gratitude.',
+                'The historical significance of Ashura is layered. On this day, Allah saved Musa (Moses) and the Children of Israel from Pharaoh. The Prophet (PBUH) said: "I am closer to Musa than anyone else on this day." When the Prophet arrived in Madinah, he found the Jews fasting on Ashura in remembrance of Musa. He affirmed this practice and encouraged Muslims to fast as well, preferably on the 9th and 10th (or 10th and 11th) to distinguish the Muslim practice.',
+                'Muharram is also a time for new beginnings. As the first month of the Islamic year, it is an opportunity to set spiritual goals, renew commitments, and start fresh. Unlike the Gregorian new year, which is often marked by parties and resolutions that fade by February, the Islamic new year is marked by fasting, reflection, and increased worship. The quietness of the beginning reflects the quietness of the Hijrah itself, a migration undertaken not with fanfare but with trust in Allah.'
+            ]
+        },
+        {
+            category: 'sabab-nuzul',
+            categoryLabel: 'Sabab Nuzul',
+            title: 'The Revelation of Surah Al-Mulk',
+            excerpt: 'The surah that intercedes for its reciter. The Prophet (PBUH) said it protects from the punishment of the grave. A surah of thirty verses that defends its companion.',
+            date: '2026-10-18',
+            icon: 'fa-shield-heart',
+            body: [
+                'Surah Al-Mulk, the 67th surah, is also known as Tabarak. It consists of thirty verses and is one of the most recited surahs in the daily practice of Muslims. The Prophet (PBUH) said: "A surah of the Quran containing thirty verses will intercede for its reciter until he is forgiven: Blessed is He in whose hand is the dominion (Surah Al-Mulk)." (Abu Dawud and Tirmidhi).',
+                'The Prophet (PBUH) also said: "Surah Al-Mulk is a protector and a rescuer from the punishment of the grave." (Tirmidhi). This hadith highlights the grave-specific protection of the surah. According to several narrations, the punishment of the grave is a real trial that every soul passes through, and Surah Al-Mulk serves as a defender for those who recite it regularly.',
+                'The companions of the Prophet made it a habit to recite Surah Al-Mulk every night before sleeping. Abdullah ibn Masud reported that the Prophet said: "Whoever recites Surah Al-Mulk every night, Allah will protect him from the punishment of the grave." When Abdullah heard this, he made sure never to sleep without reciting it.',
+                'The surah itself is a powerful meditation on the power of Allah, the perfection of creation, and the certainty of accountability. It opens: "Blessed is He in whose hand is the dominion, and He is over all things competent." The surah then invites the reader to reflect on the perfection of creation: "He who created death and life to test you, which of you is best in deed." The phrase "best in deed" is key. It is not about quantity of worship but about quality, sincerity, and excellence.',
+                'Practical step: make Surah Al-Mulk part of your nightly routine. It takes about five minutes to recite. Read the Arabic, then read the translation. Reflect on at least one verse each night. The protection promised by the Prophet (PBUH) is real, but it comes to those who make the surah their consistent companion, not those who recite it occasionally.'
+            ]
+        },
+        {
+            category: 'fasting',
+            categoryLabel: 'Fasting',
+            title: 'Fasting the Day of Ashura',
+            excerpt: 'The 10th of Muharram. The Prophet (PBUH) said fasting it expiates the sins of the previous year. A single day of fasting with an enormous reward.',
+            date: '2026-10-25',
+            icon: 'fa-moon',
+            body: [
+                'The Prophet (PBUH) was asked about fasting on the day of Ashura (the 10th of Muharram). He said: "It expiates the sins of the previous year." (Sahih Muslim). This is one of the most generous rewards in the entire religion for a single day of fasting. One day of voluntary fasting, and an entire year of minor sins is wiped clean.',
+                'The word Ashura comes from Ashara, meaning ten. It refers to the 10th day of Muharram. When the Prophet (PBUH) migrated to Madinah, he found the Jews fasting on this day. He asked them why, and they said: "This is the day on which Allah saved Musa and the Children of Israel from Pharaoh. So Musa fasted it in gratitude." The Prophet said: "I have more right to Musa than you." So he fasted it and commanded others to fast. (Bukhari).',
+                'The Prophet (PBUH) later said: "If I live until next year, I will fast the 9th as well." (Muslim). This was to distinguish the Muslim practice from the Jewish practice. The recommendation, therefore, is to fast on the 9th and 10th of Muharram, or the 10th and 11th, or at minimum just the 10th. The key is the 10th, and adding a day before or after is preferred.',
+                'Fasting Ashura is a voluntary fast (nafl), not obligatory. But the reward is so great that the companions would not miss it. Ibn Abbas said: "I never saw the Prophet so keen to fast any day and give it priority over others as this day, the day of Ashura, and this month, Ramadan." (Bukhari).',
+                'The wisdom of fasting Ashura is connected to gratitude. Musa fasted in gratitude for being saved. The Prophet (PBUH) fasted in gratitude and in affirmation of the prophetic lineage. When we fast, we join a chain of gratitude that stretches back through the prophets. We are not just abstaining from food. We are saying: thank You, Allah, for saving Musa. Thank You for sending Muhammad. Thank You for Islam.'
+            ]
+        },
+        {
+            category: 'features',
+            categoryLabel: 'Feature',
+            title: 'Reading Streaks and Daily Goals',
+            excerpt: 'How Baca tracks your reading streak, daily page goals, and achievements. All stored locally on your device. No server, no account, no tracking.',
+            date: '2026-10-28',
+            icon: 'fa-fire',
+            body: [
+                'Baca includes a gamification system designed to help you build a daily Quran reading habit. The system tracks three things: your reading streak (consecutive days you have read), your daily page goal (default 5 pages), and your achievements (12 badges you unlock as you progress). All of this data is stored in your browser localStorage, not on a server.',
+                'The streak counter works simply: if you read at least one page of the Mushaf today, your streak continues. If you miss a day, the streak resets to zero. The Prophet (PBUH) said: "The most beloved deeds to Allah are those done consistently, even if they are small." (Bukhari). The streak system is designed to encourage exactly this kind of consistency.',
+                'The daily goal tracker shows your progress toward reading 5 pages today. As you read pages in the Mushaf, the progress bar fills. When you complete 5 pages, the goal is marked as complete and you earn XP. On Fridays, all XP rewards are doubled.',
+                'The achievements system includes 12 badges: First Steps (first page), Surah Complete (complete a surah), On Fire (3-day streak), Week Warrior (7-day streak), Monthly Master (30-day streak), Half Century (50 pages), Century Club (100 pages), Juz Explorer (first juz), Dedicated Reader (10 surahs), Hour Power (1 hour total reading), Challenge Chaser (5 daily challenges), and Verse Voyager (100 verses).',
+                'The daily challenge system rotates through five challenge types: read 3 pages, read 5 pages, complete a surah, read for 10 minutes, or read 10 verses. Each challenge has a specific XP reward. The challenges reset every day, giving you a fresh goal each morning. The combination of streaks, goals, challenges, and achievements creates a multi-layered motivation system that makes daily Quran reading feel rewarding and engaging.'
+            ]
+        },
+
+        // === NOVEMBER 2026 (7 posts) ===
+        {
+            category: 'dua',
+            categoryLabel: 'Dua',
+            title: 'Dua for Gratitude',
+            excerpt: 'Rabbi zidni ilma is for knowledge, but what about gratitude? The Quran teaches us to say Alhamdulillah in every state. A reflection on the dua of thankfulness.',
+            date: '2026-11-03',
+            icon: 'fa-heart',
+            body: [
+                'The most fundamental dua in Islam is not a request for anything. It is a statement of gratitude: Alhamdulillahi Rabbil Alamin. "All praise is for Allah, Lord of the worlds." This phrase opens the Quran (in Surah Al-Fatihah) and opens every act of worship. It is the first thing a Muslim says in prayer, and it should be the first thing a Muslim says upon waking.',
+                'The Prophet (PBUH) said: "Gratitude for the blessing is itself a blessing." (Bayhaqi). This means that when you say Alhamdulillah for a blessing, Allah gives you another blessing: the ability to be grateful. And when you are grateful for that, He gives you more. It is a spiral of increase, not decrease. The Quran confirms this: "If you are grateful, I will surely increase you." (14:7).',
+                'The dua of gratitude is simple. When you receive a blessing, say: Alhamdulillah alladhi bi-nimatihi tatimmus-salihat. "Praise be to Allah, by whose bounty good deeds are completed." (Abu Dawud). When you see something beautiful, say: Allahumma lakal-hamd, anta noorus-samawati wal-ard. "O Allah, to You is all praise. You are the light of the heavens and the earth." (Bukhari).',
+                'The Prophet (PBUH) himself was the most grateful person. Aisha reported: "The family of Muhammad did not eat their fill of wheat bread for three consecutive nights from the time he arrived in Madinah until he died." (Bukhari). Despite this poverty, he would stand in prayer at night until his feet swelled. When Aisha asked him why, he said: "Shall I not be a grateful servant?" (Bukhari).',
+                'Gratitude is not just a feeling. It is a practice. The Prophet (PBUH) practiced it with his tongue (saying Alhamdulillah), with his heart (recognizing the blessing comes from Allah), and with his limbs (using the blessing in ways that please Allah). When you eat, say Bismillah and Alhamdulillah. When you wake, say the morning dua. When you receive good news, prostrate in gratitude. When you receive bad news, say Inna lillahi wa inna ilayhi rajiun. Every state is an opportunity for gratitude.'
+            ]
+        },
+        {
+            category: 'hadith',
+            categoryLabel: 'Hadith',
+            title: 'The Believer and Hardship',
+            excerpt: 'The Prophet (PBUH) said: "Wondrous is the affair of the believer, for there is good for him in every matter." A hadith that reframes how Muslims understand difficulty.',
+            date: '2026-11-07',
+            icon: 'fa-person-walking',
+            body: [
+                'The Prophet (PBUH) said: "Wondrous is the affair of the believer, for there is good for him in every matter. If he is happy, he thanks Allah, and that is good for him. If he is harmed, he is patient, and that is good for him." (Sahih Muslim). This hadith is one of the most revolutionary statements about the human condition in the entire Islamic tradition.',
+                'The word "wondrous" (ajab) conveys wonder, amazement, and beauty. The Prophet (PBUH) is expressing amazement at the believer\'s situation. No matter what happens, the believer wins. This is not a naive optimism. It is a structural advantage built into the believer\'s relationship with Allah.',
+                'When the believer receives a blessing, the response is gratitude (shukr). Gratitude is not just saying Alhamdulillah. It is using the blessing in a way that pleases the Giver. If you receive wealth, you give charity. If you receive knowledge, you teach. If you receive health, you worship. Gratitude transforms the blessing from a test into a bridge to Allah.',
+                'When the believer receives a hardship, the response is patience (sabr). Patience is not passive endurance. It is active, beautiful restraint. The Prophet (PBUH) said: "Patience is at the first stroke." (Bukhari). This means the real patience is in the moment of impact, not in the retrospective acceptance. When the news hits, when the loss occurs, when the diagnosis comes, that first moment is where patience is forged.',
+                'The practical implication is that the believer never loses. Every situation, whether blessing or hardship, is a pathway to Allah. The believer does not need to wait for "good times" to worship. The good times are already here, disguised as tests or gifts. The challenge is not to change circumstances but to change the response to them. Gratitude in blessing, patience in hardship, and either way, you win.'
+            ]
+        },
+        {
+            category: 'reflection',
+            categoryLabel: 'Reflection',
+            title: 'Preparing for Ramadan Early',
+            excerpt: 'Ramadan is months away, but the companions prepared for it year-round. A reflection on how to build Ramadan-ready habits before the month arrives.',
+            date: '2026-11-12',
+            icon: 'fa-calendar-day',
+            body: [
+                'Ramadan is the most blessed month of the Islamic calendar, but many Muslims arrive at it unprepared. The companions of the Prophet (PBUH) used to pray six months in advance for Ramadan to arrive, and six months afterwards that Allah would accept their worship. Their relationship with Ramadan was not a thirty-day sprint but a year-round marathon.',
+                'The preparation for Ramadan is not about buying dates and decorating the house. It is about building the habits that will sustain you through the month: regular Quran reading, consistent salah, dhikr throughout the day, and control over the tongue. If you do not have these habits before Ramadan, you will struggle to maintain them during it.',
+                'Start with the Quran. If you are not reading Quran daily now, start with one page per day. Not a juz, not a surah, just one page. Do this consistently for thirty days, and by the time Ramadan arrives, the daily reading habit will be established. Then in Ramadan, increase to two pages, then three. The goal is not to read the entire Quran in Ramadan if you have never read it regularly before. The goal is to build a sustainable habit.',
+                'Next, work on your salah. If you are missing prayers, start by establishing the most difficult one (usually Fajr). Once Fajr is consistent, add the next most difficult. The Prophet (PBUH) said: "The most difficult prayer for the hypocrites is the Isha prayer and the Fajr prayer." (Bukhari). If you can consistently pray Fajr on time, the rest will follow.',
+                'Finally, work on your tongue. Ramadan is not just about abstaining from food and drink. The Prophet (PBUH) said: "Whoever does not give up false speech and evil actions, Allah is not in need of his leaving his food and drink." (Bukhari). Start practicing this now. If you backbite, stop. If you lie, stop. If you argue, stop. Build the habit of silence and truthfulness now, so that when Ramadan comes, your fasting is not just physical but spiritual.'
+            ]
+        },
+        {
+            category: 'stories',
+            categoryLabel: 'Story',
+            title: 'The Story of Dhul-Qarnayn',
+            excerpt: 'A righteous king who travelled to the ends of the earth. He built a wall to protect the weak from Gog and Magog. A story of power used for justice, mentioned in Surah Al-Kahf.',
+            date: '2026-11-15',
+            icon: 'fa-mountain',
+            body: [
+                'Dhul-Qarnayn is a figure mentioned in Surah Al-Kahf (18:83-101). His name means "the one with two horns" or "the one of the two epochs," and he is described as a powerful, righteous king who travelled to the east and the west. The Quran does not identify him with certainty, but he is widely understood to be a just ruler who used his power to benefit humanity.',
+                'The Quran describes three journeys of Dhul-Qarnayn. First, he travelled to the westernmost point, where the sun appeared to set in a muddy spring. There he found a people, and Allah gave him the choice to punish or reward them. He chose justice: he punished the wrongdoers and rewarded the righteous. This shows that power, when guided by Allah, produces balanced governance.',
+                'Second, he travelled to the easternmost point, where the sun rose over a people who had no shelter from its heat. He left them as they were, recognizing that not every situation requires intervention. Sometimes the best leadership is knowing when to act and when to leave alone. The Quran praises him not for changing everything but for knowing when to change and when to accept.',
+                'Third, he travelled to a place between two mountains, where he found a people who could barely understand his speech. They said: "O Dhul-Qarnayn, Gog and Magog are causing corruption in the land. Shall we pay you a tribute so that you build a barrier between us and them?" (18:94). This is where the famous story of the wall begins.',
+                'Dhul-Qarnayn did not just take their money and leave. He said: "That in which my Lord has established me is better, but I will help you with strength. Bring me blocks of iron." (18:95-96). He used his engineering knowledge and the labor of the people to build a massive barrier of iron and copper. The barrier was so effective that Gog and Magog could neither scale it nor tunnel through it.',
+                'The story ends with Dhul-Qarnayn attributing the success to Allah: "This is a mercy from my Lord. But when the promise of my Lord comes, He will level it to the ground." (18:98). This is the hallmark of the believer in power: gratitude, humility, and awareness that all success comes from Allah. The wall will not last forever. Only Allah\'s promise endures.',
+                'The lessons of Dhul-Qarnayn are many. Power should be used for justice, not oppression. Leadership requires knowing when to act and when to leave alone. Collaboration with the weak is better than doing everything for them. And all success, no matter how impressive, belongs to Allah.'
+            ]
+        },
+        {
+            category: 'dua',
+            categoryLabel: 'Dua',
+            title: 'Dua for Parents',
+            excerpt: 'Rabbi irhamhuma kama rabbayani saghira. "My Lord, have mercy on them as they raised me when I was small." A beautiful dua from the Quran for the people who raised you.',
+            date: '2026-11-20',
+            icon: 'fa-hands-praying',
+            body: [
+                'In Surah Al-Isra (17:24), Allah teaches us a specific dua for our parents: "My Lord, have mercy on them as they raised me when I was small." (Rabbi irhamhuma kama rabbayani saghira). This is one of the few duas in the Quran that Allah Himself prescribes, placing it immediately after the command to lower the wing of humility to parents.',
+                'The dua is profound in its simplicity. It does not ask for wealth, status, or long life for the parents. It asks for mercy (rahmah). And the justification is not their sacrifice, their sleepless nights, or their financial support. It is their raising of you when you were small. The word saghira (small) is key. It evokes helplessness, dependence, vulnerability. The parent cared for you when you could not care for yourself.',
+                'Allah pairs the command to be good to parents with the command to worship Him alone: "Your Lord has decreed that you worship none but Him, and be good to parents." (17:23). This pairing is not accidental. In the Islamic framework, gratitude to parents is second only to gratitude to Allah. The two are inseparable. A person who is ungrateful to their parents is likely ungrateful to Allah, and a person who is grateful to Allah will naturally be grateful to the parents He gave them.',
+                'The dua should be made daily. The Prophet (PBUH) said: "When a person dies, their deeds end except three: ongoing charity, beneficial knowledge, or a righteous child who prays for them." (Muslim). Your parents, if they have passed, are waiting for your duas. Your parents, if they are alive, are sustained by your duas. Every time you say Rabbi irhamhuma, you are fulfilling a Quranic command and building a bridge of mercy between yourself and the people who raised you.',
+                'If your relationship with your parents is complicated, this dua is still for you. The Quran does not say "if your parents were good to you." It says "be good to parents" unconditionally. The dua asks Allah to have mercy on them as they raised you. Whatever their faults, they raised you. Whatever their shortcomings, they brought you into the world. The mercy you ask for them is the mercy you will need yourself.'
+            ]
+        },
+        {
+            category: 'sabab-nuzul',
+            categoryLabel: 'Sabab Nuzul',
+            title: 'The Revelation of Surah Al-Fatihah',
+            excerpt: 'The Opening. The first surah. The mother of the Book. Seven verses recited in every unit of every prayer. A surah that is a conversation between Allah and His servant.',
+            date: '2026-11-25',
+            icon: 'fa-scroll',
+            body: [
+                'Surah Al-Fatihah is the most recited surah in the Quran. Every Muslim, in every rak\'ah of every prayer, recites it. A person who prays the five daily prayers recites Al-Fatihah at least 17 times per day, over 6,000 times per year, and tens of thousands of times in a lifetime. Yet its depth is inexhaustible.',
+                'The Prophet (PBUH) said: "No prayer is valid for the one who does not recite the Opening of the Book." (Bukhari and Muslim). This makes Al-Fatihah a pillar (rukn) of salah. Without it, the prayer is invalid. This is the only surah that holds this status. Every other recitation in prayer is optional in comparison.',
+                'The most beautiful description of Al-Fatihah comes from a hadith Qudsi. The Prophet (PBUH) said that Allah said: "I have divided the prayer between Myself and My servant into two halves, and My servant shall have what he asks for. When the servant says: Al-hamdu lillahi Rabbil-alamin, Allah says: My servant has praised Me. When he says: Ar-Rahmanir-Rahim, Allah says: My servant has extolled Me. When he says: Maliki yawmid-din, Allah says: My servant has glorified Me. When he says: Iyyaka nabudu wa iyyaka nastain, Allah says: This is between Me and My servant, and My servant shall have what he asks for. When he says: Ihdinas-siratal-mustaqim... Allah says: This is for My servant, and My servant shall have what he asks for." (Muslim).',
+                'This hadith reveals that Al-Fatihah is not just a recitation. It is a live conversation. Every verse is a statement from the servant, and Allah responds in real time. When you say Alhamdulillah, Allah says "My servant has praised Me." When you say Iyyaka nabudu, Allah says "This is between Me and My servant." The prayer is not a monologue. It is a dialogue.',
+                'The structure of Al-Fatihah follows a clear logic. The first three verses praise Allah (His lordship, His mercy, His sovereignty). The fourth verse is the pivot: "You alone we worship, and You alone we ask for help." The last three verses are the requests: guidance, the path of the righteous, and protection from the paths of deviation. The transition from praise to request mirrors the etiquette of dua: acknowledge the One you are asking before you ask.',
+                'Practical reflection: the next time you pray, slow down on Al-Fatihah. Pause after each verse. Imagine Allah responding. When you say Alhamdulillah, hear Him say "My servant has praised Me." When you say Ihdinas-siratal-mustaqim, feel the weight of the request: you are asking the Lord of the worlds to guide you. This is not a formality. This is the most important conversation of your day.'
+            ]
+        },
+        {
+            category: 'reflection',
+            categoryLabel: 'Reflection',
+            title: 'The Power of Istighfar',
+            excerpt: 'The Prophet (PBUH) sought forgiveness a hundred times a day. The Quran promises that istighfar brings rain, wealth, and children. A reflection on the most underrated act of worship.',
+            date: '2026-11-28',
+            icon: 'fa-hand-holding-heart',
+            body: [
+                'Istighfar (seeking forgiveness) is the most accessible and most underrated act of worship in Islam. It requires no wudu, no specific time, no facing the Qibla, no congregation. It can be done walking, sitting, lying down, driving, cooking. It is a single phrase: Astaghfirullah. "I seek the forgiveness of Allah." Yet its effects are so powerful that the Quran attributes tangible worldly blessings to it.',
+                'Allah says in Surah Nuh (71:10-12): "Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver. He will send rain from the sky in showers, and give you increase in wealth and children, and provide for you gardens and provide for you rivers." This is one of the most explicit cause-and-effect verses in the Quran. Istighfar leads to rain, wealth, children, gardens, and rivers. The chain is direct: ask forgiveness, receive blessing.',
+                'The Prophet (PBUH) said: "Whoever holds firmly to istighfar, Allah will make for him a way out of every difficulty, relieve him of every worry, and provide for him from where he does not expect." (Abu Dawud). This hadith adds three more benefits: relief from difficulties, relief from worries, and unexpected provision. The person who makes istighfar a habit does not need to chase provision. Provision chases them.',
+                'The Prophet (PBUH) himself, the best of creation, the one whose sins were forgiven, used to seek forgiveness a hundred times in a single sitting. Ibn Umar reported: "We counted the Messenger of Allah saying in one gathering: Rabbi-ghfir li wa tub alayya innaka antat-Tawwabur-Rahim, one hundred times." (Abu Dawud, Tirmidhi). If the Prophet needed istighfar, how much more do we?',
+                'The wisdom of istighfar is that it keeps the heart soft. Sins harden the heart. Each sin adds a layer. Istighfar scrapes the layer away. The Prophet (PBUH) said: "Indeed, when the believer commits a sin, a black spot appears on his heart. If he repents and seeks forgiveness, his heart is polished." (Tirmidhi). The heart is like a mirror. Sins fog it. Istighfar wipes it clean.',
+                'Practical challenge: say Astaghfirullah one hundred times today. You can do it in about three minutes. Say it while walking, while driving, while waiting in line. Do not just say it with your tongue. Mean it. Feel the weight of the word. You are asking the Creator of the universe to forgive you. And He, in His infinite mercy, has promised to do so. Every single time.'
+            ]
+        },
+
+        // === DECEMBER 2026 (3 posts) ===
+        {
+            category: 'hadith',
+            categoryLabel: 'Hadith',
+            title: 'The Virtues of Dhul-Hijjah',
+            excerpt: 'The first ten days of Dhul-Hijjah are the best days of the year. The Prophet (PBUH) said good deeds in these days are more beloved to Allah than jihad.',
+            date: '2026-12-01',
+            icon: 'fa-mountain-sun',
+            body: [
+                'The Prophet (PBUH) said: "There are no days on which righteous deeds are more beloved to Allah than these ten days." Someone asked: "Not even jihad for the sake of Allah?" He said: "Not even jihad for the sake of Allah, except a man who goes out with his life and his wealth and does not return with either." (Bukhari). The "ten days" referred to are the first ten days of Dhul-Hijjah, the twelfth month of the Islamic calendar.',
+                'These ten days include the Day of Arafah (the 9th), which is the greatest day of the year. The Prophet (PBUH) said: "There is no day on which Allah frees more people from the Fire than the Day of Arafah." (Muslim). For those not performing Hajj, fasting on the Day of Arafah expiates the sins of the previous year and the coming year. (Muslim).',
+                'The first ten days of Dhul-Hijjah are so sacred that Allah swears by them in the Quran: "By the dawn, and by the ten nights." (89:1-2). The majority of mufassirun agree that the "ten nights" refer to the first ten nights of Dhul-Hijjah. When Allah swears by something, it is to elevate its status and draw attention to its significance.',
+                'During these ten days, increase four things: dhikr (remembrance), takbir (saying Allahu Akbar), fasting, and Quran reading. The Prophet (PBUH) said: "So say the tahleel (La ilaha illallah), takbir (Allahu Akbar), and tahmeed (Alhamdulillah) frequently during these days." (Ahmad). The takbir of Dhul-Hijjah should be said after every obligatory prayer from the 9th to the 13th.',
+                'If you cannot perform Hajj, do not feel left out. The Prophet (PBUH) said that fasting on the Day of Arafah is a compensation for the sins of two years. And the good deeds you do in these ten days, whether prayer, charity, Quran, or dhikr, are more beloved to Allah than the same deeds done at any other time of the year. Use these ten days. They come once a year. They are a gift.'
+            ]
+        },
+        {
+            category: 'fasting',
+            categoryLabel: 'Fasting',
+            title: 'Fasting the Day of Arafah',
+            excerpt: 'The 9th of Dhul-Hijjah. For non-pilgrims, fasting this day expiates the sins of the past year and the coming year. The most rewarding voluntary fast of the year.',
+            date: '2026-12-03',
+            icon: 'fa-sun',
+            body: [
+                'The Prophet (PBUH) was asked about fasting on the Day of Arafah (the 9th of Dhul-Hijjah). He said: "It expiates the sins of the previous year and the coming year." (Sahih Muslim). This is an extraordinary reward. One day of fasting, and two years of sins are wiped clean: the year that is ending and the year that is beginning.',
+                'However, the Prophet (PBUH) also said: "The Day of Arafah, fasting it, I hope Allah will expiate the year before it and the year after it." The phrase "I hope" shows the humility of the Prophet. He did not guarantee it absolutely, because forgiveness depends on Allah\'s acceptance. But the hope itself, coming from the Prophet, is as close to a guarantee as a believer can get.',
+                'For those performing Hajj, fasting on the Day of Arafah is not recommended. The Prophet (PBUH) did not fast on the Day of Arafah when he was performing Hajj. The pilgrim should focus on the dua and the worship of the day, and fasting would weaken them. But for non-pilgrims, fasting is highly recommended.',
+                'The Day of Arafah is the day when the pilgrims stand on the plain of Arafah, the most essential rite of Hajj. The Prophet (PBUH) said: "Hajj is Arafah." (Tirmidhi). For those not at Arafah, the connection is maintained through fasting and dua. The Prophet (PBUH) said: "The best dua is the dua on the Day of Arafah." (Tirmidhi). So even if you are not fasting, make extra dua on this day.',
+                'The practical approach: fast on the 9th of Dhul-Hijjah if you are able. If you cannot fast the whole day, try to fast at least part of it. And whether you fast or not, make abundant dua. This is the day when Allah is closest to His servants, when He boasts about the people of Arafah to the angels, and when He frees more people from the Fire than on any other day of the year. Do not let this day pass without worship.'
+            ]
+        },
+        {
+            category: 'reflection',
+            categoryLabel: 'Reflection',
+            title: 'Saying Goodbye to the Year',
+            excerpt: 'As the Islamic year comes to an end with Dhul-Hijjah, a reflection on what we did, what we missed, and how to start the new year better.',
+            date: '2026-12-05',
+            icon: 'fa-hourglass',
+            body: [
+                'The Islamic year ends with Dhul-Hijjah, the twelfth month. As the year closes, it is a time for reflection, not celebration. Unlike the Gregorian new year, which is marked by parties and countdowns, the Islamic year-end is marked by worship, fasting, and introspection. The first ten days of Dhul-Hijjah are the best days of the year, and the entire month is one of the four sacred months.',
+                'Take a moment to review your year. How many times did you read the Quran from cover to cover? How many days did you fast voluntarily? How many times did you miss a prayer? How many people did you help? How many times did you backbite, lie, or hurt someone? This is not about guilt. It is about awareness. You cannot improve what you do not measure.',
+                'The companions of the Prophet (PBUH) were in the habit of taking regular inventory of their deeds. Umar ibn al-Khattab said: "Take account of yourselves before you are taken to account. Weigh your deeds before they are weighed for you. And prepare yourselves for the greatest presentation." This presentation is on the Day of Judgement, but the preparation begins now, in this life, with honest self-reflection.',
+                'For the new year, set realistic goals. Not a list of twenty things you will forget by Muharram. Three things, maximum. (1) A daily Quran habit: one page per day, no exceptions. (2) A salah habit: never miss Fajr. (3) A character habit: stop one bad habit of the tongue, whether it is backbiting, arguing, or complaining. Three goals. Sustain them for a year, and you will be a different person by the next Dhul-Hijjah.',
+                'The beauty of the Islamic calendar is that it resets with worship, not with confetti. The year begins with Muharram (sacred month) and ends with Dhul-Hijjah (sacred month). The entire year is bookended by holiness. Let this structure shape your life. Start with worship, end with worship, and fill the middle with as much worship as you can. The years will pass. The deeds will remain. And what you send forward will be waiting for you.'
+            ]
         }
     ];
 

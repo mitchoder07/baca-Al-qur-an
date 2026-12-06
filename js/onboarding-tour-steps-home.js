@@ -169,7 +169,18 @@
       skipIfMissing: false,
     },
 
-    // ─── 17. Footer ─────────────────────────────────────────────────────
+    // ─── 17. Reading Leaderboard (v42) ─────────────────────────────────
+    {
+      target: '#leaderboard-section',
+      title: 'Reading Leaderboard',
+      body: "New in this update: a daily and weekly leaderboard. Sign up for a free account to see where you rank among Baca readers worldwide, keep your reading streak alive, and climb the board. Once signed in, a green 'Start Reading' (or 'Continue Reading') button appears right here so you can jump straight into the mushaf at your last page.",
+      placement: 'top',
+      // Hidden until Supabase is configured. The step is skipped
+      // silently if the section isn't on the page yet.
+      skipIfMissing: true,
+    },
+
+    // ─── 18. Footer ─────────────────────────────────────────────────────
     {
       target: '.baca-footer',
       title: 'Footer',
@@ -178,7 +189,7 @@
       skipIfMissing: false,
     },
 
-    // ─── 18. Feedback form ─────────────────────────────────────────────
+    // ─── 19. Feedback form ─────────────────────────────────────────────
     {
       target: '.footer-feedback',
       title: 'Send feedback',
@@ -187,7 +198,7 @@
       skipIfMissing: false,
     },
 
-    // ─── 19. Floating chat FAB (Baca AI) ────────────────────────────────
+    // ─── 20. Floating chat FAB (Baca AI) ────────────────────────────────
     {
       target: '.baca-chat-fab',
       title: 'Baca AI',
@@ -196,7 +207,7 @@
       skipIfMissing: true, // FAB may not be present on first paint
     },
 
-    // ─── 20. Scroll-to-top button ──────────────────────────────────────
+    // ─── 21. Scroll-to-top button ──────────────────────────────────────
     {
       target: '.baca-scroll-top',
       title: 'Scroll-to-top and scroll-to-bottom',
@@ -205,7 +216,7 @@
       skipIfMissing: true,
     },
 
-    // ─── 21. Page-section shortcuts (left side on desktop) ─────────────
+    // ─── 22. Page-section shortcuts (left side on desktop) ─────────────
     {
       target: '.baca-shortcuts-nav',
       title: 'Page section shortcuts',
@@ -214,7 +225,7 @@
       skipIfMissing: true,
     },
 
-    // ─── 22. Closing ────────────────────────────────────────────────────
+    // ─── 23. Closing ────────────────────────────────────────────────────
     {
       target: 'body',
       title: 'That is the home page',
